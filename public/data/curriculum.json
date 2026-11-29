@@ -4,14 +4,14 @@
   "generatedAt": "2026-11-23T11:13:54.050Z",
   "description": "Official published curriculum dataset containing verified educational categories, topics, and multi-format learning resources.",
   "summary": {
-    "categoryCount": 9,
-    "topicCount": 84,
-    "publishedResourceCount": 72,
+    "categoryCount": 12,
+    "topicCount": 142,
+    "publishedResourceCount": 194,
     "excludedDraftCount": 0,
     "excludedHiddenCount": 39,
     "videoCount": 1,
     "clipCount": 0,
-    "infographicCount": 4,
+    "infographicCount": 100,
     "pdfCount": 0,
     "tutorialCount": 67,
     "otherCount": 0
@@ -55,6 +55,16 @@
       "iconName": "GitBranch",
       "resourceCount": 0,
       "color": "teal",
+      "displayOrder": 4
+    },
+    {
+      "id": "digital-safety",
+      "slug": "digital-safety",
+      "title": "सतर्क भी, सुरक्षित भी",
+      "description": "ऑनलाइन धोखाधड़ी से बचें, मोबाइल सुरक्षित रखें और जरूरत पड़ने पर सही मदद पाएँ।",
+      "iconName": "ShieldAlert",
+      "resourceCount": 26,
+      "color": "emerald",
       "displayOrder": 4
     },
     {
@@ -106,6 +116,26 @@
       "resourceCount": 72,
       "color": "emerald",
       "displayOrder": 9
+    },
+    {
+      "id": "camera-photos",
+      "slug": "camera-photos",
+      "title": "कैमरा, फोटो और यादें (Camera, Photos & Backup)",
+      "description": "फोटो खींचें, सँभालें और सुरक्षित रखें",
+      "iconName": "Camera",
+      "resourceCount": 26,
+      "color": "rose",
+      "displayOrder": 10
+    },
+    {
+      "id": "maps-travel",
+      "slug": "maps-travel",
+      "title": "सफर का साथी",
+      "description": "रास्ता ढूँढना हो, Cab बुलानी हो या Train से जाना हो — मोबाइल बने आपका मददगार!",
+      "iconName": "Navigation",
+      "resourceCount": 31,
+      "color": "sky",
+      "displayOrder": 11
     }
   ],
   "topics": [
@@ -3404,6 +3434,1841 @@
         }
       ],
       "displayOrder": 30
+    },
+    {
+      "id": "camera-quick-camera-launch",
+      "categoryId": "camera-photos",
+      "slug": "quick-camera-launch",
+      "title": "बिना फोन अनलॉक किए 1 सेकंड में कैमरा खोलें!",
+      "shortDescription": "पावर बटन को दो बार दबाते ही कैमरा तुरंत चालू — कोई भी खास पल हाथ से नहीं छूटेगा।",
+      "detailedDescription": "फोन अनलॉक करते-करते और कैमरा ऐप ढूँढते-ढूँढते कई बार खास पल निकल जाता है। इस पाठ में सीखें कि कैसे सिर्फ साइड वाले पावर बटन को दो बार दबाकर बिना स्क्रीन अनलॉक किए कैमरा तुरंत खोला जाता है।",
+      "difficulty": "Beginner",
+      "displayOrder": 1,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-quick-launch-story-topic1",
+          "title": "बिना फोन अनलॉक किए 1 सेकंड में कैमरा खोलें!",
+          "description": "फोन अनलॉक करते-करते बच्चा हँसना बंद कर देता है या खास पल निकल जाता है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-quick-launch-story-topic1.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-quick-launch-story-topic1.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "101.png"
+        },
+        {
+          "id": "camera-quick-launch-torch-steps-topic1",
+          "title": "समाधान और प्रैक्टिकल कदम: पावर बटन 2 बार दबाएँ और कैमरा तुरंत चालू करें",
+          "description": "बिना लॉक खोले सिर्फ पावर बटन को दो बार दबाकर 0.5 सेकंड में कैमरा व टॉर्च ऑन करने के 3 आसान कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-quick-launch-torch-steps-topic1.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-quick-launch-torch-steps-topic1.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "102.png"
+        }
+      ]
+    },
+    {
+      "id": "camera-hands-free-selfie",
+      "categoryId": "camera-photos",
+      "slug": "hands-free-selfie",
+      "title": "बिना हाथ लगाए Selfie लें! (हथेली दिखाते ही फोटो)",
+      "shortDescription": "शटर बटन दबाने का झंझट खत्म — कैमरे को हथेली दिखाएं, 3 सेकंड में अपने आप सेल्फी खिंच जाएगी।",
+      "detailedDescription": "एक हाथ में सामान या बच्चा होने पर शटर बटन तक उँगली नहीं पहुँच पाती और फोन गिरने का डर रहता है। इस पाठ में पाम जेस्चर (हथेली दिखाना), स्माइल कैप्चर और वॉल्यूम बटन से बिना स्क्रीन छुए सेल्फी लेने के 5 स्मार्ट तरीके सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 2,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-hands-free-selfie-story-topic2",
+          "title": "बिना हाथ लगाए Selfie लें! (हथेली दिखाते ही फोटो)",
+          "description": "एक हाथ में बच्चा या सामान होने पर शटर बटन तक हाथ नहीं पहुँचता और फोन गिरने का डर रहता है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-hands-free-selfie-story-topic2.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-hands-free-selfie-story-topic2.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "103.png"
+        },
+        {
+          "id": "camera-hands-free-selfie-steps-topic2",
+          "title": "समाधान और प्रैक्टिकल कदम: बिना स्क्रीन छुए सेल्फी लेने के 5 स्मार्ट तरीके",
+          "description": "पाम जेस्चर (हथेली दिखाना), स्माइल कैप्चर, वॉइस कमांड और वॉल्यूम बटन से हैंड्स-फ्री फोटो लेने के आसान तरीके।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-hands-free-selfie-steps-topic2.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-hands-free-selfie-steps-topic2.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "104.png"
+        }
+      ]
+    },
+    {
+      "id": "camera-panorama-group",
+      "categoryId": "camera-photos",
+      "slug": "panorama-photography",
+      "title": "एक ही फोटो में पूरा नज़ारा या बड़ा परिवार लाएं (Panorama)",
+      "shortDescription": "पीछे हटने की जगह न हो तो भी 180° तक का पूरा नज़ारा या सभी रिश्तेदारों को एक फोटो में समेटें।",
+      "detailedDescription": "जब स्टेज पर 15-20 लोग हों और कमरे में पीछे जाने की जगह न हो, तो सामान्य फोटो में लोग कट जाते हैं। पैनोरमा मोड से कैमरे को धीरे-धीरे बाएँ से दाएँ घुमाकर 180 डिग्री तक की शानदार ग्रुप फोटो ली जा सकती है।",
+      "difficulty": "Beginner",
+      "displayOrder": 3,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-panorama-group-story-topic3",
+          "title": "एक ही फोटो में पूरा नज़ारा या बड़ा परिवार लाएं (Panorama)",
+          "description": "स्टेज या कमरे में जगह कम होने पर सामान्य फोटो में किनारे के लोग कट जाते हैं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-panorama-group-story-topic3.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-panorama-group-story-topic3.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "105.png"
+        },
+        {
+          "id": "camera-panorama-group-steps-topic3",
+          "title": "समाधान और प्रैक्टिकल कदम: पैनोरमा मोड से अल्ट्रा-वाइड ग्रुप फोटो लेने का सही तरीका",
+          "description": "कैमरे में 'More' में जाकर Panorama चुनें और तीर के निशान की सीध में स्थिर हाथों से धीरे-धीरे घुमाएँ।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-panorama-group-steps-topic3.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-panorama-group-steps-topic3.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "106.png"
+        }
+      ]
+    },
+    {
+      "id": "camera-dual-capture",
+      "categoryId": "camera-photos",
+      "slug": "dual-capture",
+      "title": "आगे और पीछे दोनों कैमरे से एक साथ वीडियो बनाएं",
+      "shortDescription": "बच्चे का जन्मदिन या कोई कार्यक्रम रिकॉर्ड करते समय अपना रिएक्शन भी साथ-साथ रिकॉर्ड करें।",
+      "detailedDescription": "बच्चे की स्कूल परफॉर्मेंस या यात्रा के दौरान माता-पिता सिर्फ सामने का वीडियो बना पाते हैं, लेकिन उनकी खुद की खुशी और भावनाएँ रिकॉर्ड नहीं हो पातीं। ड्यूल कैप्चर (डायरेक्टर्स व्यू) से आगे और पीछे दोनों कैमरे एक साथ चालू रहते हैं।",
+      "difficulty": "Beginner",
+      "displayOrder": 4,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-dual-capture-story-topic4",
+          "title": "आगे और पीछे दोनों कैमरे से एक साथ वीडियो बनाएं",
+          "description": "समारोह या यात्रा में वीडियो बनाते समय रिकॉर्ड करने वाले का चेहरा और प्रतिक्रिया रिकॉर्ड नहीं हो पाती।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-dual-capture-story-topic4.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-dual-capture-story-topic4.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "107.png"
+        },
+        {
+          "id": "camera-dual-capture-steps-topic4",
+          "title": "समाधान और प्रैक्टिकल कदम: फ्रंट और रियर दोनों कैमरों से एक साथ रिकॉर्डिंग",
+          "description": "Dual Capture / Dual View मोड चुनकर Picture-in-Picture या Split Screen में दोनों तरफ की रिकॉर्डिंग चालू करें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-dual-capture-steps-topic4.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-dual-capture-steps-topic4.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "108.png"
+        }
+      ]
+    },
+    {
+      "id": "camera-slow-motion",
+      "categoryId": "camera-photos",
+      "slug": "slow-motion",
+      "title": "बच्चों की खेल-कूद का स्लो-मोशन वीडियो बनाएं",
+      "shortDescription": "पानी की बूंदों, खेल-कूद या उड़ते पक्षियों के खूबसूरत पलों को धीमी गति में रिकॉर्ड करना।",
+      "detailedDescription": "तेज़ी से होने वाले खूबसूरत पल सामान्य वीडियो में एक सेकंड में खत्म हो जाते हैं। स्लो मोशन मोड से आप हर सूक्ष्म हलचल और चेहरे के भाव को धीमा करके बेहद आकर्षक सिनेमैटिक वीडियो बना सकते हैं।",
+      "difficulty": "Beginner",
+      "displayOrder": 5,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-slow-motion-story-topic5",
+          "title": "बच्चों की खेल-कूद का स्लो-मोशन वीडियो बनाएं",
+          "description": "तेज़ी से होने वाली रस्में और बच्चों की चंचल हरकतें सामान्य वीडियो में बहुत जल्दी खत्म हो जाती हैं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-slow-motion-story-topic5.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-slow-motion-story-topic5.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "109.png"
+        },
+        {
+          "id": "camera-slow-motion-steps-topic5",
+          "title": "समाधान और प्रैक्टिकल कदम: स्लो मोशन के 10 बेहतरीन उपयोग और रिकॉर्डिंग के नियम",
+          "description": "Slow Motion मोड ऑन करें, पर्याप्त रोशनी में रिकॉर्डिंग करें और वरमाला, मोमबत्ती बुझाने या पानी के छींटे जैसे एक्शन कैप्चर करें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-slow-motion-steps-topic5.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-slow-motion-steps-topic5.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "110.png"
+        }
+      ]
+    },
+    {
+      "id": "camera-video-stabilization",
+      "categoryId": "camera-photos",
+      "slug": "video-stabilization",
+      "title": "चलते-चलते भी साफ और स्थिर वीडियो बनाएं (हिलना बंद)",
+      "shortDescription": "चलने या गाड़ी में बैठने पर भी वीडियो हिलेगा नहीं — स्टेबिलाइज़ेशन और हॉराइजन लॉक फीचर।",
+      "detailedDescription": "स्टेज से दर्शकों की ओर कैमरा घुमाते समय या चलते हुए रिकॉर्ड करते समय वीडियो हिलता है और टेढ़ा हो जाता है। वीडियो स्टेबिलाइजेशन और होराइज़न लॉक ऑन रखने से कैमरा खुद-ब-खुद वीडियो को सीधा और स्थिर रखता है।",
+      "difficulty": "Beginner",
+      "displayOrder": 6,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-video-stabilization-story-topic6",
+          "title": "चलते-चलते भी साफ और स्थिर वीडियो बनाएं (हिलना बंद)",
+          "description": "चलते हुए या कैमरा घुमाते समय हाथ हिलने से वीडियो अनप्रोफेशनल और झटकेदार बन जाता है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-video-stabilization-story-topic6.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-video-stabilization-story-topic6.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "111.png"
+        },
+        {
+          "id": "camera-video-stabilization-steps-topic6",
+          "title": "समाधान और प्रैक्टिकल कदम: वीडियो स्टेबिलाइजेशन और होराइज़न लॉक ऑन करने का तरीका",
+          "description": "कैमरा सेटिंग्स या वीडियो स्क्रीन पर 'Super Steady' / 'Hand Shake Icon' ऑन करें ताकि वीडियो बिल्कुल स्थिर रहे।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-video-stabilization-steps-topic6.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-video-stabilization-steps-topic6.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "112.png"
+        }
+      ]
+    },
+    {
+      "id": "camera-macro-mode",
+      "categoryId": "camera-photos",
+      "slug": "macro-photography",
+      "title": "फूल, पत्तों और छोटी चीजों की बारीक फोटो खींचें (Macro)",
+      "shortDescription": "दवा के छोटे अक्षर, फूल की पंखुड़ी या गहनों की अत्यंत स्पष्ट और क्लोज़-अप फोटो लेना।",
+      "detailedDescription": "नल का कार्ट्रिज नंबर या दवाई के पत्ते पर छपी एक्सपायरी डेट इतनी छोटी होती है कि सामान्य कैमरे से पास ले जाने पर फोटो धुंधली हो जाती है। मैक्रो मोड फोन को 2 से 5 सेमी पास लाकर भी बिल्कुल बारीक अक्षरों को क्रिस्टल क्लियर फोकस में दिखाता है।",
+      "difficulty": "Beginner",
+      "displayOrder": 7,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-macro-mode-story-topic7",
+          "title": "फूल, पत्तों और छोटी चीजों की बारीक फोटो खींचें (Macro)",
+          "description": "दवाई के पत्ते, नल के कार्ट्रिज या मशीन के छोटे नंबर पास से फोटो खींचने पर धुंधले हो जाते हैं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-macro-mode-story-topic7.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-macro-mode-story-topic7.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "113.png"
+        },
+        {
+          "id": "camera-macro-mode-steps-topic7",
+          "title": "समाधान और प्रैक्टिकल कदम: मैक्रो मोड (फूल का आइकॉन) से बारीक चीज़ों की स्पष्ट फोटो",
+          "description": "Macro मोड (Flower icon) चालू करें, फोन को वस्तु से 2-5 सेमी की दूरी पर स्थिर रखें और टैप करके फोकस करें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-macro-mode-steps-topic7.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-macro-mode-steps-topic7.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "114.png"
+        }
+      ]
+    },
+    {
+      "id": "camera-camera-timer",
+      "categoryId": "camera-photos",
+      "slug": "camera-timer",
+      "title": "ग्रुप फोटो में आप भी आएं! (Camera Timer लगाएं)",
+      "shortDescription": "फोटो खींचने वाला बाहर क्यों रहे? 5 या 10 सेकंड का टाइमर लगाकर सब एक साथ फोटो में आएं।",
+      "detailedDescription": "हर पारिवारिक कार्यक्रम या पिकनिक में कोई एक सदस्य फोटो खींचने के चक्कर में खुद यादों से छूट जाता है। कैमरा टाइमर (3 सेकंड या 10 सेकंड) लगाकर फोन को किसी सुरक्षित जगह टिका दें और बिना किसी के छूटे पूरी फैमिली एक साथ फ्रेम में आ सकती है।",
+      "difficulty": "Beginner",
+      "displayOrder": 8,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-timer-group-story-topic8",
+          "title": "ग्रुप फोटो में आप भी आएं! (Camera Timer लगाएं)",
+          "description": "हर पारिवारिक कार्यक्रम में कोई एक सदस्य फोटो खींचता है और खुद कभी भी पूरी फैमिली के साथ फोटो में नहीं आ पाता।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-timer-group-story-topic8.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-timer-group-story-topic8.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "115.png"
+        },
+        {
+          "id": "camera-timer-group-steps-topic8",
+          "title": "समाधान और प्रैक्टिकल कदम: 3s/10s टाइमर और फोन को स्थिर टिकाकर परफेक्ट ग्रुप फोटो",
+          "description": "टाइमर आइकॉन पर टैप करके 10s चुनें, फोन को सुरक्षित जगह रखें, शटर दबाएँ और आराम से ग्रुप में जाकर खड़े हों।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-timer-group-steps-topic8.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-timer-group-steps-topic8.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "116.png"
+        }
+      ]
+    },
+    {
+      "id": "photos-gallery-vs-google-photos",
+      "categoryId": "camera-photos",
+      "slug": "gallery-vs-google-photos",
+      "title": "फोन गैलरी और Google Photos का फर्क समझें",
+      "shortDescription": "लोकल गैलरी और गूगल फोटोज में क्या अंतर है, और बैकअप स्टेटस सही तरीके से कैसे चेक करें।",
+      "detailedDescription": "हर एंड्रॉयड फोन में एक लोकल 'Gallery' होती है और एक 'Google Photos'। दोनों में एक ही फोटो दिखने से उलझन होती है। समझें कि Gallery केवल ऑफलाइन लोकल फोटो दिखाती है, जबकि Google Photos लोकल और बैकअप फोटो दोनों दिखाता है। केवल ऐप में फोटो दिखने से बैकअप साबित नहीं होता; बैकअप स्थिति अलग से जाँचना आवश्यक है।",
+      "difficulty": "Beginner",
+      "displayOrder": 9,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "photos-gallery-vs-google-photos-infographic-part1",
+          "title": "फोन गैलरी और Google Photos का फर्क समझें",
+          "description": "लोकल फोन स्टोरेज और क्लाउड स्टोरेज की बुनियादी समझ — फोटो दिखना बनाम बैकअप होने का अंतर और बैकअप स्टेटस जाँचना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-gallery-vs-google-photos-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-gallery-vs-google-photos-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "मास्टरक्लास भाग 1",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "119.png"
+        }
+      ]
+    },
+    {
+      "id": "photos-lost-phone-recovery",
+      "categoryId": "camera-photos",
+      "slug": "lost-phone-photo-recovery",
+      "title": "फोन खो जाए तो फोटो कैसे मिलेंगी? (सुरक्षित रिकवरी)",
+      "shortDescription": "फोन चोरी या खराब होने पर भी नई डिवाइस में ईमेल लॉगिन करके सुरक्षित फोटो वापस पाने का नियम।",
+      "detailedDescription": "फोन खोने पर केवल वही फोटो दोबारा मिल सकती हैं जिनका क्लाउड बैकअप 100% पूरा हो चुका हो। बिना बैकअप वाली लोकल फोटो हमेशा के लिए नष्ट हो जाती हैं। नए फोन में उसी Google Account से लॉग-इन करके बैकअप हुई यादें वापस पाने का तरीका समझें।",
+      "difficulty": "Beginner",
+      "displayOrder": 10,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "photos-lost-phone-recovery-infographic-part2",
+          "title": "फोन खो जाए तो फोटो कैसे मिलेंगी? (सुरक्षित रिकवरी)",
+          "description": "क्लाउड रिकवरी का नियम: केवल बैकअप की गई तस्वीरें ही Gmail लॉगिन से नए फोन में वापस मिलती हैं; लोकल फोटो फोन के साथ खो जाती हैं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-lost-phone-recovery-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-lost-phone-recovery-part2.png",
+          "displayOrder": 1,
+          "durationOrPages": "मास्टरक्लास भाग 2",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "120.png"
+        }
+      ]
+    },
+    {
+      "id": "photos-backup-cloud-storage",
+      "categoryId": "camera-photos",
+      "slug": "backup-cloud-storage",
+      "title": "फोटो बैकअप चालू रखें (यादें हमेशा सुरक्षित)",
+      "shortDescription": "गूगल अकाउंट में बैकअप चालू रखने और वाई-फाई पर तस्वीरें सुरक्षित सेव करने की सही विधि।",
+      "detailedDescription": "गूगल अकाउंट के 15 GB फ्री स्टोरेज को Gmail, Google Drive और Google Photos मिलकर साझा करते हैं। समझें कि 'Backup complete' टिक कैसे देखें और मोबाइल डेटा बचाने के लिए केवल वाई-फाई पर बैकअप कैसे सेट करें।",
+      "difficulty": "Beginner",
+      "displayOrder": 11,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "photos-backup-cloud-storage-infographic-part3",
+          "title": "फोटो बैकअप चालू रखें (यादें हमेशा सुरक्षित)",
+          "description": "15 GB फ्री स्टोरेज पूल, 'Backup complete' स्थिति की पहचान और वाई-फाई बैकअप नियम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-backup-cloud-storage-part3.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-backup-cloud-storage-part3.png",
+          "displayOrder": 1,
+          "durationOrPages": "मास्टरक्लास भाग 3",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "121.png"
+        }
+      ]
+    },
+    {
+      "id": "photos-shared-albums-permissions",
+      "categoryId": "camera-photos",
+      "slug": "shared-albums-permissions",
+      "title": "परिवार के साथ फोटो का सुरक्षित एल्बम शेयर करें",
+      "shortDescription": "व्हाट्सएप पर क्वालिटी कम किए बिना शादी या त्योहार का पूरा एल्बम अपनों के साथ साझा करें।",
+      "detailedDescription": "व्हाट्सएप पर फोटो भेजने की जगह Google Photos का Shared Album उपयोग करें। समझें कि ओपन लिंक शेयरिंग बनाम डायरेक्ट ईमेल इनवाइट में प्राइवेसी का क्या फर्क है, और View only बनाम Collaborate परमिशन कैसे तय करें। फोटो क्वालिटी बैकअप सेटिंग्स पर निर्भर करती है।",
+      "difficulty": "Beginner",
+      "displayOrder": 12,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "photos-shared-albums-permissions-infographic-part4",
+          "title": "परिवार के साथ फोटो का सुरक्षित एल्बम शेयर करें",
+          "description": "शेयर्ड एल्बम और प्राइवेसी सेटिंग्स: लिंक शेयरिंग बनाम ईमेल इनवाइट और View vs Collaborate परमिशन।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-shared-albums-permissions-part4.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-shared-albums-permissions-part4.png",
+          "displayOrder": 1,
+          "durationOrPages": "मास्टरक्लास भाग 4",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "122.png"
+        }
+      ]
+    },
+    {
+      "id": "photos-deletion-safety",
+      "categoryId": "camera-photos",
+      "slug": "photo-deletion-safety",
+      "title": "गलती से फोटो डिलीट होने पर वापस कैसे लाएं? (Trash)",
+      "shortDescription": "हड़बड़ी में डिलीट हुई जरूरी तस्वीर को 30-60 दिनों के अंदर ट्रैश (Bin) से आसानी से रीस्टोर करें।",
+      "detailedDescription": "गूगल फोटोज से डिलीट करने पर सिंक डिवाइस से भी फोटो मिट सकती है। समझें कि बैकअप फोटो 60 दिनों तक और लोकल गैर-बैकअप फोटो सामान्यतः 30 दिनों तक ट्रैश में सुरक्षित रहती हैं, लेकिन स्थायी रूप से खाली करने पर कभी वापस नहीं मिल सकतीं।",
+      "difficulty": "Beginner",
+      "displayOrder": 13,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "photos-deletion-safety-infographic-part5",
+          "title": "गलती से फोटो डिलीट होने पर वापस कैसे लाएं? (Trash)",
+          "description": "डिवाइस सिंक सावधानी, ट्रैश में 60 दिन/30 दिन की सुरक्षा और स्थायी डिलीट से बचाव।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-deletion-safety-trash-part5.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-deletion-safety-trash-part5.png",
+          "displayOrder": 1,
+          "durationOrPages": "मास्टरक्लास भाग 5",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "123.png"
+        }
+      ]
+    },
+    {
+      "id": "photos-free-up-space",
+      "categoryId": "camera-photos",
+      "slug": "free-up-space",
+      "title": "फोन की मेमोरी खाली करें — फोटो बिल्कुल नहीं कटेगी!",
+      "shortDescription": "Free Up Space का सही इस्तेमाल — केवल वही फोटो फोन से हटाएं जो पहले से क्लाउड पर सुरक्षित हैं।",
+      "detailedDescription": "'Free up space' केवल उन्हीं फोटो की लोकल कॉपी हटाता है जिनका बैकअप 100% पूरा हो चुका हो। समझें कि लोकल कॉपी हटने के बाद इन तस्वीरों को बिना इंटरनेट (Offline) फुल रेजोल्यूशन में नहीं देखा जा सकेगा।",
+      "difficulty": "Beginner",
+      "displayOrder": 14,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "photos-free-up-space-infographic-part6",
+          "title": "फोन की मेमोरी खाली करें — फोटो बिल्कुल नहीं कटेगी!",
+          "description": "फ्री अप स्पेस का सुरक्षित उपयोग: बैकअप पुष्टि और ऑफलाइन एक्सेस की सीमा को समझना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-free-up-space-cleanup-part6.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-free-up-space-cleanup-part6.png",
+          "displayOrder": 1,
+          "durationOrPages": "मास्टरक्लास भाग 6",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "124.png"
+        }
+      ]
+    },
+    {
+      "id": "photos-overview-reference-poster",
+      "categoryId": "camera-photos",
+      "slug": "photos-overview-reference-poster",
+      "title": "Google Photos की 7 जरूरी बातें (Reference Poster)",
+      "shortDescription": "गैलरी, बैकअप, रिकवरी, शेयर्ड एल्बम्स, ट्रैश और फ्री स्पेस का 1-पेज सचित्र संदर्भ पोस्टर।",
+      "detailedDescription": "Google Photos 7-Point Masterclass Overview: फोटो संभालने, बैकअप रखने, एल्बम बनाने, दस्तावेज स्कैन करने और पुराने फोटो तुरंत खोजने का एक-पेज का संपूर्ण संदर्भ चार्ट। यह कोई अनिवार्य पाठ नहीं है बल्कि त्वरित संदर्भ के लिए संपूर्ण रोडमैप है।",
+      "difficulty": "Beginner",
+      "displayOrder": 15,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "photos-overview-reference-poster-100",
+          "title": "Google Photos की 7 जरूरी बातें (Reference Poster)",
+          "description": "गूगल फोटोज की 7 मुख्य बातें: बैकअप, सर्च, एल्बम, क्लीनअप, डॉक्यूमेंट स्कैन और रिकवरी का संपूर्ण एक-पेज संदर्भ पोस्टर।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-google-photos-7-point-overview-poster.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-google-photos-7-point-overview-poster.png",
+          "displayOrder": 1,
+          "durationOrPages": "क्विक संदर्भ पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "100.png"
+        }
+      ]
+    },
+    {
+      "id": "photos-organization-search",
+      "categoryId": "camera-photos",
+      "slug": "photo-organization-search",
+      "title": "हजारों फोटो में से किसी भी चेहरे या जगह को तुरंत ढूंढें",
+      "shortDescription": "सालों पुरानी फोटो में किसी व्यक्ति का चेहरा, शहर या शादी ढूंढना और फालतू स्क्रीनशॉट साफ करना।",
+      "detailedDescription": "जैसे रोज ब्रश करते हैं, वैसे ही 5 मिनट फोन की डिजिटल व्यवस्था ज़रूरी है। जानें कंफर्टेबल व्यू, एक जैसे फोटो का ग्रुप (Stacking), अनचाही फोटो हटाना, ड्राइव में शिफ्ट करना, और People, Places व Favorites (⭐) से फोटो को सर्च करने योग्य बनाना।",
+      "difficulty": "Beginner",
+      "displayOrder": 16,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "photos-hygiene-cleaning-stacking-day49",
+          "title": "हजारों फोटो में से किसी भी चेहरे या जगह को तुरंत ढूंढें",
+          "description": "कंफर्टेबल व्यू और स्टैक सिमिलर फोटोज सेटिंग, अनचाही फोटो हटाना और जरूरी फोटो ड्राइव में शिफ्ट करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-digital-hygiene-cleaning-stacking-day49.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-digital-hygiene-cleaning-stacking-day49.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 (Day 49)",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "57.png"
+        },
+        {
+          "id": "photos-hygiene-searchable-albums-day50",
+          "title": "Part 2: फोटो को सर्च करने योग्य बनाना (Searchable Photos & Albums)",
+          "description": "लोगों के नाम जोड़ना (People & Pets), पसंदीदा फोटो पर ⭐ लगाना और लोकेशन जोड़ना ताकि 2 सेकंड में यादें मिलें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/photos-digital-hygiene-searchable-albums-day50.png",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-digital-hygiene-searchable-albums-day50.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 (Day 50)",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "58.png"
+        }
+      ]
+    },
+    {
+      "id": "camera-id-card-scan",
+      "categoryId": "camera-photos",
+      "slug": "scan-both-sides-id-card",
+      "title": "आधार या वोटर कार्ड के दोनों तरफ एक पेज पर स्कैन करें",
+      "shortDescription": "Adobe Scan से आईडी कार्ड के आगे और पीछे दोनों हिस्से एक ही साफ A4 पेज पर स्कैन करना।",
+      "detailedDescription": "स्मार्टफोन कैमरे से आईडी कार्ड (Aadhaar, PAN, Voter ID) के आगे और पीछे दोनों हिस्से एक ही पेज पर व्यवस्थित PDF बनाना सीखें। Adobe Scan या अन्य स्कैनर ऐप के स्मार्ट आईडी मोड का सही उपयोग।",
+      "difficulty": "Beginner",
+      "displayOrder": 17,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "camera-id-card-two-sided-scan-day28",
+          "title": "आधार या वोटर कार्ड के दोनों तरफ एक पेज पर स्कैन करें",
+          "description": "Adobe Scan ऐप से आईडी कार्ड के दोनों साइड एक ही पेज पर ऑटोमैटिक स्कैन और पीडीएफ बनाने के 6 आसान स्टेप्स।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/camera-photos/camera-id-card-two-sided-scan-day28.jpg",
+          "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-id-card-two-sided-scan-day28.jpg",
+          "displayOrder": 1,
+          "durationOrPages": "प्रैक्टिकल गाइड (Day 28)",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "25.jpg"
+        }
+      ]
+    },
+    {
+      "id": "maps-overview-reference-poster",
+      "categoryId": "maps-travel",
+      "slug": "google-maps-overview-poster",
+      "title": "गूगल मैप्स की 7 मुख्य खूबियां (Overview Guide)",
+      "shortDescription": "सर्च, लाइव ट्रैफिक, लोकेशन डायरी, फैमिली शेयर, ऑफलाइन मैप व मेट्रो रूट का 1-पेज संपूर्ण सार।",
+      "detailedDescription": "गूगल मैप्स सिर्फ रास्ता देखने के लिए नहीं है! इसमें लाइव ट्रैफिक, मनपसंद पते सेव करना, परिवार की लोकेशन देखना, ऑफलाइन मैप्स, स्ट्रीट व्यू 360° और पब्लिक ट्रांसपोर्ट जैसे 7 शक्तिशाली टूल्स शामिल हैं।",
+      "difficulty": "Beginner",
+      "displayOrder": 1,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-7-essential-capabilities-resource",
+          "title": "गूगल मैप्स की 7 मुख्य खूबियां (Overview Guide)",
+          "description": "सर्च, लाइव ट्रैफिक, लोकेशन डायरी, फैमिली शेयर, ऑफलाइन मैप, स्ट्रीट व्यू व मेट्रो/बस रूट का संपूर्ण गाइड।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-7-essential-capabilities-roadmap.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-7-essential-capabilities-roadmap.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र संदर्भ पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "136.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-senior-orientation",
+      "categoryId": "maps-travel",
+      "slug": "senior-maps-orientation",
+      "title": "माइक से बोलकर कोई भी जगह खोजें (बोलें और रास्ता पाएं)",
+      "shortDescription": "बिना टाइप किए सिर्फ आवाज से मंदिर, दुकान या अस्पताल खोजना और मैप के मुख्य 4 बटन समझना।",
+      "detailedDescription": "मैप ऐप खोलने पर कई लोगों को बहुत सारे विकल्प देखकर झिझक होती है। इस पाठ में सीखें कि कैसे सिर्फ माइक बटन दबाकर बोलें और मैप अपने-आप आपको सही जगह दिखा देगा।",
+      "difficulty": "Beginner",
+      "displayOrder": 2,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-senior-orientation-resource",
+          "title": "माइक से बोलकर कोई भी जगह खोजें (बोलें और रास्ता पाएं)",
+          "description": "माइक से हिंदी में बोलना, सर्च बार का उपयोग और मैप स्क्रीन के 4 मुख्य बटन समझना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-senior-orientation-class1-hindi.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-senior-orientation-class1-hindi.png",
+          "displayOrder": 1,
+          "durationOrPages": "ओरिएंटेशन इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "137.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-city-discovery",
+      "categoryId": "maps-travel",
+      "slug": "discover-nearby-places",
+      "title": "मैप्स पर जरूरी सुविधाएं खोजें (दुकान, अस्पताल या पेट्रोल पंप)",
+      "shortDescription": "सर्च बार के रेडीमेड बटन से सबसे नजदीकी ATM, पेट्रोल पंप, अस्पताल व जरूरी दुकानें तुरंत ढूंढें।",
+      "detailedDescription": "किसी नए शहर या अनजान इलाके में रास्ता पूछने की जरूरत नहीं। गूगल मैप्स में सीधे \"Petrol pump near me\", \"ATM\" या \"Hospital\" पर टैप करें और दूरी व रेटिंग के साथ देखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 3,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-city-discovery-resource",
+          "title": "मैप्स पर जरूरी सुविधाएं खोजें (दुकान, अस्पताल या पेट्रोल पंप)",
+          "description": "सर्च बार के रेडीमेड बटन से सबसे नजदीकी ATM, पेट्रोल पंप, अस्पताल व जरूरी दुकानें तुरंत ढूंढें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-city-discovery-nearby-places.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-city-discovery-nearby-places.png",
+          "displayOrder": 1,
+          "durationOrPages": "सिटी डिस्कवरी गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "138.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-navigation-practice",
+      "categoryId": "maps-travel",
+      "slug": "hands-on-navigation-drill",
+      "title": "दुकान की लोकेशन ढूंढें और परिवार को शेयर करें",
+      "shortDescription": "डिजिटल साथी क्लास 1: किसी भी प्रसिद्ध दुकान का पता खोजना और व्हाट्सएप पर भेजना।",
+      "detailedDescription": "सिद्धांत सीखने के बाद फोन पर खुद करके देखने का समय! इस अभ्यास में किसी स्थानीय दुकान को सर्च करना, \"Directions\" दबाना, \"Start\" करना और आवाज (Voice Guidance) की सेटिंग समझना शामिल है।",
+      "difficulty": "Beginner",
+      "displayOrder": 4,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-navigation-practice-resource",
+          "title": "दुकान की लोकेशन ढूंढें और परिवार को शेयर करें",
+          "description": "डिजिटल साथी क्लास 1: प्रैक्टिकल ड्रिल — ऐप्स खोजना और दुकान/स्थान की लोकेशन शेयर करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-hands-on-practice-navigation.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-hands-on-practice-navigation.png",
+          "displayOrder": 1,
+          "durationOrPages": "प्रैक्टिस ड्रिल",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "139.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-location-diary",
+      "categoryId": "maps-travel",
+      "slug": "personal-location-diary",
+      "title": "अपनी पसंदीदा जगहें सेव करें (ताकि बार-बार पूछना न पड़े)",
+      "shortDescription": "डॉक्टर, रिश्तेदार या खास दुकान की लोकेशन को नाम देकर सुरक्षित रखें और 1 टैप में रास्ता लगाएं।",
+      "detailedDescription": "हर बार डॉक्टर, रिश्तेदार या मंदिर जाते समय वही सवाल \"लोकेशन भेजो ना!\"। इस पाठ में सीखें कि कैसे गूगल मैप्स में महत्वपूर्ण स्थानों को \"Saved\" या \"Favorites ⭐\" में रखकर 1 टैप में रास्ता पाएं।",
+      "difficulty": "Beginner",
+      "displayOrder": 5,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-location-diary-story",
+          "title": "अपनी पसंदीदा जगहें सेव करें (ताकि बार-बार पूछना न पड़े)",
+          "description": "हर चक्कर में परिचित डॉक्टर या रिश्तेदार से बार-बार व्हाट्सएप पर लोकेशन मांगने की झिझक।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-location-diary-story-tip75.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-location-diary-story-tip75.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "140.png"
+        },
+        {
+          "id": "maps-location-diary-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: अपनी पर्सनल लोकेशन डायरी बनाएं",
+          "description": "स्थान को Save करना, लेबल (Label) नाम देना और एक टैप में नेविगेशन शुरू करने के 4 कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-location-diary-steps-tip75.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-location-diary-steps-tip75.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "141.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-family-location-sharing",
+      "categoryId": "maps-travel",
+      "slug": "family-location-sharing",
+      "title": "परिवार को अपनी लाइव लोकेशन शेयर करें (चिंता मुक्त रहें)",
+      "shortDescription": "अपनों को बताएं कि आप कहाँ तक पहुंचे हैं, ताकि वे घर बैठे आपकी सुरक्षा को लेकर निश्चिंत रहें।",
+      "detailedDescription": "गाड़ी चलाते समय फोन कॉल उठाना जानलेवा हो सकता है। जब परिवार वाले मैप पर आपकी लाइव लोकेशन और फोन की बैटरी प्रतिशत देख सकते हैं, तो किसी को बार-बार फोन करने की जरूरत नहीं पड़ती।",
+      "difficulty": "Intermediate",
+      "displayOrder": 6,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-family-sharing-story",
+          "title": "परिवार को अपनी लाइव लोकेशन शेयर करें (चिंता मुक्त रहें)",
+          "description": "सड़क पर गाड़ी चलाते समय घर से बार-बार कॉल आना खतरनाक हो सकता है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-family-location-sharing-story-tip76.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-family-location-sharing-story-tip76.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "142.png"
+        },
+        {
+          "id": "maps-family-sharing-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: सुरक्षित फैमिली लोकेशन शेयरिंग सेटअप",
+          "description": "केवल भरोसेमंद परिवारजन के साथ तय समय या अनटिल टर्न ऑफ लोकेशन शेयर करने के कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-family-location-sharing-steps-tip76.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-family-location-sharing-steps-tip76.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "143.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-add-home-office",
+      "categoryId": "maps-travel",
+      "slug": "add-home-office-address",
+      "title": "अपने घर या दुकान का पता गूगल मैप पर जोड़ें",
+      "shortDescription": "डिलीवरी वाले और मेहमान बिना भटके सीधे दरवाजे तक पहुंचे — मैप पर नया पता जोड़ने का तरीका।",
+      "detailedDescription": "डिलीवरी वाले बार-बार फोन करके गली के कोने पर खड़े रहते हैं। इस पाठ में समझें कि व्यक्तिगत पता कैसे सेव करें और जरूरत पड़ने पर गूगल मैप्स पर घर/दुकान की सही लोकेशन कैसे सबमिट करें।",
+      "difficulty": "Intermediate",
+      "displayOrder": 7,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-add-address-story",
+          "title": "अपने घर या दुकान का पता गूगल मैप पर जोड़ें",
+          "description": "गली में मकान नंबर न दिखने या मैप पर पता न होने से हर पार्सल पर परेशानी।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-add-home-office-story-tip77.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-add-home-office-story-tip77.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "144.png"
+        },
+        {
+          "id": "maps-add-address-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: मैप पर मकान या दुकान की पिन जोड़ें",
+          "description": "सटीक छत पर पिन ड्रॉप करना, पता लिखना और गूगल रिव्यू के लिए सबमिट करने के 6 कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-add-home-office-steps-tip77.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-add-home-office-steps-tip77.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "145.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-traffic-prediction",
+      "categoryId": "maps-travel",
+      "slug": "traffic-prediction-depart-time",
+      "title": "कल का ट्रैफिक आज ही देखें (सही समय पर निकलें)",
+      "shortDescription": "Set Depart Time से किसी भी दिन और समय का अनुमानित जाम पहले से जानकर निकलने का सही समय चुनें।",
+      "detailedDescription": "सोमवार सुबह 9 बजे कितना ट्रैफिक होगा? \"Set Depart or Arrive Time\" से आप किसी भी भविष्य की तारीख या समय का अनुमानित ट्रैफिक देखकर घर से निकलने का सही समय तय कर सकते हैं।",
+      "difficulty": "Intermediate",
+      "displayOrder": 8,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-traffic-prediction-story",
+          "title": "कल का ट्रैफिक आज ही देखें (सही समय पर निकलें)",
+          "description": "2.5 घंटे का सफर पीक ऑवर में निकलने के कारण 4+ घंटे में पूरा हुआ।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-traffic-prediction-story-tip78.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-traffic-prediction-story-tip78.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "146.png"
+        },
+        {
+          "id": "maps-traffic-prediction-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: सेट डिपार्ट / अराइव टाइम से ट्रैफिक देखें",
+          "description": "तीन डॉट पर टैप करना, दिन व समय चुनना और ऐतिहासिक ट्रैफिक देखकर सही समय चुनना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-traffic-prediction-steps-tip78.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-traffic-prediction-steps-tip78.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "147.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-timeline-history",
+      "categoryId": "maps-travel",
+      "slug": "maps-timeline-history",
+      "title": "अपनी पुरानी यात्राओं और तारीखों का रिकॉर्ड देखें (Timeline)",
+      "shortDescription": "किसी खास तारीख पर आप कहाँ गए थे और कितने बजे पहुंचे — अपनी पिछली यात्राओं का रिकॉर्ड देखें।",
+      "detailedDescription": "ऑफिशियल बिल, क्लेम या याददाश्त के लिए पुरानी यात्रा की तारीख की जरूरत होती है। गूगल मैप्स टाइमलाइन में कैलेंडर से किसी भी पुरानी तारीख को चुनकर देखें कि आप कहाँ गए थे और कितना समय रुका गया।",
+      "difficulty": "Intermediate",
+      "displayOrder": 9,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-timeline-story",
+          "title": "अपनी पुरानी यात्राओं और तारीखों का रिकॉर्ड देखें (Timeline)",
+          "description": "ऑफिशियल रिपोर्ट के लिए सटीक तारीख चाहिए थी लेकिन डायरी में कोई रिकॉर्ड नहीं मिला।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-timeline-history-story-tip79.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-timeline-history-story-tip79.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "148.png"
+        },
+        {
+          "id": "maps-timeline-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: टाइमलाइन से पुरानी यात्राएं व तिथियां जांचें",
+          "description": "प्रोफाइल आइकन → Your Timeline → कैलेंडर से तारीख चुनकर संपूर्ण रूट देखना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-timeline-history-steps-tip79.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-timeline-history-steps-tip79.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "149.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-street-view",
+      "categoryId": "maps-travel",
+      "slug": "street-view-pre-check",
+      "title": "घर बैठे किसी भी सड़क को 360° देखें (तंग गलियों से बचें)",
+      "shortDescription": "गाड़ी ले जाने से पहले घर बैठे रास्ते की असली चौड़ाई, मोड़ और लैंडमार्क 360° फोटो में जांचें।",
+      "detailedDescription": "अंजान गली में घुसने के बाद पता चले कि आगे रास्ता बंद है तो गाड़ी रिवर्स करना सिरदर्द बन जाता है। स्ट्रीट व्यू से घर बैठे उस गली की चौड़ाई, मोड़ और लैंडमार्क 360° में देखकर जाएं।",
+      "difficulty": "Intermediate",
+      "displayOrder": 10,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-streetview-story",
+          "title": "घर बैठे किसी भी सड़क को 360° देखें (तंग गलियों से बचें)",
+          "description": "अंजान कॉलोनी में गाड़ी संकरी गली में घुस गई और आगे बंद दीवार मिली।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-street-view-dead-end-story-tip80.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-street-view-dead-end-story-tip80.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "150.png"
+        },
+        {
+          "id": "maps-streetview-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: 360° स्ट्रीट व्यू से रास्ता पहले ही देख लें",
+          "description": "मैप लेयर → Street View चालू करना, नीली लाइन पर टैप करके वास्तविक सड़क देखना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-street-view-navigation-steps-tip80.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-street-view-navigation-steps-tip80.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "151.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-search-along-route",
+      "categoryId": "maps-travel",
+      "slug": "search-along-highway-route",
+      "title": "हाइवे पर बिना भटके पेट्रोल पंप और ढाबा खोजें",
+      "shortDescription": "रास्ता बदले बिना ठीक अपने रास्ते में पड़ने वाले पेट्रोल पंप, रेस्टोरेंट और वॉशरूम खोजें।",
+      "detailedDescription": "सफर के दौरान जब पेट्रोल कम हो या भूख लगे, तो नेविगेशन बंद करके सर्च करने पर मैप हाईवे से दूर ले जाता है। एक्टिव नेविगेशन में \"Search along route\" से सीधे अपने हाईवे पर स्थित पंप व ढाबे ढूंढें।",
+      "difficulty": "Intermediate",
+      "displayOrder": 11,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-along-route-story",
+          "title": "हाइवे पर बिना भटके पेट्रोल पंप और ढाबा खोजें",
+          "description": "सर्च करने पर मैप ने हाईवे छोड़कर 8 किमी अंदर गांव का पेट्रोल पंप दिखा दिया।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-search-along-route-story-tip81.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-search-along-route-story-tip81.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "152.png"
+        },
+        {
+          "id": "maps-along-route-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: रास्ते में पेट्रोल पंप व ढाबे जोड़ें",
+          "description": "मैग्निफाइंग ग्लास दबाना, पेट्रोल/फूड चुनना और सिर्फ \"+ Add stop\" दबाकर आगे बढ़ना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-search-along-route-steps-tip81.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-search-along-route-steps-tip81.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "153.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-public-transit",
+      "categoryId": "maps-travel",
+      "slug": "public-transit-navigation",
+      "title": "मेट्रो और सिटी बस का सही रूट व समय देखें",
+      "shortDescription": "कार के जाम से बचें — मेट्रो या बस का नंबर, प्लेटफॉर्म, किराया और ट्रेन बदलने का सही स्टेशन जानें।",
+      "detailedDescription": "अंजान बड़े शहर में मेट्रो या बस बदलने का डर? गूगल मैप्स के ट्रांजिट टैब 🚆/🚌 में देखें कि कौन सी ट्रेन या बस कितने बजे आएगी, किस प्लेटफॉर्म पर चढ़ना है और कहाँ बदलना है।",
+      "difficulty": "Intermediate",
+      "displayOrder": 12,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-transit-story",
+          "title": "मेट्रो और सिटी बस का सही रूट व समय देखें",
+          "description": "मेट्रो या बस का सही रूट न जानने से डरकर निजी कार ले जाना और पार्किंग में परेशान होना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-public-transit-mode-story-tip82.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-public-transit-mode-story-tip82.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "154.png"
+        },
+        {
+          "id": "maps-transit-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: मेट्रो और बस रूट आसानी से नेविगेट करें",
+          "description": "ट्रांजिट आइकन चुनना, स्टेशन का नाम, ट्रेन का समय, इंटरचेंज और अनुमानित किराया देखना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-public-transit-mode-steps-tip82.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-public-transit-mode-steps-tip82.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "155.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-offline-navigation",
+      "categoryId": "maps-travel",
+      "slug": "offline-google-maps",
+      "title": "बिना इंटरनेट भी रास्ता मिलेगा! (Offline Map)",
+      "shortDescription": "पहाड़ों या कमजोर नेटवर्क वाले इलाकों में जाने से पहले मैप डाउनलोड कर लें — बिना डेटा भी नेविगेशन चलेगा।",
+      "detailedDescription": "पहाड़ी या दूरदराज के इलाकों में अचानक मोबाइल डेटा गायब हो जाता है। सफर से पहले घर के वाई-फाई पर उस पूरे इलाके का ऑफलाइन मैप डाउनलोड कर लें ताकि इंटरनेट के बिना भी जीपीएस काम करे।",
+      "difficulty": "Intermediate",
+      "displayOrder": 13,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-offline-story",
+          "title": "बिना इंटरनेट भी रास्ता मिलेगा! (Offline Map)",
+          "description": "नो सर्विस आते ही नेविगेशन रुक गया और सुनसान मोड़ पर कोई पूछने वाला नहीं मिला।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-offline-navigation-story-tip83.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-offline-navigation-story-tip83.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "156.png"
+        },
+        {
+          "id": "maps-offline-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: ऑफलाइन मैप डाउनलोड और इस्तेमाल करने के कदम",
+          "description": "प्रोफाइल → Offline Maps → Select your own map → एरिया चौकोर में सेट करके डाउनलोड करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-offline-navigation-steps-tip83.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-offline-navigation-steps-tip83.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "157.png"
+        }
+      ]
+    },
+    {
+      "id": "maps-measure-distance",
+      "categoryId": "maps-travel",
+      "slug": "measure-distance-on-maps",
+      "title": "दो जगहों के बीच की सटीक दूरी नापें (मीटर और किमी में)",
+      "shortDescription": "स्क्रीन पर बिंदु जोड़कर किसी भी जमीन, रास्ते या पाइपलाइन की सही लंबाई बिना फीते के नापें।",
+      "detailedDescription": "केबल बिछाने, पाइपलाइन, खेत की सीमा या वॉक करने के रास्ते की सही लंबाई जानना चाहते हैं? \"Measure Distance\" से आप मैप पर जितने चाहें उतने मोड़ बिंदु (Points) जोड़कर सटीक दूरी नाप सकते हैं।",
+      "difficulty": "Intermediate",
+      "displayOrder": 14,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "maps-measure-story",
+          "title": "दो जगहों के बीच की सटीक दूरी नापें (मीटर और किमी में)",
+          "description": "केबल या पाइप का अंदाज गलत होने से बजट बिगड़ गया और काम अधूरा रह गया।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-measure-distance-story-tip84.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-measure-distance-story-tip84.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "158.png"
+        },
+        {
+          "id": "maps-measure-steps",
+          "title": "समाधान और प्रैक्टिकल कदम: पिन ड्रॉप करके सटीक दूरी नापने के कदम",
+          "description": "मैप पर लॉन्ग प्रेस → Measure distance → पॉइंट जोड़ना और मीटर/किमी में सटीक दूरी देखना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/maps-measure-distance-steps-tip84.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/maps-measure-distance-steps-tip84.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "159.png"
+        }
+      ]
+    },
+    {
+      "id": "travel-rapido-booking",
+      "categoryId": "maps-travel",
+      "slug": "rapido-bike-auto-booking",
+      "title": "Rapido से कम खर्च में बाइक या ऑटो बुक करें (हेलमेट व OTP)",
+      "shortDescription": "कम खर्च में जल्दी पहुंचने के लिए बाइक टैक्सी या ऑटो बुक करना, हेलमेट पहनना व 4-अंकों का OTP।",
+      "detailedDescription": "ट्रैफिक से बचकर जल्दी और कम खर्च में पहुँचना हो तो बाइक टैक्सी या ऑटो बेस्ट विकल्प है। इस पाठ में पिकअप डालना, पहले से किराया देखना और ड्राइवर को सुरक्षित OTP बताना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 16,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "travel-rapido-resource",
+          "title": "Rapido से कम खर्च में बाइक या ऑटो बुक करें (हेलमेट व OTP)",
+          "description": "किफायती लोकल सफर: बाइक टैक्सी और ऑटो बुक करना, हेलमेट सुरक्षा व राइड OTP।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/travel-rapido-bike-auto-booking.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/travel-rapido-bike-auto-booking.png",
+          "displayOrder": 1,
+          "durationOrPages": "गाइड इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "161.png"
+        }
+      ]
+    },
+    {
+      "id": "travel-ola-booking",
+      "categoryId": "maps-travel",
+      "slug": "ola-cab-auto-booking",
+      "title": "Ola से कैब या ऑटो बुक करें (गाड़ी की पहचान व सुरक्षा)",
+      "shortDescription": "फोन से कार या ऑटो बुक करना, नंबर प्लेट व ड्राइवर की पहचान मिलाना और सुरक्षित सफर करना।",
+      "detailedDescription": "परिवार या सामान के साथ सफर के लिए ओला कैब या ऑटो बुक करना सीखें। गाड़ी का नंबर मिलाना, ड्राइवर का नाम जांचना और बैठने से पहले ही किराया तय होने के फायदे समझें।",
+      "difficulty": "Beginner",
+      "displayOrder": 15,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "travel-ola-resource",
+          "title": "Ola से कैब या ऑटो बुक करें (गाड़ी की पहचान व सुरक्षा)",
+          "description": "ओला कैब व ऑटो बुकिंग: कार का प्रकार चुनना, ड्राइवर सत्यापन व सुरक्षित सफर।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/travel-ola-cab-booking-steps.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/travel-ola-cab-booking-steps.png",
+          "displayOrder": 1,
+          "durationOrPages": "गाइड इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "160.png"
+        }
+      ]
+    },
+    {
+      "id": "travel-uber-booking",
+      "categoryId": "maps-travel",
+      "slug": "uber-cab-safety-pin",
+      "title": "Uber का 4-अंकों वाला सेफ्टी PIN (गलत गाड़ी में कभी न बैठें)",
+      "shortDescription": "भीड़भाड़ में सही कैब पहचानने के लिए 4-अंकों का राइड पिन और ड्राइवर सत्यापन।",
+      "detailedDescription": "उबर का 4-डिजिट राइड पिन एक शानदार सुरक्षा फीचर है। जब तक आप गाड़ी के अंदर बैठकर ड्राइवर को यह पिन नहीं बताते, राइड शुरू ही नहीं हो सकती। साथ ही परिवार के साथ लाइव ट्रिप शेयर करना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 17,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "travel-uber-resource",
+          "title": "Uber का 4-अंकों वाला सेफ्टी PIN (गलत गाड़ी में कभी न बैठें)",
+          "description": "नंबर प्लेट मिलान, 4-अंकों का सेफ्टी पिन और परिवार के साथ लाइव ट्रिप शेयर।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/travel-uber-cab-booking-steps.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/travel-uber-cab-booking-steps.png",
+          "displayOrder": 1,
+          "durationOrPages": "गाइड इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "162.png"
+        }
+      ]
+    },
+    {
+      "id": "travel-blablacar-carpooling",
+      "categoryId": "maps-travel",
+      "slug": "blablacar-intercity-carpooling",
+      "title": "दूसरे शहर जाने के लिए सस्ती और सुरक्षित शेयर्ड कार (BlaBlaCar)",
+      "shortDescription": "दो शहरों के बीच वेरीफाइड प्रोफाइल वाले ड्राइवर की खाली सीट शेयर करके आरामदायक और किफायती सफर करें।",
+      "detailedDescription": "एक शहर से दूसरे शहर जाना हो तो महंगी टैक्सी के बजाय प्राइवेट कारपूलिंग एक सुरक्षित और किफायती विकल्प है। ड्राइवर की सरकारी आईडी व रेटिंग देखना और शिष्टाचार के नियम समझें।",
+      "difficulty": "Intermediate",
+      "displayOrder": 18,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "travel-blablacar-resource",
+          "title": "दूसरे शहर जाने के लिए सस्ती और सुरक्षित शेयर्ड कार (BlaBlaCar)",
+          "description": "वेरीफाइड ड्राइवर चुनना, सीट बुक करना और सहयात्री सुरक्षा नियम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/travel-blablacar-carpooling-guide.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/travel-blablacar-carpooling-guide.png",
+          "displayOrder": 1,
+          "durationOrPages": "गाइड इन्फोग्राफिक",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "163.png"
+        }
+      ]
+    },
+    {
+      "id": "travel-uts-rail-tickets",
+      "categoryId": "maps-travel",
+      "slug": "uts-paperless-rail-tickets",
+      "title": "बिना लाइन में लगे मोबाइल से प्लेटफॉर्म व लोकल टिकट लें (UTS)",
+      "shortDescription": "स्टेशन की लंबी लाइन से छुटकारा — भारतीय रेल के आधिकारिक UTS ऐप से 1 मिनट में टिकट बनाएं।",
+      "detailedDescription": "स्टेशन पर ट्रेन आने वाली है और टिकट काउंटर पर 50 लोगों की भीड़! यूटीएस (UTS) ऐप से आप स्टेशन के पास पहुँचते ही अपने फोन से पेपरलेस जनरल टिकट या प्लेटफॉर्म टिकट तुरंत बना सकते हैं।",
+      "difficulty": "Beginner",
+      "displayOrder": 19,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "travel-uts-resource",
+          "title": "बिना लाइन में लगे मोबाइल से प्लेटफॉर्म व लोकल टिकट लें (UTS)",
+          "description": "पेपरलेस टिकट बुकिंग, आर-वॉलेट/यूपीआई भुगतान और टीटीई को मोबाइल टिकट दिखाना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/travel-uts-local-train-tickets.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/travel-uts-local-train-tickets.png",
+          "displayOrder": 1,
+          "durationOrPages": "यूटिलिटी गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "90.png"
+        }
+      ]
+    },
+    {
+      "id": "travel-irctc-ticket-booking",
+      "categoryId": "maps-travel",
+      "slug": "irctc-train-ticket-booking",
+      "title": "घर बैठे ट्रेन की कन्फर्म टिकट बुक करें (IRCTC Rail Connect)",
+      "shortDescription": "दलालों के बिना अपनी पसंद की ट्रेन, सीट उपलब्धता देखना और 10-अंकों का PNR पाना।",
+      "detailedDescription": "ट्रेन की कन्फर्म सीट बुक करने के लिए किसी एजेंट को एक्स्ट्रा पैसे देने की जरूरत नहीं। आईआरसीटीसी रेल कनेक्ट ऐप से अपनी पसंद की ट्रेन, क्लास और सीट चुनकर ऑनलाइन टिकट बुक करना सीखें।",
+      "difficulty": "Intermediate",
+      "displayOrder": 20,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "travel-irctc-resource",
+          "title": "घर बैठे ट्रेन की कन्फर्म टिकट बुक करें (IRCTC Rail Connect)",
+          "description": "ट्रेन सर्च, स्लीपर/थर्ड एसी सीट उपलब्धता, यात्री विवरण और पीएनआर जेनरेशन।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/travel-irctc-train-ticket-booking.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/travel-irctc-train-ticket-booking.png",
+          "displayOrder": 1,
+          "durationOrPages": "यूटिलिटी गाइड",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "91.png"
+        }
+      ]
+    },
+    {
+      "id": "travel-fastag-recharge",
+      "categoryId": "maps-travel",
+      "slug": "fastag-toll-recharge",
+      "title": "FASTag ऑनलाइन रिचार्ज करें (टोल पर बिना रुके निकलें)",
+      "shortDescription": "टोल प्लाजा पर दोगुने जुर्माने से बचें — यूपीआई से फास्टैग रिचार्ज और बैलेंस चेक करने का आसान तरीका।",
+      "detailedDescription": "टोल बूथ पर कम बैलेंस की वजह से दो गुना जुर्माना लग सकता है या गाड़ी रोक दी जाती है। इस पाठ में बैंक या यूपीआई ऐप से 1 मिनट में फास्टैग रिचार्ज करना और बैलेंस चेक करना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 21,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "travel-fastag-resource",
+          "title": "FASTag ऑनलाइन रिचार्ज करें (टोल पर बिना रुके निकलें)",
+          "description": "गाड़ी नंबर से फास्टैग रिचार्ज, यूपीआई भुगतान और टोल बैलेंस स्टेटस चेक।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/maps-travel/travel-fastag-toll-recharge.png",
+          "directContentUrl": "/assets/smartclass-part2/maps-travel/travel-fastag-toll-recharge.png",
+          "displayOrder": 1,
+          "durationOrPages": "यूटिलिटी गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "88.png"
+        }
+      ]
+    },
+    {
+      "id": "safety-faq-cyber-defense",
+      "slug": "digital-safety-faq-10-rules",
+      "title": "डिजिटल सुरक्षा के 10 जरूरी सवाल-जवाब",
+      "shortDescription": "ओटीपी, स्क्रीन लॉक, फर्जी कॉल और 1930 हेल्पलाइन के 10 बुनियादी नियम।",
+      "detailedDescription": "डिजिटल सुरक्षा को लेकर मन में उठने वाले रोजमर्रा के 10 सवालों के सरल और प्रामाणिक जवाब। जानें कब सतर्क रहना है और कैसे बिना डरे आत्मविश्वास से फोन चलाना है।",
+      "difficulty": "Beginner",
+      "displayOrder": 1,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-faq-10-rules-poster",
+          "title": "डिजिटल सुरक्षा के 10 रोज़मर्रा के सवाल-जवाब",
+          "description": "ओटीपी प्राइवेसी, अनजान लिंक, स्क्रीन शेयरिंग और 1930 हेल्पलाइन का संपूर्ण संदर्भ चार्ट।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-faq-10-cyber-defense-rules.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-faq-10-cyber-defense-rules.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र संदर्भ पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "11.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-device-security-pillars",
+      "slug": "smartphone-security-pillars",
+      "title": "फोन की मजबूत सुरक्षा — स्क्रीन लॉक व पिन",
+      "shortDescription": "6 अंकों का पिन और लॉकस्क्रीन इमरजेंसी नंबर सेट करके फोन सुरक्षित बनाएं।",
+      "detailedDescription": "फोन खुला छूट जाने पर कोई भी परिचित या अजनबी निजी फोटो, चैट और बैंक मैसेज देख सकता है। इस पाठ में मजबूत पिन और 2 मिनट में सुरक्षा ताला लगाना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 2,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-device-security-pillars-story",
+          "title": "पहले फ़ोन को सुरक्षित बनाएं (भाग 1: संकल्पना)",
+          "description": "फोन सुरक्षा की 10 बुनियादी आदतें: स्क्रीन लॉक, बायोमेट्रिक्स और लॉकस्क्रीन संपर्क।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-device-security-pillars-concept.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-device-security-pillars-concept.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "14.png"
+        },
+        {
+          "id": "safety-device-security-pillars-steps",
+          "title": "समाधान व प्रैक्टिकल कदम: स्क्रीन लॉक व बायोमेट्रिक्स सेट करें",
+          "description": "Settings > Security में जाकर 6 अंकों का पिन, फिंगरप्रिंट और ओनर इन्फो सेट करने के 4 कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-screen-lock-biometrics-setup-steps.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-screen-lock-biometrics-setup-steps.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "15.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-monthly-digital-health-check",
+      "slug": "monthly-digital-health-check",
+      "title": "महीने में एक बार फोन की डिजिटल सर्विसिंग",
+      "shortDescription": "5 मिनट में अनुपयोगी ऐप्स हटाएं, परमिशन जांचें और बैकअप की तारीख देखें।",
+      "detailedDescription": "महीनों तक फोन इस्तेमाल करते रहने से पुराने अनजान ऐप्स फोन की मेमोरी और बैटरी खाते हैं। 5 मिनट की मासिक सर्विसिंग से फोन तेज और सुरक्षित रहता है।",
+      "difficulty": "Beginner",
+      "displayOrder": 3,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-monthly-health-check-story",
+          "title": "मासिक डिजिटल सर्विसिंग (भाग 1: गैर-जरूरी ऐप्स व परमिशन)",
+          "description": "कार सर्विसिंग की तरह 5 मिनट की फोन जांच: अनुपयोगी ऐप्स हटाना और परमिशन ऑडिट।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-monthly-health-check-apps-permissions.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-monthly-health-check-apps-permissions.png",
+          "displayOrder": 1,
+          "durationOrPages": "सर्विसिंग इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "62.png"
+        },
+        {
+          "id": "safety-monthly-health-check-steps",
+          "title": "समाधान व प्रैक्टिकल कदम: क्लाउड और बैकअप का मासिक ऑडिट",
+          "description": "Google Photos और WhatsApp बैकअप की तारीख जांचना ताकि फोन खराब होने पर डेटा सुरक्षित रहे।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-monthly-backup-health-check-audit.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-monthly-backup-health-check-audit.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "63.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-lost-mode-find-my-device",
+      "slug": "lost-mode-find-my-device",
+      "title": "फोन खोने पर तुरंत \"Lost Mode\" चालू करें",
+      "shortDescription": "दूसरे फोन या कंप्यूटर से स्क्रीन लॉक करें और अपना दूसरा नंबर स्क्रीन पर दिखाएं।",
+      "detailedDescription": "फोन ऑटो, टैक्सी या दुकान में छूटने पर android.com/find से दूर बैठे स्क्रीन लॉक करें और पाने वाले के लिए अपना दूसरा नंबर स्क्रीन पर दिखाएं।",
+      "difficulty": "Beginner",
+      "displayOrder": 4,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-lost-mode-find-my-device-info",
+          "title": "खोए फोन में तुरंत Lost Mode चालू करें (Find My Device)",
+          "description": "android.com/find से रिमोट स्क्रीन लॉक, ओनर मैसेज और रिंग करवाने के चरण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-lost-mode-find-my-device.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-lost-mode-find-my-device.png",
+          "displayOrder": 1,
+          "durationOrPages": "इमरजेंसी गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "56.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-emergency-ready-phone",
+      "slug": "emergency-ready-phone-checklist",
+      "title": "आपातकाल से पहले 3 जरूरी फोन सेटिंग्स",
+      "shortDescription": "फोन खोने से पहले Find My Device, मजबूत पिन और इमरजेंसी नंबर ऑन रखें।",
+      "detailedDescription": "फोन अचानक खोने पर सारा संपर्क न कटे, इसके लिए Find My Device, मजबूत स्क्रीन लॉक और लॉकस्क्रीन इमरजेंसी नंबर पहले से चालू रखना जरूरी है।",
+      "difficulty": "Beginner",
+      "displayOrder": 5,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-emergency-ready-story",
+          "title": "तैयारी आज, सुरक्षा हमेशा (भाग 1: फोन खोने का संकट)",
+          "description": "फोन खोने या चोरी होने पर जीवन न रुके — आपातकालीन तैयारी का महत्व।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-emergency-readiness-situation.jpg",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-emergency-readiness-situation.jpg",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "64.jpg"
+        },
+        {
+          "id": "safety-emergency-ready-steps",
+          "title": "समाधान व प्रैक्टिकल कदम: 3 जरूरी प्री-लॉस सुरक्षा सेटिंग्स",
+          "description": "Find My Device ON, मजबूत पिन और लॉकस्क्रीन इमरजेंसी कॉन्टैक्ट चालू करने के कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-emergency-ready-phone-3-checks.jpg",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-emergency-ready-phone-3-checks.jpg",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "65.jpg"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-imei-record-and-emergency-hotlines",
+      "slug": "imei-record-emergency-diary",
+      "title": "IMEI नंबर और जरूरी हेल्पलाइन डायरी",
+      "subtitle": "चोरी या गुमशुदगी के समय पुलिस और बैंक को तुरंत देने वाले जरूरी नंबर",
+      "shortDescription": "*#06# डायल करके 15 अंकों का IMEI और बैंक के नंबर डायरी में लिखकर रखें।",
+      "detailedDescription": "फोन चोरी होने पर पुलिस और टेलीकॉम ऑपरेटर सबसे पहले IMEI नंबर मांगते हैं। घर की डायरी में IMEI और बैंक कस्टमर केयर नंबर लिखकर रखने का महत्व।",
+      "difficulty": "Beginner",
+      "displayOrder": 6,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-imei-record-info",
+          "title": "IMEI नंबर व जरूरी ऑफलाइन हेल्पलाइन्स की डायरी",
+          "description": "*#06# से 15 अंकों का IMEI नोट करना और बैंक/सिम/डॉक्टर के ऑफलाइन नंबर सुरक्षित रखना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-imei-record-and-emergency-hotlines.jpg",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-imei-record-and-emergency-hotlines.jpg",
+          "displayOrder": 1,
+          "durationOrPages": "सुरक्षा रिकॉर्ड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "66.jpg"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-google-account-lockdown",
+      "slug": "google-account-5-minute-lockdown",
+      "title": "5 मिनट में Google अकाउंट पर सुरक्षा का ताला",
+      "shortDescription": "2-Step Verification (2FA) चालू करके ईमेल और निजी डेटा को सुरक्षित रखें।",
+      "detailedDescription": "गूगल अकाउंट आपके पूरे फोन की चाबी है। 5 मिनट में 2-स्टेप वेरिफिकेशन चालू करके अपने पासवर्ड को अभेद्य बनाएं ताकि कोई दूसरा लॉगिन न कर सके।",
+      "difficulty": "Beginner",
+      "displayOrder": 7,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-google-lockdown-story",
+          "title": "डिजिटल पहचान पर हमला (भाग 1: हैकिंग और फ्रॉड का डर)",
+          "description": "ईमेल व गूगल अकाउंट हैक होने की आशंका और 2FA की अनिवार्य आवश्यकता।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-cyber-attack-identity-threat-story.jpg",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-cyber-attack-identity-threat-story.jpg",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "67.jpg"
+        },
+        {
+          "id": "safety-google-lockdown-steps",
+          "title": "समाधान व प्रैक्टिकल कदम: 5 मिनट में 2FA और रिकवरी सेटिंग्स",
+          "description": "myaccount.google.com पर जाकर 2-Step Verification और Recovery Email जोड़ने के 4 कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-5-minute-google-account-lockdown.jpg",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-5-minute-google-account-lockdown.jpg",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "68.jpg"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-printable-digital-emergency-kit",
+      "slug": "printable-digital-emergency-kit",
+      "title": "घर में रखें प्रिंटेड डिजिटल इमरजेंसी पर्ची",
+      "subtitle": "स्मार्टफोन न होने पर भी संकट से उबारने वाली एक जरूरी कागजी पर्ची",
+      "shortDescription": "फोन बंद होने पर काम आने वाले बैंक खाते, शाखा और हेल्पलाइन नंबर की कागजी किट।",
+      "detailedDescription": "फोन खो जाने पर बैंक खाता नंबर या कस्टमर केयर याद नहीं रहते। एक सादे कागज पर जरूरी हेल्पलाइन और खाता नंबर लिखकर सुरक्षित रखने की आपातकालीन किट।",
+      "difficulty": "Beginner",
+      "displayOrder": 8,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-printable-emergency-kit-info",
+          "title": "प्रिंटेड डिजिटल इमरजेंसी किट (कागजी पर्ची पर जरूरी विवरण)",
+          "description": "बैंक खाते, हेल्पलाइन, IMEI और बैकअप कोड्स की ऑफलाइन सुरक्षित किट तैयार करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-printable-digital-emergency-kit.jpg",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-printable-digital-emergency-kit.jpg",
+          "displayOrder": 1,
+          "durationOrPages": "सुरक्षा किट",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "69.jpg"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-emergency-masterclass-roadmap",
+      "slug": "emergency-masterclass-roadmap",
+      "title": "संकट के समय क्या करें? 9 स्थितियों का रोडमैप",
+      "shortDescription": "फोन चोरी, ठगी, खोए दस्तावेज और मेडिकल इमरजेंसी का संपूर्ण मास्टर चार्ट।",
+      "detailedDescription": "फोन खोना, गलत पैसे कटना, फर्जी मैसेज, खोए सरकारी दस्तावेज, मेडिकल इमरजेंसी, खाता लॉक होना या डिजिटल अरेस्ट का डर — 9 संकटों की त्वरित एक्शन डायरेक्टरी।",
+      "difficulty": "Beginner",
+      "displayOrder": 9,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-emergency-roadmap-poster",
+          "title": "अगर कुछ गलत हो जाए तो? — 9 संकटकालीन परिस्थितियों का संपूर्ण रोडमैप",
+          "description": "9 प्रमुख आपातकालीन परिस्थितियों और उनके त्वरित समाधान का मास्टर संदर्भ रोडमैप।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-9-part-emergency-masterclass-roadmap.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-9-part-emergency-masterclass-roadmap.png",
+          "displayOrder": 1,
+          "durationOrPages": "मास्टर रोडमैप पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "166.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-part1-7-urgent-crisis-situations",
+      "slug": "7-urgent-emergency-situations",
+      "title": "7 गंभीर आपातकालीन स्थितियां और तुरंत कदम",
+      "shortDescription": "कार्ड ब्लॉक, गलत यूपीआई या स्क्रीन हैक होने पर सबसे पहले क्या करें।",
+      "detailedDescription": "डिजिटल संकट अचानक आता है। एटीएम में कार्ड फंसना, गलत यूपीआई ट्रांसफर या स्क्रीन पर अनजान हलचल दिखते ही उठाए जाने वाले पहले कदम की स्पष्ट गाइड।",
+      "difficulty": "Beginner",
+      "displayOrder": 10,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-part1-urgent-situations-info",
+          "title": "7 गंभीर आपातकालीन स्थितियां और त्वरित प्राथमिक कदम",
+          "description": "फोन चोरी, कार्ड ब्लॉक, गलत यूपीआई ट्रांसफर और स्क्रीन शेयरिंग में पहला कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part1-7-urgent-crisis-situations.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part1-7-urgent-crisis-situations.png",
+          "displayOrder": 1,
+          "durationOrPages": "क्राइसिस गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "167.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-fake-sms-malicious-apps",
+      "slug": "fake-sms-malicious-apps",
+      "title": "फर्जी SMS, अनजान लिंक और लॉटरी स्कैम",
+      "shortDescription": "बिजली बिल कटने के फर्जी मैसेज और हानिकारक .apk फाइलों से बचने के 5 नियम।",
+      "detailedDescription": "ठग बिजली बिल या लॉटरी के नाम पर घबराहट पैदा करते हैं। फर्जी मैसेज की बनावट पहचानना और अनजान लिंक या AnyDesk/APK डाउनलोड न करने के 5 नियम।",
+      "difficulty": "Beginner",
+      "displayOrder": 11,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-fake-sms-story",
+          "title": "फर्जी SMS व अनजान लिंक (भाग 1: फ्रॉड से बचने के 5 नियम)",
+          "description": "संदिग्ध मैसेज, बैंक डेबिट अलर्ट और अनजान ऐप डाउनलोड से जुड़े 5 सुरक्षा नियम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part2a-suspicious-sms-links-rules.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part2a-suspicious-sms-links-rules.png",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी इन्फोग्राफिक",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "168.png"
+        },
+        {
+          "id": "safety-fake-sms-steps",
+          "title": "समाधान व प्रैक्टिकल कदम: लॉटरी व बिल स्कैम की बनावट पहचानें",
+          "description": "₹25,000 लॉटरी व बिजली बिल मैसेज की पहचान और स्पैम रिपोर्ट करने के कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part2b-fake-lottery-bill-sms-anatomy.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part2b-fake-lottery-bill-sms-anatomy.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "169.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-part3-lost-documents-digilocker-recovery",
+      "slug": "lost-documents-digilocker-recovery",
+      "title": "खोए सरकारी दस्तावेज: DigiLocker से निकालें",
+      "shortDescription": "आधार, पैन और ड्राइविंग लाइसेंस की कानूनी रूप से मान्य डिजिटल कॉपी तुरंत पाएं।",
+      "detailedDescription": "सफर में असली कार्ड खो जाने पर परेशान न हों। भारत सरकार के DigiLocker ऐप से 2 मिनट में सरकार द्वारा मान्य डिजिटल दस्तावेज डाउनलोड करना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 12,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-lost-documents-digilocker-info",
+          "title": "खोए सरकारी दस्तावेज: DigiLocker से तुरंत वैध कॉपी निकालें",
+          "description": "आधार, पैन, ड्राइविंग लाइसेंस और आयुष्मान कार्ड की कानूनी डिजिटल कॉपी डाउनलोड करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part3-lost-documents-digilocker-recovery.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part3-lost-documents-digilocker-recovery.png",
+          "displayOrder": 1,
+          "durationOrPages": "दस्तावेज गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "170.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-part4-digital-health-emergency-teleconsult",
+      "slug": "digital-health-emergencies-teleconsult",
+      "title": "स्वास्थ्य इमरजेंसी: 112/108 एम्बुलेंस व डॉक्टर",
+      "shortDescription": "गंभीर स्थिति में 112/108 और सामान्य सलाह के लिए ई-संजीवनी डॉक्टर सेवा।",
+      "detailedDescription": "घर में अचानक तबीयत बिगड़ने पर eSanjeevani (मुफ्त सरकारी डॉक्टर) और आपातकालीन नंबर 112/108 डायल करके तुरंत चिकित्सा सहायता पाने की सरल गाइड।",
+      "difficulty": "Beginner",
+      "displayOrder": 13,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-digital-health-teleconsult-info",
+          "title": "स्वास्थ्य इमरजेंसी: 112/108 एम्बुलेंस व ई-संजीवनी डॉक्टर सलाह",
+          "description": "112/108 राष्ट्रीय हेल्पलाइन और eSanjeevani टेली-परामर्श से डॉक्टर सहायता।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part4-digital-health-emergency-teleconsult.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part4-digital-health-emergency-teleconsult.png",
+          "displayOrder": 1,
+          "durationOrPages": "स्वास्थ्य गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "171.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-part5-cyber-helpline-1930-ceir-blocking",
+      "slug": "cyber-helpline-1930-ceir",
+      "title": "साइबर हेल्पलाइन 1930 और CEIR पोर्टल",
+      "shortDescription": "ऑनलाइन ठगी की तुरंत रिपोर्टिंग और खोए फोन का हैंडसेट पूरे देश में ब्लॉक करना।",
+      "detailedDescription": "ऑनलाइन वित्तीय फ्रॉड होने पर 1930 हेल्पलाइन पर कॉल करने और ceir.gov.in पोर्टल पर खोए फोन का IMEI देश के सभी सिम नेटवर्क पर ब्लॉक करने की प्रक्रिया।",
+      "difficulty": "Beginner",
+      "displayOrder": 14,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-cyber-helpline-ceir-info",
+          "title": "साइबर हेल्पलाइन 1930 व CEIR पोर्टल से खोया फोन ब्लॉक करना",
+          "description": "1930 हेल्पलाइन पर शिकायत और ceir.gov.in से खोए हैंडसेट को ब्लॉक करने की विधि।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part5-cyber-helpline-1930-ceir-blocking.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part5-cyber-helpline-1930-ceir-blocking.png",
+          "displayOrder": 1,
+          "durationOrPages": "राष्ट्रीय हेल्पलाइन्स",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "172.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-part6-account-lockout-password-reset",
+      "slug": "account-lockout-password-reset",
+      "title": "पासवर्ड भूल जाएं तो सुरक्षित रीसेट करें",
+      "shortDescription": "गूगल व ईमेल अकाउंट लॉक होने पर बिना घबराए नया पासवर्ड बनाने की विधि।",
+      "detailedDescription": "पासवर्ड भूल जाने पर बार-बार गलत पासवर्ड डालकर अकाउंट ब्लॉक न करें। Forgot Password और g.co/recover के जरिए सुरक्षित रूप से नया पासवर्ड बनाना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 15,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-account-lockout-reset-info",
+          "title": "अकाउंट लॉकआउट व पासवर्ड रीसेट करने का सुरक्षित तरीका",
+          "description": "Forgot Password और रिकवरी नंबर से पासवर्ड रीसेट करने के चरण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part6-account-lockout-password-reset.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part6-account-lockout-password-reset.png",
+          "displayOrder": 1,
+          "durationOrPages": "अकाउंट रिकवरी",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "173.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-part7-payment-hurdles-collect-traps",
+      "slug": "payment-hurdles-collect-traps",
+      "title": "खाते से गलत पैसे कटें या UPI अटके तो क्या करें",
+      "shortDescription": "एटीएम में पैसे कटना, पेंडिंग यूपीआई और धोखेबाज \"पेमेंट रिक्वेस्ट\" से बचाव।",
+      "detailedDescription": "एटीएम में पैसे कटने पर बैंक रिफंड नियम, यूपीआई पेंडिंग ट्रांजैक्शन की समझ और \"पैसे पाने के लिए पिन डालें\" जैसे धोखेबाज पेमेंट रिक्वेस्ट से बचाव।",
+      "difficulty": "Beginner",
+      "displayOrder": 16,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-payment-traps-info",
+          "title": "गलत पैसे कटना, पेंडिंग यूपीआई व पेमेंट रिक्वेस्ट स्कैम",
+          "description": "बैंक रिफंड नियम, ऑटो-पे कैंसल करना और यूपीआई पिन के फ्रॉड ट्रैप से बचाव।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part7-payment-hurdles-collect-traps.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part7-payment-hurdles-collect-traps.png",
+          "displayOrder": 1,
+          "durationOrPages": "पेमेंट सुरक्षा",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "174.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-part8-hardware-freeze-black-screen-restart",
+      "slug": "hardware-freeze-black-screen-restart",
+      "title": "फोन हैंग या स्क्रीन काली होने पर फोर्स रीस्टार्ट",
+      "shortDescription": "पावर + वॉल्यूम डाउन बटन दबाकर फोन को खुद रीस्टार्ट करने का आसान तरीका।",
+      "detailedDescription": "फोन पूरी तरह फ्रीज होने या स्क्रीन काली पड़ने पर दुकान ले जाने से पहले पावर + वॉल्यूम डाउन बटन दबाकर Force Restart करने का सरल घरेलू तरीका।",
+      "difficulty": "Beginner",
+      "displayOrder": 17,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-hardware-freeze-info",
+          "title": "फोन हैंग, ब्लैक स्क्रीन व टच न चलने पर फोर्स रीस्टार्ट",
+          "description": "Force Restart के स्टेप्स, चार्जिंग चेक और गर्म फोन को ठंडा करने के सुरक्षित नियम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part8-hardware-freeze-black-screen-restart.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part8-hardware-freeze-black-screen-restart.png",
+          "displayOrder": 1,
+          "durationOrPages": "हार्डवेयर गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "175.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-part9-digital-arrest-scam-psychology",
+      "slug": "digital-arrest-scam-defense",
+      "title": "\"डिजिटल अरेस्ट\" और फर्जी पुलिस कॉल से बचाव",
+      "shortDescription": "वीडियो कॉल पर गिरफ्तारी का डर दिखाकर पैसे ऐंठने वाली ठगी का पर्दाफाश।",
+      "detailedDescription": "ठग वीडियो कॉल पर नकली पुलिस अफसर बनकर पैसे ऐंठते हैं। जानें कि भारत के कानून में डिजिटल अरेस्ट जैसी कोई चीज नहीं होती और सरकारी एजेंसियां कभी पैसे नहीं मांगतीं।",
+      "difficulty": "Beginner",
+      "displayOrder": 18,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-digital-arrest-scam-info",
+          "title": "डिजिटल अरेस्ट व पार्सल फ्रॉड: पुलिस कभी वीडियो कॉल पर अरेस्ट नहीं करती",
+          "description": "डिजिटल अरेस्ट की कानूनी सच्चाई, स्कैमर्स का डर का मनोविज्ञान और तुरंत फोन काटने का नियम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-part9-digital-arrest-scam-psychology.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-part9-digital-arrest-scam-psychology.png",
+          "displayOrder": 1,
+          "durationOrPages": "स्कैम साइकोलॉजी",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "176.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-incident-response-critical-first-5-minutes",
+      "slug": "first-5-minutes-fraud-response",
+      "title": "फ्रॉड होते ही पहले 5 मिनट में क्या करें",
+      "shortDescription": "इंटरनेट बंद करना, बैंक कार्ड ब्लॉक कराना और 1930 पर कॉल करने का प्रोटोकॉल।",
+      "detailedDescription": "गलती से फ्रॉड लिंक पर क्लिक होने या पैसे कटने के बाद घबराएं नहीं। इंटरनेट बंद करने, बैंक कार्ड ब्लॉक कराने और 1930 पर कॉल करने का मिनट-दर-मिनट प्रोटोकॉल।",
+      "difficulty": "Beginner",
+      "displayOrder": 19,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-incident-first-5-minutes-info",
+          "title": "साइबर फ्रॉड के पहले 5 मिनट: गोल्डन ऑवर में बैंक व 1930 एक्शन",
+          "description": "इंटरनेट बंद करने, कार्ड ब्लॉक कराने और 1930 हेल्पलाइन पर कॉल करने का प्रोटोकॉल।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-incident-response-critical-first-5-minutes.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-incident-response-critical-first-5-minutes.png",
+          "displayOrder": 1,
+          "durationOrPages": "गोल्डन ऑवर रिस्पॉन्स",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "177.png"
+        }
+      ],
+      "categoryId": "digital-safety"
+    },
+    {
+      "id": "safety-whatsapp-unauthorized-messages",
+      "slug": "whatsapp-unauthorized-messages-recovery",
+      "title": "अनजान WhatsApp मैसेज जाएं तो क्या करें",
+      "shortDescription": "Linked Devices से अज्ञात कंप्यूटर लॉग आउट करें और 2FA पिन चालू करें।",
+      "detailedDescription": "परिचित कहें कि आपके नंबर से अजीब मैसेज या पैसे की मांग आ रही है, तो तुरंत Linked Devices चेक करें, अज्ञात कंप्यूटर से लॉग आउट करें और अकाउंट रीसेट करें।",
+      "difficulty": "Beginner",
+      "displayOrder": 20,
+      "presentationStyle": "situation-based",
+      "resources": [
+        {
+          "id": "safety-whatsapp-triage-story",
+          "title": "अनजान WhatsApp मैसेज (भाग 1: Linked Devices की जांच)",
+          "description": "संदिग्ध मैसेज के लक्षण और अनजान कंप्यूटर पर व्हाट्सएप लिंक होने की जांच।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-whatsapp-unauthorized-messages-triage.jpg",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-whatsapp-unauthorized-messages-triage.jpg",
+          "displayOrder": 1,
+          "durationOrPages": "लक्षण व जांच",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "180.jpg"
+        },
+        {
+          "id": "safety-whatsapp-triage-steps",
+          "title": "समाधान व प्रैक्टिकल कदम: व्हाट्सएप अकाउंट रिकवरी डिसीजन ट्री",
+          "description": "Linked Devices से लॉग आउट करना, 2FA पिन लगाना और व्हाट्सएप सपोर्ट से रिकवरी।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-safety/safety-whatsapp-account-recovery-decision-tree.jpg",
+          "directContentUrl": "/assets/smartclass-part2/digital-safety/safety-whatsapp-account-recovery-decision-tree.jpg",
+          "displayOrder": 2,
+          "durationOrPages": "प्रैक्टिकल कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "181.jpg"
+        }
+      ],
+      "categoryId": "digital-safety"
     }
   ]
 }

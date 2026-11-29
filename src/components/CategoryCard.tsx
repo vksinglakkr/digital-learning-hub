@@ -11,7 +11,10 @@ import {
   Layers,
   Mail,
   Calendar,
-  ShieldCheck
+  ShieldCheck,
+  ShieldAlert,
+  Camera,
+  Navigation
 } from 'lucide-react'
 import type { CategoryItem } from '../types'
 
@@ -57,6 +60,27 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
           cardHover: 'hover:border-emerald-300',
           desc: 'सीखें • समझें • सुरक्षित रहें — डिजिटल साथी व 72 सचित्र गाइड्स।'
         }
+      case 'digital-safety':
+        return {
+          icon: <ShieldAlert className="w-8 h-8 text-amber-600" />,
+          iconBg: 'bg-amber-50 border-amber-200/80',
+          cardHover: 'hover:border-amber-300',
+          desc: 'ऑनलाइन धोखाधड़ी से बचें, मोबाइल सुरक्षित रखें और जरूरत पड़ने पर सही मदद पाएँ।'
+        }
+      case 'camera-photos':
+        return {
+          icon: <Camera className="w-8 h-8 text-rose-600" />,
+          iconBg: 'bg-rose-50 border-rose-200/80',
+          cardHover: 'hover:border-rose-300',
+          desc: 'पारिवारिक यादें सुरक्षित रखें और कैमरे के स्मार्ट फीचर्स सीखें।'
+        }
+      case 'maps-travel':
+        return {
+          icon: <Navigation className="w-8 h-8 text-sky-600" />,
+          iconBg: 'bg-sky-50 border-sky-200/80',
+          cardHover: 'hover:border-sky-300',
+          desc: 'रास्ता ढूँढना हो, Cab बुलानी हो या Train से जाना हो — मोबाइल बने आपका मददगार!'
+        }
       default: {
         let iconElem = <Layers className="w-8 h-8 text-teal-600" />
         if (category.iconName === 'BarChart3') iconElem = <BarChart3 className="w-8 h-8 text-teal-600" />
@@ -94,6 +118,16 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
             {desc || category.description}
           </p>
+          {(category.id === 'maps-travel' || category.slug === 'maps-travel') && (
+            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1">
+              Google Maps • Cab & Auto • Train • FASTag
+            </p>
+          )}
+          {(category.id === 'digital-safety' || category.slug === 'digital-safety') && (
+            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1">
+              साइबर सुरक्षा • 1930 हेल्पलाइन • CEIR • फ्रॉड से बचाव
+            </p>
+          )}
         </div>
       </div>
 

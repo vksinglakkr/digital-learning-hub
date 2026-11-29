@@ -35,6 +35,7 @@ import {
   clearAllStoredKnownSkills,
   type PracticalRecommendation
 } from '../../data/digitalBankingCapabilityData'
+import { resolveAssetUrl } from '../../utils/assetUrl'
 
 import type { DigitalBankingTab } from './DigitalBankingView'
 
@@ -565,13 +566,13 @@ export const CapabilityAssessment: React.FC<CapabilityAssessmentProps> = ({
                     <div className="lg:col-span-4 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-center">
                       <div className="relative group overflow-hidden rounded-xl bg-white border border-slate-200 aspect-[4/3] flex items-center justify-center">
                         <img
-                          src={rec.infographicPreview}
+                          src={resolveAssetUrl(rec.infographicPreview)}
                           alt={rec.infographicTitle}
                           className="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform"
                           loading="lazy"
                         />
                         <button
-                          onClick={() => onOpenZoom(rec.infographicPreview, rec.infographicTitle)}
+                          onClick={() => onOpenZoom(resolveAssetUrl(rec.infographicPreview), rec.infographicTitle)}
                           className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-1.5 text-white text-xs font-bold transition-opacity cursor-pointer"
                         >
                           <ZoomIn className="w-4 h-4" />

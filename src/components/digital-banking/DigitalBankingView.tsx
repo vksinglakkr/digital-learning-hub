@@ -52,6 +52,7 @@ import {
 
 import { saveStoredSaathiCurrentQuestion } from '../../data/digitalBankingSaathiData'
 import { DigitalSaathiPilot } from './DigitalSaathiPilot'
+import { resolveAssetUrl } from '../../utils/assetUrl'
 
 export type DigitalBankingTab =
   | 'capability'
@@ -668,7 +669,7 @@ export const DigitalBankingView: React.FC = () => {
                       className="group relative bg-slate-100 rounded-xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-md transition-all cursor-zoom-in"
                     >
                       <img
-                        src={imgUrl}
+                        src={resolveAssetUrl(imgUrl)}
                         alt={`${viewerData.title} infographic ${idx + 1}`}
                         className="w-full h-auto object-contain max-h-96"
                         loading="lazy"
@@ -1344,11 +1345,11 @@ export const DigitalBankingView: React.FC = () => {
 
                     {/* Infographic Thumbnail */}
                     <div
-                      onClick={() => setZoomedImage({ url: habit.imagePath, title: habit.title })}
+                      onClick={() => setZoomedImage({ url: resolveAssetUrl(habit.imagePath), title: habit.title })}
                       className="group relative bg-slate-100 rounded-xl overflow-hidden mb-4 border border-slate-200 cursor-zoom-in"
                     >
                       <img
-                        src={habit.imagePath}
+                        src={resolveAssetUrl(habit.imagePath)}
                         alt={habit.title}
                         className="w-full h-44 object-cover object-top"
                         loading="lazy"
@@ -1526,11 +1527,11 @@ export const DigitalBankingView: React.FC = () => {
                                 <span className="text-[10px] text-teal-700 font-bold">सचित्र</span>
                               </div>
                               <div
-                                onClick={() => setZoomedImage({ url: v.imagePath, title: v.variantTitle })}
+                                onClick={() => setZoomedImage({ url: resolveAssetUrl(v.imagePath), title: v.variantTitle })}
                                 className="group relative bg-white rounded-lg overflow-hidden border border-slate-200 cursor-zoom-in"
                               >
                                 <img
-                                  src={v.imagePath}
+                                  src={resolveAssetUrl(v.imagePath)}
                                   alt={v.variantTitle}
                                   className="w-full h-36 object-contain"
                                   loading="lazy"
@@ -1545,11 +1546,11 @@ export const DigitalBankingView: React.FC = () => {
                         </div>
                       ) : (
                         <div
-                          onClick={() => setZoomedImage({ url: scam.imagePaths[0], title: scam.title })}
+                          onClick={() => setZoomedImage({ url: resolveAssetUrl(scam.imagePaths[0]), title: scam.title })}
                           className="group relative bg-slate-50 rounded-xl overflow-hidden border border-slate-200 cursor-zoom-in"
                         >
                           <img
-                            src={scam.imagePaths[0]}
+                            src={resolveAssetUrl(scam.imagePaths[0])}
                             alt={scam.title}
                             className="w-full h-48 object-contain"
                             loading="lazy"
@@ -2192,11 +2193,11 @@ export const DigitalBankingView: React.FC = () => {
 
                               <div className="relative group bg-slate-950 rounded-xl overflow-hidden border border-slate-800 max-w-2xl mx-auto">
                                 <img
-                                  src={activeStep.relatedInfographic.path}
+                                  src={resolveAssetUrl(activeStep.relatedInfographic.path)}
                                   alt={activeStep.relatedInfographic.title}
                                   className="w-full h-auto max-h-[480px] object-contain mx-auto cursor-zoom-in"
                                   onClick={() => setZoomedImage({
-                                    url: activeStep.relatedInfographic!.path,
+                                    url: resolveAssetUrl(activeStep.relatedInfographic!.path),
                                     title: activeStep.relatedInfographic!.title
                                   })}
                                 />
@@ -2477,11 +2478,11 @@ export const DigitalBankingView: React.FC = () => {
                     </p>
 
                     <div
-                      onClick={() => setZoomedImage({ url: poster.imagePath, title: poster.title })}
+                      onClick={() => setZoomedImage({ url: resolveAssetUrl(poster.imagePath), title: poster.title })}
                       className="group relative bg-slate-100 rounded-xl overflow-hidden mb-3 border border-slate-200 cursor-zoom-in"
                     >
                       <img
-                        src={poster.imagePath}
+                        src={resolveAssetUrl(poster.imagePath)}
                         alt={poster.title}
                         className="w-full h-48 object-contain"
                         loading="lazy"
@@ -2539,7 +2540,7 @@ export const DigitalBankingView: React.FC = () => {
             </div>
             <div className="p-2 sm:p-4 overflow-auto flex items-center justify-center bg-slate-950/50">
               <img
-                src={zoomedImage.url}
+                src={resolveAssetUrl(zoomedImage.url)}
                 alt={zoomedImage.title}
                 className="max-h-[80vh] w-auto max-w-full object-contain rounded-lg"
               />

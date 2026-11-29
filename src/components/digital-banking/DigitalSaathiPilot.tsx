@@ -71,6 +71,7 @@ import {
   type SaathiSavedTopic,
   type HelperGuidance
 } from '../../data/digitalBankingSaathiData'
+import { resolveAssetUrl } from '../../utils/assetUrl'
 
 import type { DigitalBankingTab } from './DigitalBankingView'
 
@@ -1707,7 +1708,7 @@ export const DigitalSaathiPilot: React.FC<DigitalSaathiPilotProps> = ({
                 <div className="lg:col-span-4 bg-white p-3 rounded-2xl border border-amber-200 text-center">
                   <div className="relative group overflow-hidden rounded-xl bg-slate-50 border border-slate-200 aspect-[4/3] flex items-center justify-center">
                     <img
-                      src={priorityTopics[0].infographicPreview}
+                      src={resolveAssetUrl(priorityTopics[0].infographicPreview)}
                       alt={priorityTopics[0].infographicTitle}
                       className="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform"
                       loading="lazy"
@@ -1715,7 +1716,7 @@ export const DigitalSaathiPilot: React.FC<DigitalSaathiPilotProps> = ({
                     <button
                       onClick={() =>
                         onOpenZoom(
-                          priorityTopics[0].infographicPreview,
+                          resolveAssetUrl(priorityTopics[0].infographicPreview),
                           priorityTopics[0].infographicTitle
                         )
                       }

@@ -18,6 +18,7 @@ import type { TopicResource } from '../types'
 import { buildYouTubeEmbedUrl, extractYouTubeVideoId } from '../utils/youtubeEmbed'
 import { formatClipDuration, formatSecondsToTime } from '../utils/timeFormat'
 import { buildTutorialUrl } from '../config/topicTutorials'
+import { resolveAssetUrl } from '../utils/assetUrl'
 
 interface ResourceDemoModalProps {
   resource: TopicResource | null
@@ -78,7 +79,7 @@ export const ResourceDemoModal: React.FC<ResourceDemoModalProps> = ({ resource, 
     if (resource.type === 'Tutorial' && !resource.url.startsWith('http') && !resource.url.startsWith('demo://')) {
       return buildTutorialUrl(resource.url)
     }
-    return resource.directContentUrl || resource.url
+    return resolveAssetUrl(resource.directContentUrl || resource.url)
   }
 
   return (
@@ -217,9 +218,9 @@ export const ResourceDemoModal: React.FC<ResourceDemoModalProps> = ({ resource, 
           <div className="mb-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 flex flex-col items-center">
             <div className="w-full p-4 flex items-center justify-center bg-slate-900/5">
               <img
-                src={resource.directContentUrl || resource.thumbnailUrl || resource.url}
+                src={resolveAssetUrl(resource.directContentUrl || resource.thumbnailUrl || resource.url)}
                 alt={resource.title}
-                className="max-h-96 w-auto max-w-full rounded-lg shadow-xs object-contain"
+                className="max-h-[75vh] w-auto max-w-full rounded-lg shadow-xs object-contain"
                 onError={(e) => {
                   (e.target as HTMLImageElement).alt = 'Image preview unavailable. Click "View Resource" below to view directly.'
                 }}
@@ -228,7 +229,7 @@ export const ResourceDemoModal: React.FC<ResourceDemoModalProps> = ({ resource, 
             <div className="w-full px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 flex items-center justify-between">
               <span className="font-semibold text-slate-700">Visual Infographic Guide</span>
               <a
-                href={resource.directContentUrl || resource.url}
+                href={resolveAssetUrl(resource.directContentUrl || resource.url)}
                 target="_blank"
                 rel="noreferrer"
                 className="font-bold text-teal-700 hover:text-teal-900 hover:underline flex items-center gap-1"
@@ -260,7 +261,7 @@ export const ResourceDemoModal: React.FC<ResourceDemoModalProps> = ({ resource, 
 
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href={resource.directContentUrl || resource.url}
+                  href={resolveAssetUrl(resource.directContentUrl || resource.url)}
                   target="_blank"
                   rel="noreferrer"
                   className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition-colors shadow-xs flex items-center gap-1.5"

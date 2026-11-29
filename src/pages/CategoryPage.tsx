@@ -8,6 +8,7 @@ import { usePublicCurriculum } from '../context/PublicCurriculumContext'
 import { CurriculumLoadingState } from '../components/common/CurriculumLoadingState'
 import { CurriculumErrorState } from '../components/common/CurriculumErrorState'
 import { isTopicPublished, getTopicTutorial, buildTutorialUrl } from '../config/topicTutorials'
+import { resolveAssetUrl } from '../utils/assetUrl'
 import { GMAIL_NEEDS } from '../data/gmailNeedsData'
 import { CALENDAR_NEEDS } from '../data/calendarNeedsData'
 import { CALENDAR_PRACTICE_CARDS } from '../data/calendarPracticeData'
@@ -17,9 +18,13 @@ import { CALENDAR_REFERENCE_POSTERS, type CalendarReferencePoster } from '../dat
 import { CuriosityBanner } from '../components/CuriosityBanner'
 import { GMAIL_CURIOSITY_CARDS } from '../data/gmailCuriosityData'
 import { CALENDAR_CURIOSITY_CARDS } from '../data/calendarCuriosityData'
+import { MAPS_CURIOSITY_CARDS } from '../data/mapsCuriosityData'
+import { CAMERA_CURIOSITY_CARDS } from '../data/cameraCuriosityData'
+import { SAFETY_CURIOSITY_CARDS } from '../data/safetyCuriosityData'
 import { DigitalBankingView } from '../components/digital-banking/DigitalBankingView'
 import { MathMagicGatewayView } from '../components/math-magic/MathMagicGatewayView'
-import type { TopicItem } from '../types'
+import { ResourceDemoModal } from '../components/ResourceDemoModal'
+import type { TopicItem, TopicResource } from '../types'
 import { 
   ArrowLeft, 
   ArrowRight, 
@@ -47,7 +52,16 @@ import {
   ExternalLink,
   Eye,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Camera,
+  Folder,
+  Navigation,
+  Compass,
+  Car,
+  Train,
+  ShieldAlert,
+  Lock,
+  AlertTriangle
 } from 'lucide-react'
 
 // Level sort priority: 1. Beginner, 2. Intermediate, 3. Advanced
@@ -110,6 +124,7 @@ export const CategoryPage: React.FC = () => {
   const [selectedProblemId, setSelectedProblemId] = useState<string | null>(null)
   const [showAllTopics, setShowAllTopics] = useState(false)
   const [selectedPoster, setSelectedPoster] = useState<CalendarReferencePoster | null>(null)
+  const [selectedDemoResource, setSelectedDemoResource] = useState<TopicResource | null>(null)
 
   // Calendar collapsible sections state
   const [isSeriesExpanded, setIsSeriesExpanded] = useState(false)
@@ -160,7 +175,36 @@ export const CategoryPage: React.FC = () => {
   const isCalendarCategory = category?.id === 'calendar' || category?.slug === 'calendar'
   const isDigitalBankingCategory = category?.id === 'digital-banking' || category?.slug === 'digital-banking' || categorySlug === 'digital-banking'
   const isMathMagicCategory = category?.id === 'math-magic' || category?.slug === 'math-magic' || categorySlug === 'math-magic'
+  const isCameraCategory = category?.id === 'camera-photos' || category?.slug === 'camera-photos' || categorySlug === 'camera-photos'
+  const isMapsCategory = category?.id === 'maps-travel' || category?.slug === 'maps-travel' || categorySlug === 'maps-travel'
+  const isSafetyCategory = category?.id === 'digital-safety' || category?.slug === 'digital-safety' || categorySlug === 'digital-safety'
   const isNeedBasedCategory = isGmailCategory || isCalendarCategory
+
+  const PHOTOS_OVERVIEW_RESOURCE: TopicResource = {
+    id: 'photos-overview-reference-poster-100',
+    title: 'Google Photos 7 जरूरी बातें: आसान तरीके से (7-Point Masterclass Overview)',
+    description: 'गूगल फोटोज की 7 मुख्य बातें: बैकअप, सर्च, एल्बम, क्लीनअप, डॉक्यूमेंट स्कैन और रिकवरी का संपूर्ण एक-पेज संदर्भ पोस्टर।',
+    type: 'Infographic',
+    url: resolveAssetUrl('/assets/smartclass-part2/camera-photos/photos-google-photos-7-point-overview-poster.png'),
+    directContentUrl: resolveAssetUrl('/assets/smartclass-part2/camera-photos/photos-google-photos-7-point-overview-poster.png'),
+    displayOrder: 1,
+    durationOrPages: 'क्विक संदर्भ पोस्टर',
+    difficulty: 'Beginner',
+    status: 'Published'
+  }
+
+  const MAPS_OVERVIEW_RESOURCE: TopicResource = {
+    id: 'maps-overview-reference-poster-136',
+    title: 'Google Maps: आपकी दैनिक यात्रा का संपूर्ण साथी (#136)',
+    description: 'गूगल मैप्स के 7 सबसे जरूरी फीचर्स का 1-पेज संपूर्ण संदर्भ चार्ट — लाइव ट्रैफिक, मनपसंद पते सेव करना, परिवार की लोकेशन, ऑफलाइन मैप्स, 360° स्ट्रीट व्यू और पब्लिक ट्रांसपोर्ट।',
+    type: 'Infographic',
+    url: resolveAssetUrl('/assets/smartclass-part2/maps-travel/maps-7-essential-capabilities-roadmap.png'),
+    directContentUrl: resolveAssetUrl('/assets/smartclass-part2/maps-travel/maps-7-essential-capabilities-roadmap.png'),
+    displayOrder: 1,
+    durationOrPages: 'सचित्र संदर्भ पोस्टर',
+    difficulty: 'Beginner',
+    status: 'Published'
+  }
 
   // 1. Filter only published topics for this category, ordered: Beginner -> Intermediate -> Advanced -> curriculum displayOrder
   const publishedTopics = useMemo(() => {
@@ -256,6 +300,10 @@ export const CategoryPage: React.FC = () => {
       })
     }
 
+    if (category.id === 'digital-safety') {
+      return [...list].sort((a, b) => (a.displayOrder || 99) - (b.displayOrder || 99))
+    }
+
     return [...list].sort((a, b) => {
       const priorityA = (a.difficulty && LEVEL_PRIORITY[a.difficulty]) || 99
       const priorityB = (b.difficulty && LEVEL_PRIORITY[b.difficulty]) || 99
@@ -288,7 +336,7 @@ export const CategoryPage: React.FC = () => {
   // 2. Smart Topic Finder Conditional Thresholds
   const totalPublishedCount = publishedTopics.length
   const showSearch = totalPublishedCount >= 7
-  const showLevelFilter = totalPublishedCount >= 16 && (!isNeedBasedCategory || showAllTopics)
+  const showLevelFilter = totalPublishedCount >= 16 && (!isNeedBasedCategory || showAllTopics) && !isMapsCategory && !isSafetyCategory
 
   // 3. Search and Level Filtering
   const visibleTopics = useMemo(() => {
@@ -338,6 +386,13 @@ export const CategoryPage: React.FC = () => {
         return <Binary className="w-8 h-8 text-blue-600" />
       case 'Mail':
         return <Mail className="w-8 h-8 text-rose-600" />
+      case 'ShieldAlert':
+        return <ShieldAlert className="w-8 h-8 text-rose-600" />
+      case 'Compass':
+      case 'Navigation':
+        return <Compass className="w-8 h-8 text-blue-600" />
+      case 'Camera':
+        return <Camera className="w-8 h-8 text-emerald-600" />
       default:
         return <Layers className="w-8 h-8 text-teal-700" />
     }
@@ -377,6 +432,15 @@ export const CategoryPage: React.FC = () => {
     }
     if (category?.id === 'calendar' || category?.slug === 'calendar') {
       return 'Google Calendar सीखें — समय की कद्र, जीवन में शांति'
+    }
+    if (category?.id === 'camera-photos' || category?.slug === 'camera-photos') {
+      return 'फोटो खींचें, सँभालें और सुरक्षित रखें'
+    }
+    if (category?.id === 'maps-travel' || category?.slug === 'maps-travel') {
+      return 'रास्ता ढूँढना हो, Cab बुलानी हो या Train से जाना हो — मोबाइल बने आपका मददगार!'
+    }
+    if (category?.id === 'digital-safety' || category?.slug === 'digital-safety') {
+      return 'ऑनलाइन धोखाधड़ी से बचें, मोबाइल सुरक्षित रखें और जरूरत पड़ने पर सही मदद पाएँ।'
     }
     return category?.description || ''
   }
@@ -487,12 +551,81 @@ export const CategoryPage: React.FC = () => {
 
   // Active need for Need-based categories (Gmail & Calendar)
   const activeNeeds = isGmailCategory ? GMAIL_NEEDS : (isCalendarCategory ? CALENDAR_NEEDS : [])
-  const activeCuriosityCards = isGmailCategory ? GMAIL_CURIOSITY_CARDS : (isCalendarCategory ? CALENDAR_CURIOSITY_CARDS : [])
+  const activeCuriosityCards = isGmailCategory
+    ? GMAIL_CURIOSITY_CARDS
+    : isCalendarCategory
+    ? CALENDAR_CURIOSITY_CARDS
+    : isCameraCategory
+    ? CAMERA_CURIOSITY_CARDS
+    : isMapsCategory
+    ? MAPS_CURIOSITY_CARDS
+    : isSafetyCategory
+    ? SAFETY_CURIOSITY_CARDS
+    : []
+  const hasCuriosityBanner = isGmailCategory || isCalendarCategory || isCameraCategory || isMapsCategory || isSafetyCategory
   const activeNeed = isNeedBasedCategory ? activeNeeds.find((n) => n.id === selectedNeedId) : null
   const activeProblem = activeNeed?.problems.find((p) => p.id === selectedProblemId)
 
   // Is user actively searching?
   const isSearching = searchQuery.trim().length > 0
+
+  const renderTopicCard = (topic: TopicItem) => {
+    const resourceCount = getTopicPublishedResourceCount(topic)
+
+    return (
+      <Link
+        key={topic.id}
+        to={`/category/${category.slug}/topic/${topic.slug}`}
+        className="group bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 hover:border-teal-400 hover:shadow-lg hover:shadow-slate-200/50 transition-all flex flex-col justify-between"
+      >
+        <div>
+          {/* Top Badges: Special Reference Badge & Resource Count */}
+          <div className="flex items-center justify-between mb-3 min-h-[26px]">
+            {topic.id === 'photos-overview-reference-poster' || topic.id === 'maps-overview-reference-poster' || topic.id === 'safety-faq-cyber-defense' || topic.id === 'safety-emergency-masterclass-roadmap' ? (
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-md border bg-sky-50 text-sky-800 border-sky-200">
+                ⭐ सचित्र संदर्भ पोस्टर
+              </span>
+            ) : topic.id === 'photos-organization-search' ? (
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-md border bg-teal-50 text-teal-800 border-teal-200">
+                🗂️ 2-Part Guide
+              </span>
+            ) : topic.id === 'camera-id-card-scan' ? (
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-md border bg-amber-50 text-amber-800 border-amber-200">
+                📄 Smart ID Scan
+              </span>
+            ) : !isMapsCategory && !isCameraCategory && !isSafetyCategory ? (
+              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-md border ${getDifficultyBadgeStyle(topic.difficulty)}`}>
+                {topic.difficulty}
+              </span>
+            ) : (
+              <span />
+            )}
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+              {resourceCount} सचित्र गाइड
+            </span>
+          </div>
+
+          {/* Topic Name */}
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-teal-700 transition-colors mb-2 leading-snug">
+            {topic.title}
+          </h3>
+
+          {/* Short Description */}
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+            {topic.shortDescription}
+          </p>
+        </div>
+
+        {/* Bottom Action: सीखें कैसे */}
+        <div className="pt-3.5 border-t border-slate-100 flex items-center justify-end">
+          <div className="inline-flex items-center gap-1.5 font-bold text-teal-700 group-hover:text-teal-800 text-xs sm:text-sm transition-colors">
+            <span>सीखें कैसे</span>
+            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+          </div>
+        </div>
+      </Link>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-slate-900 flex flex-col justify-between font-sans">
@@ -502,7 +635,7 @@ export const CategoryPage: React.FC = () => {
 
         {/* Breadcrumb Navigation: Home → Category */}
         <div className="bg-white border-b border-slate-200">
-          <Breadcrumbs items={[{ label: category.title }]} />
+          <Breadcrumbs items={[{ label: isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : category.title }]} />
         </div>
 
         {/* Category Hero / Introduction */}
@@ -514,11 +647,119 @@ export const CategoryPage: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-1">
-                  {category.title}
+                  {isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : category.title}
                 </h1>
                 <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
                   {getCategoryDescription()}
                 </p>
+                {isMapsCategory && (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2 mt-3">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                        🗺️ Google Maps
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        🚕 Cab & Auto
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+                        🚆 Train
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        💳 FASTag
+                      </span>
+                    </div>
+
+                    {/* Quick Navigation Jump Links */}
+                    <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                      <span className="text-xs font-bold text-slate-500 mr-0.5">विषय चुनें:</span>
+                      <a
+                        href="#section-maps-foundations"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors shadow-2xs"
+                      >
+                        <Compass className="w-3.5 h-3.5" />
+                        <span>रास्ता खोजना</span>
+                      </a>
+                      <a
+                        href="#section-maps-features"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors shadow-2xs"
+                      >
+                        <Navigation className="w-3.5 h-3.5" />
+                        <span>Google Maps के कमाल</span>
+                      </a>
+                      <a
+                        href="#section-maps-cabs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition-colors shadow-2xs"
+                      >
+                        <Car className="w-3.5 h-3.5" />
+                        <span>Cab और Auto</span>
+                      </a>
+                      <a
+                        href="#section-maps-transit"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 transition-colors shadow-2xs"
+                      >
+                        <Train className="w-3.5 h-3.5" />
+                        <span>Train और Highway</span>
+                      </a>
+                    </div>
+                  </>
+                )}
+                {isSafetyCategory && (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2 mt-3">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        🛡️ साइबर सुरक्षा
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                        📞 1930 हेल्पलाइन
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        📱 CEIR पोर्टल
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        🔒 फ्रॉड से बचाव
+                      </span>
+                    </div>
+
+                    {/* Quick Navigation Jump Links */}
+                    <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                      <span className="text-xs font-bold text-slate-500 mr-0.5">विषय चुनें:</span>
+                      <a
+                        href="#section-safety-routine"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors shadow-2xs"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>फोन की सुरक्षा</span>
+                      </a>
+                      <a
+                        href="#section-safety-prep"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition-colors shadow-2xs"
+                      >
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>आपातकालीन तैयारी</span>
+                      </a>
+                      <a
+                        href="#section-safety-masterclass"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition-colors shadow-2xs"
+                      >
+                        <AlertTriangle className="w-3.5 h-3.5" />
+                        <span>मुसीबत में मददगार</span>
+                      </a>
+                      <a
+                        href="#section-safety-incident"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors shadow-2xs"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>पहले 5 मिनट</span>
+                      </a>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -527,14 +768,156 @@ export const CategoryPage: React.FC = () => {
         {/* Main Content Area */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           
-          {/* Curiosity Banner — Near the top of Gmail & Calendar Category Pages */}
-          {isNeedBasedCategory && !isSearching && (
+          {/* Overview & Reference Poster Showcase Card for Camera, Photos & Backup */}
+          {isCameraCategory && !isSearching && (
+            <div className="mb-8 p-6 sm:p-7 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-3xl border border-indigo-400/30 shadow-xl overflow-hidden relative">
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+                <div className="max-w-2xl">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-500/30 mb-3">
+                    <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                    <span>सचित्र संदर्भ पोस्टर • Overview / Reference Poster (#100)</span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2">
+                    Google Photos: आपकी यादें - सुरक्षित, व्यवस्थित और हमेशा साथ
+                  </h2>
+                  <p className="text-xs sm:text-sm text-indigo-100/90 leading-relaxed mb-4">
+                    गूगल फोटोज की 7 सबसे जरूरी बातें एक आसान संदर्भ चार्ट में — बैकअप नियम, पुरानी फोटो खोजना, क्लीनअप, एल्बम, डॉक्यूमेंट स्कैन व फोन खोने पर यादें वापस पाना।
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDemoResource(PHOTOS_OVERVIEW_RESOURCE)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer"
+                    >
+                      <Eye className="w-4 h-4" />
+                      <span>पूरा पोस्टर देखें (View Full Poster)</span>
+                    </button>
+
+                    <Link
+                      to="/category/camera-photos/topic/photos-overview-reference-poster"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold border border-white/20 transition-all"
+                    >
+                      <span>7 मुख्य बिंदु व गाइड पढ़ें</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Poster Preview Thumbnail */}
+                <div 
+                  onClick={() => setSelectedDemoResource(PHOTOS_OVERVIEW_RESOURCE)}
+                  className="w-40 sm:w-48 shrink-0 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-indigo-400/40 shadow-2xl group cursor-pointer relative bg-slate-950"
+                >
+                  <img
+                    src={resolveAssetUrl('/assets/smartclass-part2/camera-photos/photos-google-photos-7-point-overview-poster.png')}
+                    alt="Google Photos 7-Point Masterclass Overview Poster"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
+                      <Eye className="w-3.5 h-3.5 text-indigo-700" /> बड़ा देखें
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Overview & Reference Poster Showcase Card for Google Maps & Travel */}
+          {isMapsCategory && !isSearching && (
+            <div className="mb-8 p-6 sm:p-7 bg-gradient-to-br from-sky-950 via-slate-900 to-sky-900 text-white rounded-3xl border border-sky-400/30 shadow-xl overflow-hidden relative">
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+                <div className="max-w-2xl">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/30 mb-3">
+                    <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                    <span>सचित्र संदर्भ पोस्टर • Overview / Reference Poster (#136)</span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2">
+                    Google Maps: आपकी दैनिक यात्रा का संपूर्ण साथी
+                  </h2>
+                  <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed mb-4">
+                    गूगल मैप्स के 7 सबसे जरूरी फीचर्स एक आसान संदर्भ चार्ट में — बोलकर खोजना, आसपास की सुविधाएं, लोकेशन डायरी, फैमिली शेयरिंग, स्ट्रीट व्यू 360°, रास्ते में सर्च व बिना इंटरनेट ऑफलाइन मैप्स।
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDemoResource(MAPS_OVERVIEW_RESOURCE)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer"
+                    >
+                      <Eye className="w-4 h-4" />
+                      <span>पूरा पोस्टर देखें (View Full Poster)</span>
+                    </button>
+
+                    <Link
+                      to="/category/maps-travel/topic/google-maps-overview-poster"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold border border-white/20 transition-all"
+                    >
+                      <span>7 मुख्य बिंदु व गाइड पढ़ें</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Poster Preview Thumbnail */}
+                <div 
+                  onClick={() => setSelectedDemoResource(MAPS_OVERVIEW_RESOURCE)}
+                  className="w-40 sm:w-48 shrink-0 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-2xl group cursor-pointer relative bg-slate-950"
+                >
+                  <img
+                    src={resolveAssetUrl('/assets/smartclass-part2/maps-travel/maps-7-essential-capabilities-roadmap.png')}
+                    alt="Google Maps 7-Point Masterclass Overview Poster"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
+                      <Eye className="w-3.5 h-3.5 text-sky-700" /> बड़ा देखें
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+          
+          {/* Curiosity Banner — Gmail, Calendar, Camera, Maps */}
+          {hasCuriosityBanner && !isSearching && activeCuriosityCards.length > 0 && (
             <div className="mb-6">
               <CuriosityBanner
-                title={isCalendarCategory ? "अरे वाह! Calendar में ये भी होता है?" : "अरे वाह! Gmail में ये भी होता है?"}
-                badgeText={isCalendarCategory ? "Calendar ट्रिक" : "Gmail ट्रिक"}
+                title={
+                  isSafetyCategory
+                    ? 'क्या ऐसा भी हो सकता है? 🤔'
+                    : isMapsCategory
+                    ? 'क्या ऐसा भी हो सकता है? 🤔'
+                    : isCameraCategory
+                    ? 'क्या ऐसा भी हो सकता है? 🤔'
+                    : isCalendarCategory
+                    ? 'अरे वाह! Calendar में ये भी होता है?'
+                    : 'अरे वाह! Gmail में ये भी होता है?'
+                }
+                badgeText={
+                  isSafetyCategory
+                    ? 'सुरक्षा रोचक ट्रिक'
+                    : isMapsCategory
+                    ? 'सफर की रोचक ट्रिक'
+                    : isCameraCategory
+                    ? 'फोटो ट्रिक'
+                    : isCalendarCategory
+                    ? 'Calendar ट्रिक'
+                    : 'Gmail ट्रिक'
+                }
                 cards={activeCuriosityCards}
-                ariaLabel={isCalendarCategory ? "Calendar रोचक और उपयोगी ट्रिक्स" : "Gmail रोचक और उपयोगी ट्रिक्स"}
+                ariaLabel={
+                  isSafetyCategory
+                    ? 'डिजिटल सुरक्षा व फ्रॉड बचाव की रोचक ट्रिक्स'
+                    : isMapsCategory
+                    ? 'Google Maps व सफर की रोचक ट्रिक्स'
+                    : isCameraCategory
+                    ? 'Camera व Photos की रोचक ट्रिक्स'
+                    : isCalendarCategory
+                    ? 'Calendar रोचक और उपयोगी ट्रिक्स'
+                    : 'Gmail रोचक और उपयोगी ट्रिक्स'
+                }
                 containerClassName=""
               />
             </div>
@@ -1634,49 +2017,373 @@ export const CategoryPage: React.FC = () => {
                     Clear Search
                   </button>
                 </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                  {visibleTopics.map((topic) => {
-                    const resourceCount = getTopicPublishedResourceCount(topic)
-
-                    return (
-                      <Link
-                        key={topic.id}
-                        to={`/category/${category.slug}/topic/${topic.slug}`}
-                        className="group bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 hover:border-teal-300 hover:shadow-lg hover:shadow-slate-200/50 transition-all flex flex-col justify-between"
-                      >
+              ) : isCameraCategory && !isSearching ? (
+                /* 4 Clear Learning Groups for Camera, Photos & Backup */
+                <div className="space-y-12">
+                  {/* Group 1: Reference Poster */}
+                  <section className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-indigo-100">
+                      <div className="flex items-center gap-2.5">
+                        <div className="p-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700">
+                          <Sparkles className="w-5 h-5" />
+                        </div>
                         <div>
-                          {/* Top Badges: Learning Level & Published Resources Count */}
-                          <div className="flex items-center justify-between mb-3">
-                            <span className={`text-xs font-bold px-2.5 py-1 rounded-md border ${getDifficultyBadgeStyle(topic.difficulty)}`}>
-                              {topic.difficulty}
-                            </span>
-                            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                              {resourceCount} {resourceCount === 1 ? 'Resource' : 'Resources'}
-                            </span>
-                          </div>
-
-                          {/* Topic Name */}
-                          <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-teal-700 transition-colors mb-2">
-                            {topic.title}
+                          <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                            1. सचित्र संदर्भ पोस्टर (Overview & Reference Poster)
                           </h3>
-
-                          {/* Short Description */}
-                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                            {topic.shortDescription}
+                          <p className="text-xs text-slate-500">
+                            गूगल फोटोज का 1-पेज संपूर्ण संदर्भ रोडमैप • 7 जरूरी बातें (#100)
                           </p>
                         </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 w-fit">
+                        1 पोस्टर
+                      </span>
+                    </div>
 
-                        {/* Bottom Action: Open Topic */}
-                        <div className="pt-3.5 border-t border-slate-100 flex items-center justify-end">
-                          <div className="inline-flex items-center gap-1.5 font-bold text-teal-700 group-hover:text-teal-800 text-xs sm:text-sm transition-colors">
-                            <span>Open Topic</span>
-                            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                          </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {visibleTopics.filter(t => t.id === 'photos-overview-reference-poster').map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Group 2: Smart Camera Masterclass */}
+                  <section className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-rose-100">
+                      <div className="flex items-center gap-2.5">
+                        <div className="p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700">
+                          <Camera className="w-5 h-5" />
                         </div>
-                      </Link>
-                    )
-                  })}
+                        <div>
+                          <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                            2. स्मार्ट कैमरा: फोटो और वीडियो के खास फीचर्स
+                          </h3>
+                          <p className="text-xs text-slate-500">
+                            क्विक लॉन्च, बिना हाथ लगाए सेल्फी, पैनोरमा, डुअल कैप्चर, स्लो मोशन, वीडियो स्टेबिलाइज़ेशन व टाइमर
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 w-fit">
+                        8 पाठ (16 इन्फोग्राफिक्स)
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {visibleTopics.filter(t => t.id.startsWith('camera-') && t.id !== 'camera-id-card-scan').map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Group 3: Gallery vs Google Photos */}
+                  <section className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-indigo-100">
+                      <div className="flex items-center gap-2.5">
+                        <div className="p-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700">
+                          <Sparkles className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                            3. गैलरी और गूगल फोटोज: फोटो सुरक्षित रखने के नियम
+                          </h3>
+                          <p className="text-xs text-slate-500">
+                            सिंगल-फोकस पाठ: बैकअप स्थिति, फोन खोने पर रिकवरी, शेयर्ड एल्बम्स, डिलीट सुरक्षा व फ्री अप स्पेस
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 w-fit">
+                        6 पाठ (6 इन्फोग्राफिक्स)
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {visibleTopics.filter(t => t.id.startsWith('photos-') && t.id !== 'photos-overview-reference-poster' && t.id !== 'photos-organization-search').map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Group 4: Photo Organization & Scanning */}
+                  <section className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-teal-100">
+                      <div className="flex items-center gap-2.5">
+                        <div className="p-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-700">
+                          <Folder className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                            4. फोटो व्यवस्था और आईडी कार्ड स्कैनिंग
+                          </h3>
+                          <p className="text-xs text-slate-500">
+                            डिजिटल व्यवस्था (चेहरे व स्थान अनुसार सर्च) एवं दो तरफा आईडी कार्ड स्कैनिंग
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 w-fit">
+                        2 टॉपिक (3 इन्फोग्राफिक्स)
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {visibleTopics.filter(t => t.id === 'photos-organization-search' || t.id === 'camera-id-card-scan').map(renderTopicCard)}
+                    </div>
+                  </section>
+                </div>
+              ) : isMapsCategory && !isSearching ? (
+                /* 4 Clear Learning Sections for Safar Ka Saathi (Google Maps & Travel) */
+                <div className="space-y-10 sm:space-y-12">
+                  {/* Section 1: रास्ता खोजना सीखें (Blue Theme) */}
+                  <section id="section-maps-foundations" className="scroll-mt-8 bg-gradient-to-b from-blue-50/70 via-blue-50/20 to-white border-2 border-blue-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-blue-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-blue-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-blue-100 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+                          <Compass className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            1. रास्ता खोजना सीखें
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            मैप्स की बुनियादी समझ, माइक से बोलकर खोजना, जरूरी बटन और आसान शुरुआत
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 w-fit shrink-0">
+                        4 विषय • 4 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {visibleTopics.filter(t => ['maps-overview-reference-poster', 'maps-senior-orientation', 'maps-city-discovery', 'maps-navigation-practice'].includes(t.id)).map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 2: Google Maps के कमाल के काम (Green/Emerald Theme) */}
+                  <section id="section-maps-features" className="scroll-mt-8 bg-gradient-to-b from-emerald-50/70 via-emerald-50/20 to-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-emerald-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                          <Navigation className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            2. Google Maps के कमाल के काम
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            लोकेशन डायरी, फैमिली शेयर, घर का पता, लाइव ट्रैफिक, स्ट्रीट व्यू, हाईवे सर्च व ऑफलाइन मैप्स
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 w-fit shrink-0">
+                        10 विषय • 20 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {visibleTopics.filter(t => [
+                        'maps-location-diary',
+                        'maps-family-location-sharing',
+                        'maps-add-home-office',
+                        'maps-traffic-prediction',
+                        'maps-timeline-history',
+                        'maps-street-view',
+                        'maps-search-along-route',
+                        'maps-public-transit',
+                        'maps-offline-navigation',
+                        'maps-measure-distance'
+                      ].includes(t.id)).map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 3: Cab और Auto — घर बैठे बुलाएँ (Warm Orange/Amber Theme) */}
+                  <section id="section-maps-cabs" className="scroll-mt-8 bg-gradient-to-b from-amber-50/70 via-amber-50/20 to-white border-2 border-amber-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-amber-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+                          <Car className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            3. Cab और Auto — घर बैठे बुलाएँ
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Ola कैब्स, Rapido बाइक टैक्सी, Uber 4-डिजिट सेफ्टी पिन एवं BlaBlaCar शेयर्ड राइड्स
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 w-fit shrink-0">
+                        4 विषय • 4 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {visibleTopics.filter(t => ['travel-ola-booking', 'travel-rapido-booking', 'travel-uber-booking', 'travel-blablacar-carpooling'].includes(t.id)).map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 4: Train और Highway का सफर आसान (Purple/Indigo Theme) */}
+                  <section id="section-maps-transit" className="scroll-mt-8 bg-gradient-to-b from-purple-50/70 via-purple-50/20 to-white border-2 border-purple-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-purple-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-purple-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-purple-100 border border-purple-200 text-purple-700 flex items-center justify-center shrink-0">
+                          <Train className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            4. Train और Highway का सफर आसान
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            UTS पेपरलेस प्लेटफॉर्म टिकट, IRCTC कन्फर्म ट्रेन टिकट एवं FASTag ऑनलाइन टोल रिचार्ज
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200 w-fit shrink-0">
+                        3 विषय • 3 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {['travel-uts-rail-tickets', 'travel-irctc-ticket-booking', 'travel-fastag-recharge']
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+                </div>
+              ) : isSafetyCategory && !isSearching ? (
+                /* 4 Clear Learning Sections for Digital Safety (सतर्क भी, सुरक्षित भी) */
+                <div className="space-y-10 sm:space-y-12">
+                  {/* Section 1: फोन की सुरक्षा और नियमित देखभाल (Emerald Theme) */}
+                  <section id="section-safety-routine" className="scroll-mt-8 bg-gradient-to-b from-emerald-50/70 via-emerald-50/20 to-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-emerald-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                          <ShieldCheck className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            1. फोन की सुरक्षा और नियमित देखभाल
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            स्मार्टफोन सुरक्षा के 3 स्तंभ, स्क्रीन लॉक व बायोमेट्रिक्स, और मासिक डिजिटल सर्विसिंग
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 w-fit shrink-0">
+                        3 विषय • 5 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {['safety-faq-cyber-defense', 'safety-device-security-pillars', 'safety-monthly-digital-health-check']
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 2: आपातकालीन तैयारी और खोया फोन (Amber Theme) */}
+                  <section id="section-safety-prep" className="scroll-mt-8 bg-gradient-to-b from-amber-50/70 via-amber-50/20 to-white border-2 border-amber-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-amber-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+                          <Lock className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            2. आपातकालीन तैयारी और खोया फोन
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Lost Mode, आपातकालीन तैयारी, IMEI डायरी, गूगल अकाउंट 2FA और प्रिंटेड डिजिटल किट
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 w-fit shrink-0">
+                        5 विषय • 7 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'safety-lost-mode-find-my-device',
+                        'safety-emergency-ready-phone',
+                        'safety-imei-record-and-emergency-hotlines',
+                        'safety-google-account-lockdown',
+                        'safety-printable-digital-emergency-kit'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 3: मुसीबत में मोबाइल बने मददगार (Rose Theme) */}
+                  <section id="section-safety-masterclass" className="scroll-mt-8 bg-gradient-to-b from-rose-50/70 via-rose-50/20 to-white border-2 border-rose-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-rose-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-rose-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-rose-100 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0">
+                          <AlertTriangle className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            3. मुसीबत में मोबाइल बने मददगार
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            संकटकालीन एक्शन रोडमैप, 1930 साइबर हेल्पलाइन, डिजिटल अरेस्ट से बचाव, फर्जी SMS, डिजीलॉकर, eSanjeevani व पेमेंट सुरक्षा
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 w-fit shrink-0">
+                        10 विषय • 11 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'safety-emergency-masterclass-roadmap',
+                        'safety-part1-7-urgent-crisis-situations',
+                        'safety-fake-sms-malicious-apps',
+                        'safety-part3-lost-documents-digilocker-recovery',
+                        'safety-part4-digital-health-emergency-teleconsult',
+                        'safety-part5-cyber-helpline-1930-ceir-blocking',
+                        'safety-part6-account-lockout-password-reset',
+                        'safety-part7-payment-hurdles-collect-traps',
+                        'safety-part8-hardware-freeze-black-screen-restart',
+                        'safety-part9-digital-arrest-scam-psychology'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 4: संकट के पहले 5 मिनट और व्हाट्सएप सुरक्षा (Indigo Theme) */}
+                  <section id="section-safety-incident" className="scroll-mt-8 bg-gradient-to-b from-indigo-50/70 via-indigo-50/20 to-white border-2 border-indigo-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-indigo-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigo-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-indigo-100 border border-indigo-200 text-indigo-700 flex items-center justify-center shrink-0">
+                          <Sparkles className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            4. संकट के पहले 5 मिनट और व्हाट्सएप सुरक्षा
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            फ्रॉड के पहले 5 मिनट (गोल्डन ऑवर) और व्हाट्सएप सुरक्षा व अकाउंट रिकवरी
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 w-fit shrink-0">
+                        2 विषय • 3 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {['safety-incident-response-critical-first-5-minutes', 'safety-whatsapp-unauthorized-messages']
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                  {visibleTopics.map(renderTopicCard)}
                 </div>
               )}
             </div>
@@ -1767,6 +2474,13 @@ export const CategoryPage: React.FC = () => {
             </div>
           </div>
         </div>
+      )}
+
+      {selectedDemoResource && (
+        <ResourceDemoModal
+          resource={selectedDemoResource}
+          onClose={() => setSelectedDemoResource(null)}
+        />
       )}
     </div>
   )
