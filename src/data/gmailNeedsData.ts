@@ -30,6 +30,7 @@ export const GMAIL_NEEDS: NeedCategory[] = [
     iconName: 'Inbox',
     subtitle: 'Inbox को साफ, व्यवस्थित और हल्का रखें',
     primaryTopicIds: [
+      'gmail-inbox-decluttering',
       'gmail-archive-email',
       'gmail-inbox-categories',
       'gmail-inbox-type',
@@ -44,6 +45,10 @@ export const GMAIL_NEEDS: NeedCategory[] = [
         id: 'inbox-clutter',
         problemText: 'Inbox बहुत भर गई है, समझ नहीं आ रहा क्या रखें और क्या हटाएँ?',
         recommendations: [
+          {
+            topicId: 'gmail-inbox-decluttering',
+            reason: 'रोज़ सिर्फ 5 मिनट में 4 आसान स्टेप्स: Unsubscribe, Labels, Star और Delete से इनबॉक्स व्यवस्थित रखें।'
+          },
           {
             topicId: 'gmail-archive-email',
             reason: 'काम हो चुके Email को बिना Delete किए Archive करके Inbox एकदम साफ रखें।'
@@ -300,12 +305,23 @@ export const GMAIL_NEEDS: NeedCategory[] = [
     iconName: 'ShieldCheck',
     subtitle: 'स्पैम, फ्रॉड और पासवर्ड लीक से सुरक्षा',
     primaryTopicIds: [
+      'gmail-account-recovery',
       'gmail-confidential-mode',
       'gmail-block-spam-phishing',
       'gmail-delegation',
       'gmail-email-suggestions-contacts'
     ],
     problems: [
+      {
+        id: 'account-recovery',
+        problemText: 'पासवर्ड भूल जाने या फोन खो जाने पर अपना ईमेल खाता कैसे वापस पाएँ?',
+        recommendations: [
+          {
+            topicId: 'gmail-account-recovery',
+            reason: 'Backup मोबाइल, ईमेल और आधिकारिक टूल g.co/recover से अपना खाता सुरक्षित वापस पाएँ।'
+          }
+        ]
+      },
       {
         id: 'confidential-passcode',
         problemText: 'कोई गोपनीय दस्तावेज भेजना है, कोई दूसरा व्यक्ति न पढ़ सके?',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search, X } from 'lucide-react'
+import { SmartSearchBar } from './common/SmartSearchBar'
 
 interface HeroProps {
   onSearchSubmit?: (query: string) => void
@@ -11,9 +11,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearchSubmit }) => {
   const [searchQuery, setSearchQuery] = useState('')
   const navigate = useNavigate()
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    const trimmed = searchQuery.trim()
+  const handleSearchSubmit = (trimmed: string) => {
     if (trimmed) {
       navigate(`/search?q=${encodeURIComponent(trimmed)}`)
       if (onSearchSubmit) onSearchSubmit(trimmed)
@@ -26,7 +24,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearchSubmit }) => {
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
           
           {/* Left Text & Search Box */}
-          <div className="flex-1 text-center lg:text-left max-w-2xl">
+          <div className="flex-1 text-center lg:text-left max-w-2xl w-full">
             {/* Heading */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.2] mb-3">
               Learn Something Useful, <br />
@@ -38,41 +36,15 @@ export const Hero: React.FC<HeroProps> = ({ onSearchSubmit }) => {
               आसान Lessons • Interactive Practice • अपनी गति से सीखें
             </p>
 
-            {/* Prominent Search Box */}
-            <form 
-              onSubmit={handleSearchSubmit}
-              className="relative flex items-center bg-white rounded-2xl shadow-md shadow-slate-200/60 border border-slate-300 focus-within:border-teal-600 focus-within:ring-2 focus-within:ring-teal-100 transition-all p-1.5 max-w-xl mx-auto lg:mx-0"
-            >
-              <div className="pl-4 pr-2 text-slate-400">
-                <Search className="w-5 h-5 text-slate-400" />
-              </div>
-
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="कौन-सा Topic या Lesson सीखना चाहते हैं?"
-                className="w-full py-2.5 px-2 text-sm sm:text-base text-slate-900 placeholder-slate-400 bg-transparent focus:outline-hidden"
-              />
-
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 mr-1 transition-colors cursor-pointer"
-                  aria-label="Clear search input"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-
-              <button
-                type="submit"
-                className="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl transition-colors shrink-0 shadow-xs cursor-pointer"
-              >
-                Search
-              </button>
-            </form>
+            {/* Prominent Instant Smart Search Box */}
+            <SmartSearchBar
+              value={searchQuery}
+              onChange={setSearchQuery}
+              onSubmitQuery={handleSearchSubmit}
+              placeholder="क्या सीखना चाहते हैं? जैसे: बैटरी, WhatsApp, QR स्कैन, बिजली बिल..."
+              submitButtonLabel="खोजें"
+              variant="hero"
+            />
           </div>
 
           {/* Right Hero Illustration matching Infographic */}

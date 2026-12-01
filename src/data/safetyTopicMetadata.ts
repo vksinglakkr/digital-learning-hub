@@ -50,7 +50,7 @@ export interface SafetySingleTopicMetadata {
 
 export const SAFETY_OVERVIEW_POSTERS: Record<string, SafetyOverviewPosterMetadata> = {
   'safety-faq-cyber-defense': {
-    badge: 'सचित्र संदर्भ पोस्टर (#11)',
+    badge: 'सचित्र संदर्भ पोस्टर',
     title: 'डिजिटल सुरक्षा के 10 जरूरी सवाल-जवाब',
     subtitle: 'धोखाधड़ी से बचने और मोबाइल सुरक्षित रखने के 10 बुनियादी नियम',
     description: 'ओटीपी की गोपनीयता, फर्जी कॉल्स की पहचान, अनजान लिंक पर क्लिक न करना और 1930 साइबर हेल्पलाइन से जुड़े 10 जरूरी नियम जो हर नागरिक को जानने चाहिए।',
@@ -67,7 +67,7 @@ export const SAFETY_OVERVIEW_POSTERS: Record<string, SafetyOverviewPosterMetadat
     ]
   },
   'safety-emergency-masterclass-roadmap': {
-    badge: 'मास्टर रोडमैप पोस्टर (#166)',
+    badge: 'मास्टर रोडमैप पोस्टर',
     title: 'संकट के समय क्या करें? 9 स्थितियों का रोडमैप',
     subtitle: 'आपातकालीन परिस्थितियों की त्वरित एक्शन डायरेक्टरी',
     description: 'फोन खोना, गलत पैसे कटना, फर्जी मैसेज, खोए सरकारी दस्तावेज, मेडिकल इमरजेंसी, खाता लॉक होना या डिजिटल अरेस्ट का डर — हर संकट का सही रास्ता इस मास्टर रोडमैप में संक्षेप में दिखाया गया है।',
@@ -93,12 +93,12 @@ export const SAFETY_PAIRED_TOPICS: Record<string, SafetyPairedTopicMetadata> = {
   'safety-device-security-pillars': {
     lessonNumber: 1,
     totalLessons: 6,
-    badge: 'फोन सुरक्षा गाइड (#14 + #15)',
+    badge: 'फोन सुरक्षा गाइड',
     problemTitle: 'स्क्रीन लॉक न होने पर निजी फोटो और बैंक मैसेज का खतरा',
     problemDesc: 'घर में या बाहर टेबल पर फोन छूट जाने पर कोई भी आपके निजी फोटो, व्हाट्सएप संदेश और बैंक अलर्ट देख सकता है। बिना सुरक्षा लॉक के फोन खोने पर खतरा कई गुना बढ़ जाता है।',
     solutionSummary: 'फोन में मजबूत 6 अंकों का पिन या फिंगरप्रिंट लगाएं और लॉकस्क्रीन पर परिवार का इमरजेंसी नंबर जोड़ें।',
-    storyNum: '#14 (सुरक्षा के बुनियादी स्तंभ)',
-    stepsNum: '#15 (सेटिंग्स में चालू करने के कदम)',
+    storyNum: 'सुरक्षा के बुनियादी स्तंभ',
+    stepsNum: 'सेटिंग्स में चालू करने के कदम',
     practiceTitle: 'सुरक्षा लॉक चेक करें',
     practiceTask: 'अपने फोन की Settings > Security में जाकर देखें कि Screen Lock में PIN या Fingerprint सेट है या नहीं। यदि "Swipe" या "None" है तो तुरंत 6 अंकों का पिन बनाएं।',
     safetyNotice: 'स्क्रीन लॉक पिन के रूप में कभी भी 1234, 0000 या अपने जन्म का साल न रखें। ऐसा पिन रखें जिसे सिर्फ आप जानते हों।',
@@ -116,12 +116,12 @@ export const SAFETY_PAIRED_TOPICS: Record<string, SafetyPairedTopicMetadata> = {
   'safety-monthly-digital-health-check': {
     lessonNumber: 2,
     totalLessons: 6,
-    badge: 'डिजिटल सर्विसिंग (#62 + #63)',
+    badge: 'डिजिटल सर्विसिंग',
     problemTitle: 'अनुपयोगी ऐप्स और बैकअप न होने से फोन धीमा होना व डेटा खोने का डर',
     problemDesc: 'महीनों तक फोन इस्तेमाल करते रहने से पुराने अनजान ऐप्स फोन की मेमोरी और बैटरी खाते हैं। बैकअप बंद होने पर फोन खराब होने से सारे फोटो व नंबर हमेशा के लिए खो सकते हैं।',
     solutionSummary: 'महीने में 5 मिनट का समय निकालें: गैर-जरूरी ऐप्स हटाएं, परमिशन जांचें और बैकअप की तारीख देखकर सुरक्षित रहें।',
-    storyNum: '#62 (ऐप्स और परमिशन की जांच)',
-    stepsNum: '#63 (क्लाउड व बैकअप ऑडिट)',
+    storyNum: 'ऐप्स और परमिशन की जांच',
+    stepsNum: 'क्लाउड व बैकअप ऑडिट',
     practiceTitle: '5 मिनट की मासिक सर्विसिंग',
     practiceTask: 'आज ही Play Store > Manage apps & device में जाकर पिछले 3 महीनों से इस्तेमाल न किए गए ऐप हटाएं और Google Photos में बैकअप स्थिति देखें।',
     safetyNotice: 'किसी भी साधारण टॉर्च, कैलकुलेटर या गेम ऐप को लोकेशन, कॉन्टैक्ट्स या कैमरे की परमिशन कभी न दें।',
@@ -138,12 +138,12 @@ export const SAFETY_PAIRED_TOPICS: Record<string, SafetyPairedTopicMetadata> = {
   'safety-emergency-ready-phone': {
     lessonNumber: 3,
     totalLessons: 6,
-    badge: 'इमरजेंसी तैयारी (#64 + #65)',
+    badge: 'इमरजेंसी तैयारी',
     problemTitle: 'फोन अचानक खोने या खराब होने से पहले जरूरी तैयारी',
     problemDesc: 'बाजार, ऑटो या यात्रा में फोन छूटते ही बैंक लेनदेन और परिचितों के नंबर अचानक कट जाते हैं। तैयारी पहले से हो तो परेशानी कम होती है।',
     solutionSummary: 'Find My Device चालू रखें, लॉकस्क्रीन पर घर का वैकल्पिक नंबर दिखाएं और स्क्रीन लॉक सक्रिय रखें।',
-    storyNum: '#64 (आपातकालीन तैयारी का महत्व)',
-    stepsNum: '#65 (3 जरूरी प्री-लॉस चेक)',
+    storyNum: 'आपातकालीन तैयारी का महत्व',
+    stepsNum: '3 जरूरी प्री-लॉस चेक',
     practiceTitle: 'Find My Device टेस्ट करें',
     practiceTask: 'अपने फोन की Settings > Google > Find My Device में जाकर सुनिश्चित करें कि यह फीचर "ON" है।',
     safetyNotice: 'ध्यान दें: Find My Device केवल तभी काम करता है जब फोन चालू हो, इंटरनेट व लोकेशन ऑन हो और उसमें आपका गूगल अकाउंट साइन-इन हो।',
@@ -160,12 +160,12 @@ export const SAFETY_PAIRED_TOPICS: Record<string, SafetyPairedTopicMetadata> = {
   'safety-google-account-lockdown': {
     lessonNumber: 4,
     totalLessons: 6,
-    badge: 'अकाउंट सुरक्षा (#67 + #68)',
+    badge: 'अकाउंट सुरक्षा',
     problemTitle: 'कमजोर पासवर्ड से ईमेल व गूगल अकाउंट में सेंधमारी का खतरा',
     problemDesc: 'गूगल अकाउंट आपके पूरे फोन की चाबी है — फोटो, कॉन्टैक्ट्स, ईमेल और बैंक अलर्ट सब इसी से जुड़े हैं। केवल साधारण पासवर्ड पर निर्भर रहना सुरक्षित नहीं है।',
     solutionSummary: '5 मिनट में 2-Step Verification (2FA) चालू करें ताकि पासवर्ड पता चलने पर भी बिना आपके फोन के कोई लॉगिन न कर सके।',
-    storyNum: '#67 (डिजिटल पहचान पर हमले की समझ)',
-    stepsNum: '#68 (अकाउंट लॉक के 5 कदम)',
+    storyNum: 'डिजिटल पहचान पर हमले की समझ',
+    stepsNum: 'अकाउंट लॉक के 5 कदम',
     practiceTitle: '2-Step Verification चालू करें',
     practiceTask: 'अपने फोन में myaccount.google.com/security खोलें और 2-Step Verification के आगे देखें कि वह "ON" है या नहीं। यदि बंद है तो मोबाइल नंबर जोड़कर चालू करें।',
     safetyNotice: 'गूगल की तरफ से आने वाले 2FA प्रॉम्प्ट पर तभी "हाँ (Yes, it\'s me)" दबाएं जब आपने खुद कहीं लॉगिन किया हो। बिना वजह प्रॉम्प्ट आए तो तुरंत "No" दबाएं और पासवर्ड बदलें।',
@@ -183,12 +183,12 @@ export const SAFETY_PAIRED_TOPICS: Record<string, SafetyPairedTopicMetadata> = {
   'safety-fake-sms-malicious-apps': {
     lessonNumber: 5,
     totalLessons: 6,
-    badge: 'फ्रॉड डिटेक्शन (#168 + #169)',
+    badge: 'फ्रॉड डिटेक्शन',
     problemTitle: 'बिजली बिल कटने या लॉटरी के फर्जी मैसेज से डर व लालच का खतरा',
     problemDesc: 'ठग ऐसे मैसेज भेजते हैं: "आज रात बिजली काट दी जाएगी, तुरंत इस नंबर पर फोन करें" या "आपको लॉटरी मिली है"। घबराहट या लालच में लोग अनजान लिंक पर क्लिक कर बैठते हैं।',
     solutionSummary: 'फर्जी मैसेज की पहचान: साधारण 10-अंकों के मोबाइल नंबर से मैसेज, जल्दीबाजी का दबाव और संदिग्ध लिंक। 5 सरल नियमों का पालन करें और मैसेज को तुरंत ब्लॉक करें।',
-    storyNum: '#168 (फर्जी मैसेज के 5 नियम)',
-    stepsNum: '#169 (लॉटरी व बिल स्कैम की बनावट)',
+    storyNum: 'फर्जी मैसेज के 5 नियम',
+    stepsNum: 'लॉटरी व बिल स्कैम की बनावट',
     practiceTitle: 'संदिग्ध एसएमएस ब्लॉक करना',
     practiceTask: 'अपने मैसेज ऐप में जाएं और अनजान नंबर के फर्जी मैसेज को खोलकर ऊपर दिए 3 डॉट्स (⋮) से "Block & Report Spam" करें।',
     safetyNotice: 'व्हाट्सएप या मैसेज में आए किसी भी लिंक से ".apk" फाइल या AnyDesk/TeamViewer ऐप कभी डाउनलोड न करें। ऐप्स केवल Google Play Store से ही इंस्टॉल करें।',
@@ -206,12 +206,12 @@ export const SAFETY_PAIRED_TOPICS: Record<string, SafetyPairedTopicMetadata> = {
   'safety-whatsapp-unauthorized-messages': {
     lessonNumber: 6,
     totalLessons: 6,
-    badge: 'व्हाट्सएप सुरक्षा (#180 + #181)',
+    badge: 'व्हाट्सएप सुरक्षा',
     problemTitle: 'आपके नंबर से दूसरों को अजीब मैसेज या पैसे मांगने के संदेश जाना',
     problemDesc: 'यदि किसी ने आपके व्हाट्सएप को किसी कंप्यूटर पर लिंक कर लिया हो, तो आपके नाम से परिचितों को अजीब मैसेज या पैसे मांगने के संदेश जा सकते हैं।',
     solutionSummary: 'व्हाट्सएप की Linked Devices सेटिंग्स खोलें और सभी अज्ञात कंप्यूटर सेशन से "Log Out" करें। इसके बाद टू-स्टेप वेरिफिकेशन पिन सेट करके सुरक्षित रहें।',
-    storyNum: '#180 (संदिग्ध मैसेज के लक्षण)',
-    stepsNum: '#181 (व्हाट्सएप रिकवरी के कदम)',
+    storyNum: 'संदिग्ध मैसेज के लक्षण',
+    stepsNum: 'व्हाट्सएप रिकवरी के कदम',
     practiceTitle: 'Linked Devices जांचें',
     practiceTask: 'WhatsApp खोलें, ऊपर दाईं तरफ 3 डॉट्स (⋮) दबाएं और "Linked Devices" पर टैप करें। यदि वहां कोई अनजान कंप्यूटर दिखे तो उस पर टैप करके तुरंत "Log Out" कर दें।',
     safetyNotice: 'व्हाट्सएप का 6 अंकों का रजिस्ट्रेशन कोड या ओटीपी किसी के साथ कभी साझा न करें। Settings > Account > Two-step verification में जाकर 6 अंकों का सुरक्षित पिन लगाएं।',
@@ -234,7 +234,7 @@ export const SAFETY_PAIRED_TOPICS: Record<string, SafetyPairedTopicMetadata> = {
 
 export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
   'safety-lost-mode-find-my-device': {
-    badge: 'इमरजेंसी रिस्पॉन्स (#56)',
+    badge: 'इमरजेंसी रिस्पॉन्स',
     topicTitle: 'फोन खोने पर तुरंत "Lost Mode" चालू करें',
     subtitle: 'घर बैठे कंप्यूटर या दूसरे फोन से स्क्रीन पर संदेश और नंबर दिखाने की आसान विधि',
     infographicNum: '#56',
@@ -255,7 +255,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'आपातकाल से पहले 3 जरूरी सेटिंग्स'
   },
   'safety-imei-record-and-emergency-hotlines': {
-    badge: 'सुरक्षा डायरी (#66)',
+    badge: 'सुरक्षा डायरी',
     topicTitle: 'IMEI नंबर और जरूरी हेल्पलाइन डायरी',
     subtitle: 'चोरी या गुमशुदगी के समय पुलिस और बैंक को तुरंत देने वाले जरूरी नंबर',
     infographicNum: '#66',
@@ -276,7 +276,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: '5 मिनट में Google अकाउंट पर ताला'
   },
   'safety-printable-digital-emergency-kit': {
-    badge: 'कागजी सुरक्षा पर्ची (#69)',
+    badge: 'कागजी सुरक्षा पर्ची',
     topicTitle: 'घर में रखें प्रिंटेड डिजिटल इमरजेंसी पर्ची',
     subtitle: 'स्मार्टफोन बंद होने पर भी संकट से उबारने वाली एक जरूरी कागजी पर्ची',
     infographicNum: '#69',
@@ -297,7 +297,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'संकट के 9 रोडमैप'
   },
   'safety-part1-7-urgent-crisis-situations': {
-    badge: 'क्राइसिस गाइड (#167)',
+    badge: 'क्राइसिस गाइड',
     topicTitle: '7 गंभीर आपातकालीन स्थितियां और तुरंत कदम',
     subtitle: 'कार्ड ब्लॉक, गलत यूपीआई या स्क्रीन हैक होने पर सबसे पहले क्या करें',
     infographicNum: '#167',
@@ -318,7 +318,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'फर्जी SMS व ऐप्स पहचानें'
   },
   'safety-part3-lost-documents-digilocker-recovery': {
-    badge: 'दस्तावेज रिकवरी (#170)',
+    badge: 'दस्तावेज रिकवरी',
     topicTitle: 'खोए सरकारी दस्तावेज: DigiLocker से निकालें',
     subtitle: 'आधार, पैन, ड्राइविंग लाइसेंस और आयुष्मान कार्ड की कानूनी रूप से मान्य डिजिटल कॉपी',
     infographicNum: '#170',
@@ -339,7 +339,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'स्वास्थ्य इमरजेंसी: 112/108 एम्बुलेंस'
   },
   'safety-part4-digital-health-emergency-teleconsult': {
-    badge: 'स्वास्थ्य इमरजेंसी (#171)',
+    badge: 'स्वास्थ्य इमरजेंसी',
     topicTitle: 'स्वास्थ्य इमरजेंसी: 112/108 एम्बुलेंस व डॉक्टर',
     subtitle: 'गंभीर स्थिति में 112/108 और सामान्य सलाह के लिए ई-संजीवनी डॉक्टर सेवा',
     infographicNum: '#171',
@@ -360,7 +360,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: '1930 हेल्पलाइन व CEIR पोर्टल'
   },
   'safety-part5-cyber-helpline-1930-ceir-blocking': {
-    badge: 'राष्ट्रीय हेल्पलाइन्स (#172)',
+    badge: 'राष्ट्रीय हेल्पलाइन्स',
     topicTitle: 'साइबर हेल्पलाइन 1930 और CEIR पोर्टल',
     subtitle: 'ऑनलाइन ठगी की तुरंत रिपोर्टिंग और खोए फोन का हैंडसेट पूरे देश में ब्लॉक करना',
     infographicNum: '#172',
@@ -381,7 +381,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'पासवर्ड भूल जाएं तो रीसेट करें'
   },
   'safety-part6-account-lockout-password-reset': {
-    badge: 'अकाउंट रिकवरी (#173)',
+    badge: 'अकाउंट रिकवरी',
     topicTitle: 'पासवर्ड भूल जाएं तो सुरक्षित रीसेट करें',
     subtitle: 'गूगल, ईमेल और व्हाट्सएप अकाउंट में दोबारा सुरक्षित प्रवेश पाने की चरणबद्ध विधि',
     infographicNum: '#173',
@@ -402,7 +402,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'गलत पैसे कटें या UPI अटके तो क्या करें'
   },
   'safety-part7-payment-hurdles-collect-traps': {
-    badge: 'पेमेंट सुरक्षा (#174)',
+    badge: 'पेमेंट सुरक्षा',
     topicTitle: 'खाते से गलत पैसे कटें या UPI अटके तो क्या करें',
     subtitle: 'एटीएम में पैसे कटना, पेंडिंग यूपीआई और धोखेबाज "पेमेंट रिक्वेस्ट" से बचाव',
     infographicNum: '#174',
@@ -423,7 +423,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'फोन हैंग होने पर फोर्स रीस्टार्ट'
   },
   'safety-part8-hardware-freeze-black-screen-restart': {
-    badge: 'हार्डवेयर ट्रबलशूटिंग (#175)',
+    badge: 'हार्डवेयर ट्रबलशूटिंग',
     topicTitle: 'फोन हैंग या स्क्रीन काली होने पर फोर्स रीस्टार्ट',
     subtitle: 'टच काम न करना, स्क्रीन काली होना और गर्म फोन को सुरक्षित ठंडा करने के सरल कदम',
     infographicNum: '#175',
@@ -444,7 +444,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'डिजिटल अरेस्ट से बचाव'
   },
   'safety-part9-digital-arrest-scam-psychology': {
-    badge: 'स्कैम साइकोलॉजी (#176)',
+    badge: 'स्कैम साइकोलॉजी',
     topicTitle: '"डिजिटल अरेस्ट" और फर्जी पुलिस कॉल से बचाव',
     subtitle: 'वीडियो कॉल पर गिरफ्तारी का डर दिखाकर पैसे ऐंठने वाली ठगी का पर्दाफाश',
     infographicNum: '#176',
@@ -465,7 +465,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'फ्रॉड के पहले 5 मिनट'
   },
   'safety-part9-digital-arrest-scam-defense': {
-    badge: 'स्कैम साइकोलॉजी (#176)',
+    badge: 'स्कैम साइकोलॉजी',
     topicTitle: '"डिजिटल अरेस्ट" और फर्जी पुलिस कॉल से बचाव',
     subtitle: 'वीडियो कॉल पर गिरफ्तारी का डर दिखाकर पैसे ऐंठने वाली ठगी का पर्दाफाश',
     infographicNum: '#176',
@@ -486,7 +486,7 @@ export const SAFETY_SINGLE_TOPICS: Record<string, SafetySingleTopicMetadata> = {
     nextTopicTitle: 'फ्रॉड के पहले 5 मिनट'
   },
   'safety-incident-response-critical-first-5-minutes': {
-    badge: 'गोल्डन ऑवर रिस्पॉन्स (#177)',
+    badge: 'गोल्डन ऑवर रिस्पॉन्स',
     topicTitle: 'फ्रॉड होते ही पहले 5 मिनट में क्या करें',
     subtitle: 'धोखाधड़ी का अहसास होते ही त्वरित कदम उठाकर अपने खाते सुरक्षित करने का प्रोटोकॉल',
     infographicNum: '#177',

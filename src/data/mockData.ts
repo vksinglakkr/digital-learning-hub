@@ -1996,7 +1996,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-recurring-events-1',
-        title: 'Day 02: Recurring Events — रोज़ या हर महीने के काम बार-बार क्यों टाइप करें?',
+        title: 'Recurring Events — रोज़ या हर महीने के काम बार-बार क्यों टाइप करें?',
         description: 'Google Calendar में Recurring Events (दोहराए जाने वाले काम) सेट करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/recurring-events/index.html',
@@ -2022,7 +2022,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-edit-delete-events-1',
-        title: 'Day 03: Edit, Reschedule & Delete — समय बदलना या मीटिंग हटाना',
+        title: 'Edit, Reschedule & Delete — समय बदलना या मीटिंग हटाना',
         description: 'Google Calendar में किसी भी इवेंट का समय बदलना, एडिट करना और डिलीट करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/edit-delete-events/index.html',
@@ -2048,7 +2048,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-notifications-reminders-1',
-        title: 'Day 04: Event Notifications & Reminders — सही समय पर Alert पाएँ',
+        title: 'Event Notifications & Reminders — सही समय पर Alert पाएँ',
         description: 'Google Calendar में कस्टम नोटिफिकेशन और मल्टीपल रिमाइंडर्स सेट करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/notifications-reminders/index.html',
@@ -2074,7 +2074,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-event-location-1',
-        title: 'Day 05: Add Location to Events — लोकेशन जोड़ें और मैप का रास्ता पाएँ',
+        title: 'Add Location to Events — लोकेशन जोड़ें और मैप का रास्ता पाएँ',
         description: 'Google Calendar इवेंट में Google Maps लोकेशन जोड़ना और नेविगेशन पाना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/event-location/index.html',
@@ -2100,7 +2100,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-share-calendar-1',
-        title: 'Day 06: Share Your Calendar — टीम या परिवार के साथ कैलेंडर साझा करें',
+        title: 'Share Your Calendar — टीम या परिवार के साथ कैलेंडर साझा करें',
         description: 'Google Calendar को टीम के सदस्यों या परिवार के साथ शेयर करना और परमिशन सेट करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/share-calendar/index.html',
@@ -2126,7 +2126,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-alarm-vs-calendar-1',
-        title: 'Day 07: Alarm vs Google Calendar — कब क्या इस्तेमाल करें?',
+        title: 'Alarm vs Google Calendar — कब क्या इस्तेमाल करें?',
         description: 'Alarm और Google Calendar के बीच का अंतर समझें और दोनों का सही उपयोग करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/alarm-vs-calendar/index.html',
@@ -2152,7 +2152,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-departure-time-1',
-        title: 'Day 08: Departure Time Reminder — घर से निकलने का सही समय जानें',
+        title: 'Departure Time Reminder — घर से निकलने का सही समय जानें',
         description: 'Google Calendar में Time to Leave (घर से निकलने का अलर्ट) सेट करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/departure-time/index.html',
@@ -2178,7 +2178,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-all-day-events-1',
-        title: 'Day 09: All-Day Events — जन्मदिन, सालगिरह और पूरे दिन की छुट्टियाँ',
+        title: 'All-Day Events — जन्मदिन, सालगिरह और पूरे दिन की छुट्टियाँ',
         description: 'Google Calendar में All-day (पूरे दिन के) इवेंट्स बनाना और व्यवस्थित करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/all-day-events/index.html',
@@ -2204,7 +2204,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-color-coding-1',
-        title: 'Day 10: Color Coding for Better Planning — रंगों से पहचानें अपने काम',
+        title: 'Color Coding for Better Planning — रंगों से पहचानें अपने काम',
         description: 'Google Calendar में इवेंट्स को अलग-अलग रंगों (Color Codes) से व्यवस्थित करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/color-coding/index.html',
@@ -2230,7 +2230,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-multiple-calendars-1',
-        title: 'Day 11: Multiple Calendars — काम, घर और शौक के लिए अलग-अलग लेयर्स',
+        title: 'Multiple Calendars — काम, घर और शौक के लिए अलग-अलग लेयर्स',
         description: 'Google Calendar में Multiple Calendars (अनेक कैलेंडर लेयर्स) बनाना और प्रबंधित करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/multiple-calendars/index.html',
@@ -2256,7 +2256,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-search-events-1',
-        title: 'Day 12: Search Old Events — पुरानी मीटिंग या डॉक्टर विजिट 5 सेकंड में ढूँढें',
+        title: 'Search Old Events — पुरानी मीटिंग या डॉक्टर विजिट 5 सेकंड में ढूँढें',
         description: 'Google Calendar में सर्च बार और सर्च फिल्टर्स से पुराने इवेंट्स को खोजना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/search-events/index.html',
@@ -2282,7 +2282,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-invite-guests-1',
-        title: 'Day 13: Invite Guests and Plan — दूसरों को मीटिंग में आमंत्रित करें',
+        title: 'Invite Guests and Plan — दूसरों को मीटिंग में आमंत्रित करें',
         description: 'Google Calendar में मेहमानों (Guests) को इनवाइट करना और RSVP ट्रैक करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/invite-guests/index.html',
@@ -2308,7 +2308,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-google-meet-1',
-        title: 'Day 14: Google Meet Link — 1 क्लिक में वीडियो कॉल लिंक जोड़ें',
+        title: 'Google Meet Link — 1 क्लिक में वीडियो कॉल लिंक जोड़ें',
         description: 'Google Calendar इवेंट में 1 क्लिक में सुरक्षित Google Meet वीडियो कॉन्फ्रेंसिंग जोड़ना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/google-meet/index.html',
@@ -2334,7 +2334,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-working-hours-1',
-        title: 'Day 15: Working Hours & Location — काम के घंटे और ऑफिस/घर का स्थान',
+        title: 'Working Hours & Location — काम के घंटे और ऑफिस/घर का स्थान',
         description: 'Google Calendar में Working Hours (काम के घंटे) और Work Location सेट करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/working-hours/index.html',
@@ -2360,7 +2360,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-appointment-schedule-1',
-        title: 'Day 16: Appointment Schedule — अपना पर्सनल बुकिंग पेज बनाएँ',
+        title: 'Appointment Schedule — अपना पर्सनल बुकिंग पेज बनाएँ',
         description: 'Google Calendar में Professional Appointment Schedule (बुकिंग पेज) बनाना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/appointment-schedule/index.html',
@@ -2386,7 +2386,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-tasks-in-calendar-1',
-        title: 'Day 17: Tasks in Google Calendar — टू-डू लिस्ट और कैलेंडर एक साथ',
+        title: 'Tasks in Google Calendar — टू-डू लिस्ट और कैलेंडर एक साथ',
         description: 'Google Calendar में Google Tasks को जोड़ना, टिक करना और ट्रैक करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/tasks-in-calendar/index.html',
@@ -2412,7 +2412,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-public-holidays-1',
-        title: 'Day 18: Public Holidays Calendar — सरकारी व क्षेत्रीय छुट्टियों की लिस्ट',
+        title: 'Public Holidays Calendar — सरकारी व क्षेत्रीय छुट्टियों की लिस्ट',
         description: 'Google Calendar में Holidays in India (सार्वजनिक अवकाश) चालू करना और देखना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/public-holidays/index.html',
@@ -2438,7 +2438,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-common-mistakes-1',
-        title: 'Day 19: Common 10 Mistakes in Calendar — कैलेंडर इस्तेमाल की 10 बड़ी गलतियाँ',
+        title: 'Common 10 Mistakes in Calendar — कैलेंडर इस्तेमाल की 10 बड़ी गलतियाँ',
         description: 'Google Calendar में होने वाली 10 आम गलतियों और उनके आसान सुधारों को समझें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/common-mistakes/index.html',
@@ -2464,7 +2464,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-views-navigation-1',
-        title: 'Day 20: Calendar Views — Day, Week, Month व Schedule View',
+        title: 'Calendar Views — Day, Week, Month व Schedule View',
         description: 'Day, Week, Month, Year और Schedule View के बीच स्विच करना और कीबोर्ड शॉर्टकट्स सीखना।',
         type: 'Tutorial',
         url: 'tutorials/calendar/views-navigation/index.html',
@@ -2490,7 +2490,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-import-export-1',
-        title: 'Day 21: Import & Export Calendar — बैकअप लें और डेटा सुरक्षित रखें',
+        title: 'Import & Export Calendar — बैकअप लें और डेटा सुरक्षित रखें',
         description: 'Google Calendar से .ics फाइल एक्सपोर्ट करना और दूसरे अकाउंट में इंपोर्ट करना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/import-export/index.html',
@@ -2516,7 +2516,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-print-calendar-1',
-        title: 'Day 22: Print Calendar — दीवार या डेस्क के लिए कैलेंडर प्रिंट करें',
+        title: 'Print Calendar — दीवार या डेस्क के लिए कैलेंडर प्रिंट करें',
         description: 'Google Calendar में किसी भी दिन, हफ्ते या महीने का प्रिंटआउट या PDF बनाना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/print-calendar/index.html',
@@ -2542,7 +2542,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-settings-preferences-1',
-        title: 'Day 23: Calendar Settings — भाषा, हफ़्ते की शुरुआत और डिफ़ॉल्ट समय',
+        title: 'Calendar Settings — भाषा, हफ़्ते की शुरुआत और डिफ़ॉल्ट समय',
         description: 'Google Calendar की जनरल सेटिंग्स: Start of week, Default duration और View options कॉन्फ़िगर करना।',
         type: 'Tutorial',
         url: 'tutorials/calendar/settings-preferences/index.html',
@@ -2568,7 +2568,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-time-zones-1',
-        title: 'Day 24: Time Zone Settings — विदेश में काम या ट्रैवल के समय कोई भ्रम नहीं',
+        title: 'Time Zone Settings — विदेश में काम या ट्रैवल के समय कोई भ्रम नहीं',
         description: 'Google Calendar में Primary और Secondary Time Zone सेट करना और अंतरराष्ट्रीय मीटिंग्स मैनेज करना।',
         type: 'Tutorial',
         url: 'tutorials/calendar/time-zones/index.html',
@@ -2594,7 +2594,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-trash-restore-1',
-        title: 'Day 25: Trash & Restore Deleted Events — गलती से डिलीट हुआ इवेंट वापस पाएँ',
+        title: 'Trash & Restore Deleted Events — गलती से डिलीट हुआ इवेंट वापस पाएँ',
         description: 'Google Calendar में Trash (कचरा पेटी) से हटाए गए इवेंट्स को वापस पाना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/trash-restore/index.html',
@@ -2620,7 +2620,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-events-from-gmail-1',
-        title: 'Day 26: Events from Gmail — टिकट और बुकिंग का ऑटोमैटिक कैलेंडर एंट्री',
+        title: 'Events from Gmail — टिकट और बुकिंग का ऑटोमैटिक कैलेंडर एंट्री',
         description: 'Gmail से आने वाले बुकिंग और टिकट ईमेल्स को कैलेंडर में स्वतः जोड़ना सीखें।',
         type: 'Tutorial',
         url: 'tutorials/calendar/events-from-gmail/index.html',
@@ -2646,7 +2646,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-notification-settings-1',
-        title: 'Day 27: Notification Settings — मोबाइल व डेस्कटॉप अलर्ट्स पर पूरा नियंत्रण',
+        title: 'Notification Settings — मोबाइल व डेस्कटॉप अलर्ट्स पर पूरा नियंत्रण',
         description: 'Google Calendar की संपूर्ण नोटिफिकेशन सेटिंग्स और फोन बैटरी ऑप्टिमाइज़ेशन समझना।',
         type: 'Tutorial',
         url: 'tutorials/calendar/notification-settings/index.html',
@@ -2672,7 +2672,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-offline-sync-1',
-        title: 'Day 28: Offline Access & Sync — बिना इंटरनेट के भी कैलेंडर देखें',
+        title: 'Offline Access & Sync — बिना इंटरनेट के भी कैलेंडर देखें',
         description: 'Google Calendar में Offline Access सक्षम करना और इंटरनेट आते ही ऑटोमैटिक सिंक समझना।',
         type: 'Tutorial',
         url: 'tutorials/calendar/offline-sync/index.html',
@@ -2698,7 +2698,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-smart-habits-1',
-        title: 'Day 29: 20 Smart Calendar Habits — समय के पक्के और तनावमुक्त बनने के 20 नियम',
+        title: '20 Smart Calendar Habits — समय के पक्के और तनावमुक्त बनने के 20 नियम',
         description: 'Google Calendar के 20 सबसे शक्तिशाली नियम और दैनिक आदतें जो आपकी प्रोडक्टिविटी दोगुनी कर देंगी।',
         type: 'Tutorial',
         url: 'tutorials/calendar/smart-habits/index.html',
@@ -2724,7 +2724,7 @@ export const DEMO_TOPICS: TopicItem[] = [
     resources: [
       {
         id: 'res-calendar-mobile-vs-desktop-1',
-        title: 'Day 30: Mobile vs Desktop — कौन-सा फीचर कहाँ सबसे बेहतर चलता है?',
+        title: 'Mobile vs Desktop — कौन-सा फीचर कहाँ सबसे बेहतर चलता है?',
         description: 'Google Calendar Mobile App और Desktop Web की तुलना और दोनों का सही उपयोग।',
         type: 'Tutorial',
         url: 'tutorials/calendar/mobile-vs-desktop/index.html',

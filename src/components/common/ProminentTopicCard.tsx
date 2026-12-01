@@ -22,6 +22,17 @@ export const ProminentTopicCard: React.FC<ProminentTopicCardProps> = ({ topic, c
 
   const tutorialUrl = tutorial ? buildTutorialUrl(tutorial.tutorialPath) : null
 
+  const isHindiCategory = [
+    'camera-photos',
+    'maps-travel',
+    'digital-safety',
+    'citizen-services',
+    'digital-banking',
+    'gmail',
+    'calendar',
+    'smart-work'
+  ].includes(category?.id || topic.categoryId || '')
+
   return (
     <div className="bg-white border-2 border-teal-500/40 hover:border-teal-500 rounded-2xl shadow-sm hover:shadow-md transition-all p-6 sm:p-7 relative overflow-hidden">
       {/* Featured Accent Strip */}
@@ -46,12 +57,14 @@ export const ProminentTopicCard: React.FC<ProminentTopicCardProps> = ({ topic, c
           {tutorial && (
             <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
               <Sparkles className="w-3 h-3 text-teal-600" />
-              <span>Interactive Guide</span>
+              <span>{isHindiCategory ? 'इंटरैक्टिव गाइड' : 'Interactive Guide'}</span>
             </span>
           )}
-          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-            {topic.difficulty}
-          </span>
+          {!isHindiCategory && (
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+              {topic.difficulty}
+            </span>
+          )}
         </div>
       </div>
 
@@ -66,35 +79,35 @@ export const ProminentTopicCard: React.FC<ProminentTopicCardProps> = ({ topic, c
 
       {/* Resource Highlights Summary Pills */}
       <div className="flex flex-wrap items-center gap-2 mb-6 text-xs">
-        <span className="text-slate-600 font-medium mr-1">Includes:</span>
+        <span className="text-slate-600 font-medium mr-1">{isHindiCategory ? 'शामिल सामग्री:' : 'Includes:'}</span>
         {tutorial && (
           <span className="px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-semibold flex items-center gap-1">
             <span>🕹️</span>
-            <span>Interactive Tutorial</span>
+            <span>{isHindiCategory ? 'अभ्यास ट्यूटोरियल' : 'Interactive Tutorial'}</span>
           </span>
         )}
         {videoCount > 0 && (
           <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-medium flex items-center gap-1">
             <span>🎥</span>
-            <span>{videoCount} Video Walkthrough{videoCount > 1 ? 's' : ''}</span>
+            <span>{isHindiCategory ? `${videoCount} वीडियो गाइड` : `${videoCount} Video Walkthrough${videoCount > 1 ? 's' : ''}`}</span>
           </span>
         )}
         {infoCount > 0 && (
           <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-medium flex items-center gap-1">
             <span>🖼️</span>
-            <span>{infoCount} Architecture Infographic{infoCount > 1 ? 's' : ''}</span>
+            <span>{isHindiCategory ? `${infoCount} सचित्र गाइड` : `${infoCount} Architecture Infographic${infoCount > 1 ? 's' : ''}`}</span>
           </span>
         )}
         {pdfCount > 0 && (
           <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-medium flex items-center gap-1">
             <span>📄</span>
-            <span>{pdfCount} Reference Handbook{pdfCount > 1 ? 's' : ''}</span>
+            <span>{isHindiCategory ? `${pdfCount} हैंडबुक` : `${pdfCount} Reference Handbook${pdfCount > 1 ? 's' : ''}`}</span>
           </span>
         )}
         {tutorial?.hasQuiz && (
           <span className="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 font-medium flex items-center gap-1">
             <span>📝</span>
-            <span>Interactive Quiz</span>
+            <span>{isHindiCategory ? 'अभ्यास प्रश्न' : 'Interactive Quiz'}</span>
           </span>
         )}
       </div>
@@ -109,7 +122,7 @@ export const ProminentTopicCard: React.FC<ProminentTopicCardProps> = ({ topic, c
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition-all hover:shadow"
             >
-              <span>Start Learning</span>
+              <span>{isHindiCategory ? 'पाठ खोलें' : 'Start Learning'}</span>
               <ExternalLink className="w-4 h-4" />
             </a>
 
@@ -117,7 +130,7 @@ export const ProminentTopicCard: React.FC<ProminentTopicCardProps> = ({ topic, c
               to={`/category/${catSlug}/topic/${topic.slug}`}
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors"
             >
-              <span>View Resources ({topic.resources.length})</span>
+              <span>{isHindiCategory ? `सामग्री देखें (${topic.resources.length})` : `View Resources (${topic.resources.length})`}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </>
@@ -126,7 +139,7 @@ export const ProminentTopicCard: React.FC<ProminentTopicCardProps> = ({ topic, c
             to={`/category/${catSlug}/topic/${topic.slug}`}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition-all"
           >
-            <span>Explore Topic Resources ({topic.resources.length})</span>
+            <span>{isHindiCategory ? `पाठ पढ़ें (${topic.resources.length})` : `Explore Topic Resources (${topic.resources.length})`}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         )}

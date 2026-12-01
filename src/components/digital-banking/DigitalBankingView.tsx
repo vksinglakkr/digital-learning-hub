@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, Link } from 'react-router-dom'
 import {
   ShieldAlert,
   PhoneCall,
@@ -53,9 +53,13 @@ import {
 import { saveStoredSaathiCurrentQuestion } from '../../data/digitalBankingSaathiData'
 import { DigitalSaathiPilot } from './DigitalSaathiPilot'
 import { resolveAssetUrl } from '../../utils/assetUrl'
+import { CuriosityBanner } from '../CuriosityBanner'
+import { SMART_BANKING_CURIOSITY_CARDS } from '../../data/smartBankingCuriosityData'
+import { SMART_BANKING_TOPIC_METADATA } from '../../data/smartBankingTopicMetadata'
 
 export type DigitalBankingTab =
   | 'capability'
+  | 'smartclass'
   | 'overview'
   | 'fear-removal'
   | 'banking-savings'
@@ -90,7 +94,7 @@ export const DigitalBankingView: React.FC = () => {
   // Navigation State - defaults to 'capability' (Digital Saathi as primary focus)
   const [activeTab, setActiveTab] = useState<DigitalBankingTab>(() => {
     const tabParam = searchParams.get('tab') as DigitalBankingTab | null
-    if (tabParam && ['capability', 'overview', 'fear-removal', 'banking-savings', 'upi-payments', 'habits', 'scams', 'phone-identity', 'emergency', 'posters', 'projects'].includes(tabParam)) {
+    if (tabParam && ['capability', 'smartclass', 'overview', 'fear-removal', 'banking-savings', 'upi-payments', 'habits', 'scams', 'phone-identity', 'emergency', 'posters', 'projects'].includes(tabParam)) {
       return tabParam
     }
     return 'capability'
@@ -248,7 +252,7 @@ export const DigitalBankingView: React.FC = () => {
 
   useEffect(() => {
     const tabParam = searchParams.get('tab') as DigitalBankingTab | null
-    if (tabParam && ['capability', 'overview', 'fear-removal', 'banking-savings', 'upi-payments', 'habits', 'scams', 'phone-identity', 'emergency', 'posters', 'projects'].includes(tabParam)) {
+    if (tabParam && ['capability', 'smartclass', 'overview', 'fear-removal', 'banking-savings', 'upi-payments', 'habits', 'scams', 'phone-identity', 'emergency', 'posters', 'projects'].includes(tabParam)) {
       setActiveTab(tabParam)
     }
     const modeParam = searchParams.get('mode')
@@ -400,6 +404,23 @@ export const DigitalBankingView: React.FC = () => {
             </button>
 
             {/* Smaller secondary link right next to Digital Saathi */}
+            <button
+              onClick={() => {
+                setActiveTab('smartclass')
+                setViewerData(null)
+                setSelectedProjectId(null)
+                setReturnToSaathi(false)
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer flex items-center gap-1.5 ${
+                activeTab === 'smartclass'
+                  ? 'bg-emerald-800 text-white shadow-2xs'
+                  : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span>स्मार्ट बैंकिंग</span>
+            </button>
+
             <button
               onClick={() => {
                 setActiveTab('overview')
@@ -825,6 +846,294 @@ export const DigitalBankingView: React.FC = () => {
                 setZoomedImage({ url, title })
               }}
             />
+          </div>
+        )}
+
+        {/* ----------------- TAB: SMARTCLASS MASTERCLASS (11 TOPICS) ----------------- */}
+        {activeTab === 'smartclass' && !viewerData && (
+          <div className="space-y-10">
+            {/* Hero Card */}
+            <div className="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white p-6 sm:p-8 rounded-3xl border border-emerald-500/30 shadow-xl">
+              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30 w-fit mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>SmartClass Part 2 • 11 सचित्र इन्फोग्राफिक्स</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-2 tracking-tight">
+                स्मार्ट बैंकिंग मास्टरक्लास
+              </h2>
+              <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+                UPI के 8 नियम, WhatsApp QR पेमेंट, कार्डलेस कैश व बैंक कियोस्क — वरिष्ठ नागरिकों के लिए 7 केंद्रित विषय और 11 सचित्र गाइड्स।
+              </p>
+            </div>
+
+            {/* Curiosity Banner */}
+            <CuriosityBanner cards={SMART_BANKING_CURIOSITY_CARDS} />
+
+            {/* 3 Thematic Learning Sections */}
+            <div className="space-y-10 sm:space-y-12">
+              {/* Section 1: UPI के मूल नियम व रोज़मर्रा के सवाल */}
+              <section className="bg-gradient-to-b from-emerald-50/70 via-emerald-50/20 to-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-100">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                      <Wallet className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                        1. UPI के मूल नियम व रोज़मर्रा के सवाल
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                        पिन गोपनीयता, रिवर्सल, दैनिक सुरक्षा नियम और पेमेंट समझ की जांच
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 w-fit shrink-0">
+                    2 विषय • 3 सचित्र गाइड
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                  {['banking-faq-basics', 'banking-upi-core-rules'].map(id => {
+                    const meta = SMART_BANKING_TOPIC_METADATA[id]
+                    if (!meta) return null
+                    const imagePath = id === 'banking-faq-basics'
+                      ? '/assets/smartclass-part2/digital-banking/banking-upi-mobile-banking-faq-basics.png'
+                      : '/assets/smartclass-part2/digital-banking/banking-upi-8-core-rules-everyday-payments.png'
+                    return (
+                      <div key={id} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 hover:border-emerald-400 hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-3">
+                            <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              {meta.badge}
+                            </span>
+                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                              {meta.infographicNums}
+                            </span>
+                          </div>
+
+                          <div
+                            onClick={() => setZoomedImage({ url: resolveAssetUrl(imagePath), title: meta.topicTitle })}
+                            className="group cursor-pointer relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                          >
+                            <img
+                              src={resolveAssetUrl(imagePath)}
+                              alt={meta.topicTitle}
+                              className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                            />
+                            <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                              <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow-md flex items-center gap-1.5">
+                                <Eye className="w-3.5 h-3.5 text-emerald-700" /> बड़ा देखें
+                              </span>
+                            </div>
+                          </div>
+
+                          <h4 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
+                            {meta.topicTitle}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            {meta.subtitle}
+                          </p>
+                        </div>
+
+                        <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between">
+                          <button
+                            type="button"
+                            onClick={() => setZoomedImage({ url: resolveAssetUrl(imagePath), title: meta.topicTitle })}
+                            className="text-xs font-bold text-slate-600 hover:text-emerald-700 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>पोस्टर देखें</span>
+                          </button>
+                          <Link
+                            to={`/category/digital-banking/topic/${id}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-colors"
+                          >
+                            <span>सचित्र पाठ खोलें</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
+
+              {/* Section 2: QR कोड स्मार्ट उपयोग व समाधान */}
+              <section className="bg-gradient-to-b from-teal-50/70 via-teal-50/20 to-white border-2 border-teal-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-teal-100">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-2xl bg-teal-100 border border-teal-200 text-teal-700 flex items-center justify-center shrink-0">
+                      <Radio className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                        2. QR कोड स्मार्ट उपयोग व समाधान
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                        व्हाट्सएप QR कोड पर पेमेंट, ₹2,000 की लिमिट बाईपास और फिक्स्ड अमाउंट QR
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-teal-100 text-teal-800 border border-teal-200 w-fit shrink-0">
+                    2 विषय • 3 सचित्र गाइड
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                  {['banking-gallery-qr-payment', 'banking-custom-amount-qr'].map(id => {
+                    const meta = SMART_BANKING_TOPIC_METADATA[id]
+                    if (!meta) return null
+                    const imagePath = id === 'banking-gallery-qr-payment'
+                      ? '/assets/smartclass-part2/digital-banking/banking-scan-whatsapp-gallery-qr-code.png'
+                      : '/assets/smartclass-part2/digital-banking/banking-create-custom-amount-qr-code.png'
+                    return (
+                      <div key={id} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 hover:border-teal-400 hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-3">
+                            <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200">
+                              {meta.badge}
+                            </span>
+                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                              {meta.infographicNums}
+                            </span>
+                          </div>
+
+                          <div
+                            onClick={() => setZoomedImage({ url: resolveAssetUrl(imagePath), title: meta.topicTitle })}
+                            className="group cursor-pointer relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                          >
+                            <img
+                              src={resolveAssetUrl(imagePath)}
+                              alt={meta.topicTitle}
+                              className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                            />
+                            <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                              <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow-md flex items-center gap-1.5">
+                                <Eye className="w-3.5 h-3.5 text-teal-700" /> बड़ा देखें
+                              </span>
+                            </div>
+                          </div>
+
+                          <h4 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
+                            {meta.topicTitle}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            {meta.subtitle}
+                          </p>
+                        </div>
+
+                        <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between">
+                          <button
+                            type="button"
+                            onClick={() => setZoomedImage({ url: resolveAssetUrl(imagePath), title: meta.topicTitle })}
+                            className="text-xs font-bold text-slate-600 hover:text-teal-700 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>पोस्टर देखें</span>
+                          </button>
+                          <Link
+                            to={`/category/digital-banking/topic/${id}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-700 hover:bg-teal-600 text-white rounded-xl text-xs font-bold transition-colors"
+                          >
+                            <span>सचित्र पाठ खोलें</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
+
+              {/* Section 3: बिना कार्ड ATM व स्वयं-सेवा कियोस्क */}
+              <section className="bg-gradient-to-b from-indigo-50/70 via-indigo-50/20 to-white border-2 border-indigo-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigo-100">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-2xl bg-indigo-100 border border-indigo-200 text-indigo-700 flex items-center justify-center shrink-0">
+                      <Building2 className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                        3. बिना कार्ड ATM व स्वयं-सेवा कियोस्क
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                        SBI YONO कैश, UPI-ATM निकासी, CDM कैश/चेक डिपॉजिट और ATM ग्रीन पिन
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 w-fit shrink-0">
+                    3 विषय • 5 सचित्र गाइड
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                  {['banking-cardless-atm-cash', 'banking-self-service-kiosks', 'banking-atm-green-pin'].map(id => {
+                    const meta = SMART_BANKING_TOPIC_METADATA[id]
+                    if (!meta) return null
+                    const imagePath = id === 'banking-cardless-atm-cash'
+                      ? '/assets/smartclass-part2/digital-banking/banking-sbi-yono-cash-cardless-atm.png'
+                      : id === 'banking-self-service-kiosks'
+                      ? '/assets/smartclass-part2/digital-banking/banking-cdm-cash-deposit-kiosk-guide.png'
+                      : '/assets/smartclass-part2/digital-banking/banking-atm-green-pin-instant-generation.png'
+                    return (
+                      <div key={id} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 hover:border-indigo-400 hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-3">
+                            <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">
+                              {meta.badge}
+                            </span>
+                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                              {meta.infographicNums}
+                            </span>
+                          </div>
+
+                          <div
+                            onClick={() => setZoomedImage({ url: resolveAssetUrl(imagePath), title: meta.topicTitle })}
+                            className="group cursor-pointer relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                          >
+                            <img
+                              src={resolveAssetUrl(imagePath)}
+                              alt={meta.topicTitle}
+                              className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                            />
+                            <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                              <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow-md flex items-center gap-1.5">
+                                <Eye className="w-3.5 h-3.5 text-indigo-700" /> बड़ा देखें
+                              </span>
+                            </div>
+                          </div>
+
+                          <h4 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
+                            {meta.topicTitle}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            {meta.subtitle}
+                          </p>
+                        </div>
+
+                        <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between">
+                          <button
+                            type="button"
+                            onClick={() => setZoomedImage({ url: resolveAssetUrl(imagePath), title: meta.topicTitle })}
+                            className="text-xs font-bold text-slate-600 hover:text-indigo-700 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>पोस्टर देखें</span>
+                          </button>
+                          <Link
+                            to={`/category/digital-banking/topic/${id}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-700 hover:bg-indigo-600 text-white rounded-xl text-xs font-bold transition-colors"
+                          >
+                            <span>सचित्र पाठ खोलें</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
+            </div>
           </div>
         )}
 

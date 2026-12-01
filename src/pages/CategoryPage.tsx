@@ -9,6 +9,7 @@ import { CurriculumLoadingState } from '../components/common/CurriculumLoadingSt
 import { CurriculumErrorState } from '../components/common/CurriculumErrorState'
 import { isTopicPublished, getTopicTutorial, buildTutorialUrl } from '../config/topicTutorials'
 import { resolveAssetUrl } from '../utils/assetUrl'
+import { topicMatchesSmartQuery } from '../utils/searchEngine'
 import { GMAIL_NEEDS } from '../data/gmailNeedsData'
 import { CALENDAR_NEEDS } from '../data/calendarNeedsData'
 import { CALENDAR_PRACTICE_CARDS } from '../data/calendarPracticeData'
@@ -21,6 +22,8 @@ import { CALENDAR_CURIOSITY_CARDS } from '../data/calendarCuriosityData'
 import { MAPS_CURIOSITY_CARDS } from '../data/mapsCuriosityData'
 import { CAMERA_CURIOSITY_CARDS } from '../data/cameraCuriosityData'
 import { SAFETY_CURIOSITY_CARDS } from '../data/safetyCuriosityData'
+import { CITIZEN_SERVICES_CURIOSITY_CARDS } from '../data/citizenServicesCuriosityData'
+import { MOBILE_BASICS_CURIOSITY_CARDS } from '../data/mobileBasicsCuriosityData'
 import { DigitalBankingView } from '../components/digital-banking/DigitalBankingView'
 import { MathMagicGatewayView } from '../components/math-magic/MathMagicGatewayView'
 import { ResourceDemoModal } from '../components/ResourceDemoModal'
@@ -61,7 +64,15 @@ import {
   Train,
   ShieldAlert,
   Lock,
-  AlertTriangle
+  AlertTriangle,
+  ShoppingBag,
+  Receipt,
+  Utensils,
+  Building2,
+  Smartphone,
+  MessageSquare,
+  BatteryCharging,
+  Wand2
 } from 'lucide-react'
 
 // Level sort priority: 1. Beginner, 2. Intermediate, 3. Advanced
@@ -178,6 +189,8 @@ export const CategoryPage: React.FC = () => {
   const isCameraCategory = category?.id === 'camera-photos' || category?.slug === 'camera-photos' || categorySlug === 'camera-photos'
   const isMapsCategory = category?.id === 'maps-travel' || category?.slug === 'maps-travel' || categorySlug === 'maps-travel'
   const isSafetyCategory = category?.id === 'digital-safety' || category?.slug === 'digital-safety' || categorySlug === 'digital-safety'
+  const isCitizenServicesCategory = category?.id === 'citizen-services' || category?.slug === 'citizen-services' || categorySlug === 'citizen-services'
+  const isMobileBasicsCategory = category?.id === 'smart-work' || category?.slug === 'smart-work' || categorySlug === 'smart-work'
   const isNeedBasedCategory = isGmailCategory || isCalendarCategory
 
   const PHOTOS_OVERVIEW_RESOURCE: TopicResource = {
@@ -195,7 +208,7 @@ export const CategoryPage: React.FC = () => {
 
   const MAPS_OVERVIEW_RESOURCE: TopicResource = {
     id: 'maps-overview-reference-poster-136',
-    title: 'Google Maps: आपकी दैनिक यात्रा का संपूर्ण साथी (#136)',
+    title: 'Google Maps: आपकी दैनिक यात्रा का संपूर्ण साथी',
     description: 'गूगल मैप्स के 7 सबसे जरूरी फीचर्स का 1-पेज संपूर्ण संदर्भ चार्ट — लाइव ट्रैफिक, मनपसंद पते सेव करना, परिवार की लोकेशन, ऑफलाइन मैप्स, 360° स्ट्रीट व्यू और पब्लिक ट्रांसपोर्ट।',
     type: 'Infographic',
     url: resolveAssetUrl('/assets/smartclass-part2/maps-travel/maps-7-essential-capabilities-roadmap.png'),
@@ -336,25 +349,14 @@ export const CategoryPage: React.FC = () => {
   // 2. Smart Topic Finder Conditional Thresholds
   const totalPublishedCount = publishedTopics.length
   const showSearch = totalPublishedCount >= 7
-  const showLevelFilter = totalPublishedCount >= 16 && (!isNeedBasedCategory || showAllTopics) && !isMapsCategory && !isSafetyCategory
+  const showLevelFilter = totalPublishedCount >= 16 && (!isNeedBasedCategory || showAllTopics) && !isMapsCategory && !isSafetyCategory && !isCitizenServicesCategory && !isMobileBasicsCategory
 
   // 3. Search and Level Filtering
   const visibleTopics = useMemo(() => {
     return publishedTopics.filter((topic) => {
-      // Search filter (active when search is enabled)
+      // Search filter (active when search is enabled, with bilingual synonyms)
       if (showSearch && searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim()
-        const titleMatch = topic.title.toLowerCase().includes(q)
-        const descMatch = (topic.shortDescription || '').toLowerCase().includes(q) ||
-                          (topic.detailedDescription || '').toLowerCase().includes(q)
-        
-        // Also match Hindi title in resources if present
-        const resMatch = Array.isArray(topic.resources) && topic.resources.some((r) => {
-          return (r.title && r.title.toLowerCase().includes(q)) ||
-                 (r.description && r.description.toLowerCase().includes(q))
-        })
-
-        if (!titleMatch && !descMatch && !resMatch) {
+        if (!topicMatchesSmartQuery(topic, searchQuery, category)) {
           return false
         }
       }
@@ -368,7 +370,7 @@ export const CategoryPage: React.FC = () => {
 
       return true
     })
-  }, [publishedTopics, showSearch, showLevelFilter, searchQuery, selectedLevel])
+  }, [publishedTopics, showSearch, showLevelFilter, searchQuery, selectedLevel, category])
 
   const getCategoryIcon = (iconName?: string) => {
     switch (iconName) {
@@ -393,6 +395,10 @@ export const CategoryPage: React.FC = () => {
         return <Compass className="w-8 h-8 text-blue-600" />
       case 'Camera':
         return <Camera className="w-8 h-8 text-emerald-600" />
+      case 'ShoppingBag':
+        return <ShoppingBag className="w-8 h-8 text-indigo-600" />
+      case 'Smartphone':
+        return <Smartphone className="w-8 h-8 text-teal-600" />
       default:
         return <Layers className="w-8 h-8 text-teal-700" />
     }
@@ -441,6 +447,12 @@ export const CategoryPage: React.FC = () => {
     }
     if (category?.id === 'digital-safety' || category?.slug === 'digital-safety') {
       return 'ऑनलाइन धोखाधड़ी से बचें, मोबाइल सुरक्षित रखें और जरूरत पड़ने पर सही मदद पाएँ।'
+    }
+    if (category?.id === 'citizen-services' || category?.slug === 'citizen-services') {
+      return 'घर बैठे किराना, खाना, दवाई मंगाना, बिजली-गैस के बिल भरना और जरूरी सरकारी सेवाओं का लाभ उठाना सीखें।'
+    }
+    if (category?.id === 'smart-work' || category?.slug === 'smart-work') {
+      return 'फोन की जरूरी सेटिंग्स, बैटरी बचत, Google टूल्स, WhatsApp, Hotspot और रोजमर्रा के स्मार्ट फीचर्स आसान भाषा में सीखें।'
     }
     return category?.description || ''
   }
@@ -561,8 +573,12 @@ export const CategoryPage: React.FC = () => {
     ? MAPS_CURIOSITY_CARDS
     : isSafetyCategory
     ? SAFETY_CURIOSITY_CARDS
+    : isCitizenServicesCategory
+    ? CITIZEN_SERVICES_CURIOSITY_CARDS
+    : isMobileBasicsCategory
+    ? MOBILE_BASICS_CURIOSITY_CARDS
     : []
-  const hasCuriosityBanner = isGmailCategory || isCalendarCategory || isCameraCategory || isMapsCategory || isSafetyCategory
+  const hasCuriosityBanner = isGmailCategory || isCalendarCategory || isCameraCategory || isMapsCategory || isSafetyCategory || isCitizenServicesCategory || isMobileBasicsCategory
   const activeNeed = isNeedBasedCategory ? activeNeeds.find((n) => n.id === selectedNeedId) : null
   const activeProblem = activeNeed?.problems.find((p) => p.id === selectedProblemId)
 
@@ -581,9 +597,17 @@ export const CategoryPage: React.FC = () => {
         <div>
           {/* Top Badges: Special Reference Badge & Resource Count */}
           <div className="flex items-center justify-between mb-3 min-h-[26px]">
-            {topic.id === 'photos-overview-reference-poster' || topic.id === 'maps-overview-reference-poster' || topic.id === 'safety-faq-cyber-defense' || topic.id === 'safety-emergency-masterclass-roadmap' ? (
+            {topic.id === 'photos-overview-reference-poster' || topic.id === 'maps-overview-reference-poster' || topic.id === 'safety-faq-cyber-defense' || topic.id === 'safety-emergency-masterclass-roadmap' || topic.id === 'essential-gov-portals' || topic.id === 'mobile-smart-life-roadmap' ? (
               <span className="text-xs font-bold px-2.5 py-0.5 rounded-md border bg-sky-50 text-sky-800 border-sky-200">
                 ⭐ सचित्र संदर्भ पोस्टर
+              </span>
+            ) : topic.id === 'grocery-overview' ? (
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-md border bg-indigo-50 text-indigo-800 border-indigo-200">
+                🧭 5 काम के क्षेत्र
+              </span>
+            ) : topic.id === 'mobile-self-assessment-needs' || topic.id === 'mobile-ai-readiness-checklist' ? (
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-md border bg-amber-50 text-amber-800 border-amber-200">
+                📝 प्रिंटेबल शीट
               </span>
             ) : topic.id === 'photos-organization-search' ? (
               <span className="text-xs font-bold px-2.5 py-0.5 rounded-md border bg-teal-50 text-teal-800 border-teal-200">
@@ -593,7 +617,7 @@ export const CategoryPage: React.FC = () => {
               <span className="text-xs font-bold px-2.5 py-0.5 rounded-md border bg-amber-50 text-amber-800 border-amber-200">
                 📄 Smart ID Scan
               </span>
-            ) : !isMapsCategory && !isCameraCategory && !isSafetyCategory ? (
+            ) : !isMapsCategory && !isCameraCategory && !isSafetyCategory && !isCitizenServicesCategory && !isMobileBasicsCategory ? (
               <span className={`text-xs font-bold px-2.5 py-0.5 rounded-md border ${getDifficultyBadgeStyle(topic.difficulty)}`}>
                 {topic.difficulty}
               </span>
@@ -628,26 +652,26 @@ export const CategoryPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/50 text-slate-900 flex flex-col justify-between font-sans">
+    <div className="min-h-screen bg-slate-50/50 text-slate-900 flex flex-col justify-between font-sans overflow-x-hidden">
       <div>
         {/* Approved Home Screen V1 Header */}
         <Header onNotifyComingSoon={handleNotifyComingSoon} />
 
         {/* Breadcrumb Navigation: Home → Category */}
         <div className="bg-white border-b border-slate-200">
-          <Breadcrumbs items={[{ label: isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : category.title }]} />
+          <Breadcrumbs items={[{ label: isCameraCategory ? 'कैमरा, फोटो और यादें' : isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : isCitizenServicesCategory ? 'घर बैठे हर काम' : isDigitalBankingCategory ? 'डिजिटल बैंकिंग' : isMobileBasicsCategory ? 'मोबाइल की स्मार्ट दुनिया' : category.title }]} />
         </div>
 
         {/* Category Hero / Introduction */}
         <section className="bg-white border-b border-slate-200 py-6 sm:py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-4 sm:gap-5">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
                 {getCategoryIcon(category.iconName)}
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 w-full">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-1">
-                  {isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : category.title}
+                  {isCameraCategory ? 'कैमरा, फोटो और यादें' : isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : isCitizenServicesCategory ? 'घर बैठे हर काम' : isDigitalBankingCategory ? 'डिजिटल बैंकिंग' : isMobileBasicsCategory ? 'मोबाइल की स्मार्ट दुनिया' : category.title}
                 </h1>
                 <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
                   {getCategoryDescription()}
@@ -760,6 +784,125 @@ export const CategoryPage: React.FC = () => {
                     </div>
                   </>
                 )}
+                {isCitizenServicesCategory && (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2 mt-3">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                        🏛️ सरकारी पोर्टल
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        🛒 ऑनलाइन किराना
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        🍲 खाना व दवाई
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        ⚡ बिल व टैक्स
+                      </span>
+                    </div>
+
+                    {/* Quick Navigation Jump Links */}
+                    <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                      <span className="text-xs font-bold text-slate-500 mr-0.5">विषय चुनें:</span>
+                      <a
+                        href="#section-citizen-portals"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition-colors shadow-2xs"
+                      >
+                        <Building2 className="w-3.5 h-3.5" />
+                        <span>सरकारी पोर्टल</span>
+                      </a>
+                      <a
+                        href="#section-citizen-grocery"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors shadow-2xs"
+                      >
+                        <ShoppingBag className="w-3.5 h-3.5" />
+                        <span>किराना व शॉपिंग</span>
+                      </a>
+                      <a
+                        href="#section-citizen-food-health"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition-colors shadow-2xs"
+                      >
+                        <Utensils className="w-3.5 h-3.5" />
+                        <span>खाना व दवाई</span>
+                      </a>
+                      <a
+                        href="#section-citizen-utilities"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors shadow-2xs"
+                      >
+                        <Receipt className="w-3.5 h-3.5" />
+                        <span>बिल व टैक्स</span>
+                      </a>
+                    </div>
+                  </>
+                )}
+                {isMobileBasicsCategory && (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2 mt-3">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                        📱 फोन सेटिंग्स
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        💬 WhatsApp व Hotspot
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        🔍 Google व Lens
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        🤖 बोलकर व AI
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                        🔋 बैटरी बचत
+                      </span>
+                    </div>
+
+                    {/* Quick Navigation Jump Links for 5 Sections */}
+                    <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                      <span className="text-xs font-bold text-slate-500 mr-0.5">विषय चुनें:</span>
+                      <a
+                        href="#section-mobile-basics-settings"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition-colors shadow-2xs"
+                      >
+                        <Smartphone className="w-3.5 h-3.5" />
+                        <span>जरूरी सेटिंग्स</span>
+                      </a>
+                      <a
+                        href="#section-mobile-whatsapp-connectivity"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors shadow-2xs"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>WhatsApp व Hotspot</span>
+                      </a>
+                      <a
+                        href="#section-mobile-google-tools"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors shadow-2xs"
+                      >
+                        <Search className="w-3.5 h-3.5" />
+                        <span>Google व ब्राउज़र</span>
+                      </a>
+                      <a
+                        href="#section-mobile-voice-ai"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition-colors shadow-2xs"
+                      >
+                        <Wand2 className="w-3.5 h-3.5" />
+                        <span>बोलकर व AI</span>
+                      </a>
+                      <a
+                        href="#section-mobile-battery-care"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 transition-colors shadow-2xs"
+                      >
+                        <BatteryCharging className="w-3.5 h-3.5" />
+                        <span>बैटरी व देखभाल</span>
+                      </a>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -775,7 +918,7 @@ export const CategoryPage: React.FC = () => {
                 <div className="max-w-2xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-500/30 mb-3">
                     <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-                    <span>सचित्र संदर्भ पोस्टर • Overview / Reference Poster (#100)</span>
+                    <span>सचित्र संदर्भ पोस्टर • संपूर्ण सार</span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2">
                     Google Photos: आपकी यादें - सुरक्षित, व्यवस्थित और हमेशा साथ
@@ -791,7 +934,7 @@ export const CategoryPage: React.FC = () => {
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer"
                     >
                       <Eye className="w-4 h-4" />
-                      <span>पूरा पोस्टर देखें (View Full Poster)</span>
+                      <span>पूरा पोस्टर देखें</span>
                     </button>
 
                     <Link
@@ -831,7 +974,7 @@ export const CategoryPage: React.FC = () => {
                 <div className="max-w-2xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/30 mb-3">
                     <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                    <span>सचित्र संदर्भ पोस्टर • Overview / Reference Poster (#136)</span>
+                    <span>सचित्र संदर्भ पोस्टर • संपूर्ण सार</span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2">
                     Google Maps: आपकी दैनिक यात्रा का संपूर्ण साथी
@@ -891,6 +1034,12 @@ export const CategoryPage: React.FC = () => {
                     ? 'क्या ऐसा भी हो सकता है? 🤔'
                     : isCameraCategory
                     ? 'क्या ऐसा भी हो सकता है? 🤔'
+                    : isCitizenServicesCategory
+                    ? 'क्या घर बैठे ये काम भी हो सकते हैं? 🤔'
+                    : isDigitalBankingCategory
+                    ? 'बैंकिंग और पेमेंट की रोचक ट्रिक! 🤔'
+                    : isMobileBasicsCategory
+                    ? 'क्या आपका फोन ये भी कर सकता है? 🤔'
                     : isCalendarCategory
                     ? 'अरे वाह! Calendar में ये भी होता है?'
                     : 'अरे वाह! Gmail में ये भी होता है?'
@@ -902,6 +1051,12 @@ export const CategoryPage: React.FC = () => {
                     ? 'सफर की रोचक ट्रिक'
                     : isCameraCategory
                     ? 'फोटो ट्रिक'
+                    : isCitizenServicesCategory
+                    ? 'स्मार्ट सेवा ट्रिक'
+                    : isDigitalBankingCategory
+                    ? 'स्मार्ट बैंकिंग ट्रिक'
+                    : isMobileBasicsCategory
+                    ? 'स्मार्ट फोन ट्रिक'
                     : isCalendarCategory
                     ? 'Calendar ट्रिक'
                     : 'Gmail ट्रिक'
@@ -914,6 +1069,12 @@ export const CategoryPage: React.FC = () => {
                     ? 'Google Maps व सफर की रोचक ट्रिक्स'
                     : isCameraCategory
                     ? 'Camera व Photos की रोचक ट्रिक्स'
+                    : isCitizenServicesCategory
+                    ? 'ऑनलाइन शॉपिंग, बिल व सरकारी सेवाओं की रोचक ट्रिक्स'
+                    : isDigitalBankingCategory
+                    ? 'डिजिटल बैंकिंग व UPI सुरक्षा की रोचक ट्रिक्स'
+                    : isMobileBasicsCategory
+                    ? 'मोबाइल सेटिंग्स, बैटरी और स्मार्ट फीचर्स की रोचक ट्रिक्स'
                     : isCalendarCategory
                     ? 'Calendar रोचक और उपयोगी ट्रिक्स'
                     : 'Gmail रोचक और उपयोगी ट्रिक्स'
@@ -974,15 +1135,15 @@ export const CategoryPage: React.FC = () => {
                       <Calendar className="w-4 h-4" />
                     </div>
                     <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
-                      30 Day
+                      30 पाठ
                     </span>
                   </div>
                   <div>
                     <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-900 transition-colors">
-                      30-Day Series
+                      संपूर्ण कैलेंडर कोर्स
                     </div>
                     <div className="text-[11px] text-slate-500 font-medium">
-                      30 Tutorials
+                      30 आसान पाठ
                     </div>
                   </div>
                 </button>
@@ -1137,15 +1298,15 @@ export const CategoryPage: React.FC = () => {
                       <Mail className="w-4 h-4" />
                     </div>
                     <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
-                      36 Topics
+                      {publishedTopics.length} विषय
                     </span>
                   </div>
                   <div>
                     <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-900 transition-colors">
-                      36-Day Series
+                      सभी Gmail विषय
                     </div>
                     <div className="text-[11px] text-slate-500 font-medium">
-                      सभी 36 ट्यूटोरियल्स
+                      सभी आसान पाठ व स्मार्ट क्लास ({publishedTopics.length})
                     </div>
                   </div>
                 </button>
@@ -1163,7 +1324,21 @@ export const CategoryPage: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={isCalendarCategory ? "क्या ढूँढना चाहते हैं? जैसे: Event, Reminder, Time, Meeting..." : "क्या ढूँढना चाहते हैं? जैसे: पुरानी Email, Storage, बड़ी File, Spam..."}
+                placeholder={
+                  isCalendarCategory
+                    ? "क्या ढूँढना चाहते हैं? जैसे: Event, Reminder, Time, Meeting..."
+                    : isMobileBasicsCategory
+                    ? "क्या ढूँढना चाहते हैं? जैसे: WhatsApp, बैटरी, Hotspot, Chrome, Lens..."
+                    : isCitizenServicesCategory
+                    ? "क्या ढूँढना चाहते हैं? जैसे: बिजली बिल, Blinkit, गैस, दवाई, टैक्स..."
+                    : isMapsCategory
+                    ? "क्या ढूँढना चाहते हैं? जैसे: Maps, Ola, Uber, ट्रेन, FASTag..."
+                    : isSafetyCategory
+                    ? "क्या ढूँढना चाहते हैं? जैसे: OTP, 1930, खोया फोन, डिजिटल अरेस्ट..."
+                    : isCameraCategory
+                    ? "क्या ढूँढना चाहते हैं? जैसे: फोटो बैकअप, कैमरा, पैनोरमा, ID स्कैन..."
+                    : "क्या ढूँढना चाहते हैं? जैसे: पुरानी Email, Storage, बड़ी File, Spam..."
+                }
                 className="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:border-teal-600 focus:ring-1 focus:ring-teal-600 shadow-xs transition-all text-slate-900 placeholder-slate-400"
               />
               {searchQuery && (
@@ -1491,7 +1666,7 @@ export const CategoryPage: React.FC = () => {
                       क्रमवार पूरी सीरीज देखना चाहते हैं?
                     </p>
                     <p className="text-xs text-slate-500">
-                      Day 1 से Day 36 तक सभी विषय एक साथ देखें
+                      सभी विषय व स्मार्ट क्लास पाठ एक साथ देखें
                     </p>
                   </div>
                   <button
@@ -1499,7 +1674,7 @@ export const CategoryPage: React.FC = () => {
                     onClick={() => setShowAllTopics(true)}
                     className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer shrink-0"
                   >
-                    सभी 36 विषय देखें →
+                    सभी {publishedTopics.length} विषय देखें →
                   </button>
                 </div>
               )}
@@ -1511,14 +1686,14 @@ export const CategoryPage: React.FC = () => {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-600 text-white tracking-wide">
-                          30-Day Series
+                          संपूर्ण कैलेंडर कोर्स
                         </span>
                         <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                          क्रमवार पूरी 30-दिवसीय सीरीज
+                          क्रमवार सभी 30 आसान पाठ
                         </h3>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-600">
-                        Day 01 से Day 30 तक सभी 30 ट्यूटोरियल्स क्रमवार उपलब्ध हैं।
+                        शुरुआत से लेकर एडवांस तक सभी 30 ट्यूटोरियल्स क्रमवार उपलब्ध हैं।
                       </p>
                     </div>
 
@@ -1553,7 +1728,7 @@ export const CategoryPage: React.FC = () => {
                             <div>
                               <div className="flex items-center justify-between mb-2">
                                 <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">
-                                  Day {String(index + 1).padStart(2, '0')} of 30
+                                  पाठ {index + 1} / 30
                                 </span>
                                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${getDifficultyBadgeStyle(topic.difficulty)}`}>
                                   {topic.difficulty}
@@ -1945,7 +2120,7 @@ export const CategoryPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <Sparkle className="w-4 h-4 text-teal-700" />
                     <span className="text-xs sm:text-sm font-bold text-teal-900">
-                      {isCalendarCategory ? 'सभी 30 विषय (क्रमवार सूची)' : 'सभी 36 विषय (क्रमवार सूची)'}
+                      {isCalendarCategory ? 'सभी 30 विषय (क्रमवार सूची)' : `सभी ${publishedTopics.length} विषय (क्रमवार सूची)`}
                     </span>
                   </div>
                   <button
@@ -1963,12 +2138,14 @@ export const CategoryPage: React.FC = () => {
               <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
-                    {category.title} Topics
+                    {isCameraCategory || isMapsCategory || isSafetyCategory || isCitizenServicesCategory || isDigitalBankingCategory || isMobileBasicsCategory || isGmailCategory || isCalendarCategory
+                      ? `${isCameraCategory ? 'कैमरा, फोटो और यादें' : isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : isCitizenServicesCategory ? 'घर बैठे हर काम' : isDigitalBankingCategory ? 'डिजिटल बैंकिंग' : isMobileBasicsCategory ? 'मोबाइल की स्मार्ट दुनिया' : category.title} — विषय सूची`
+                      : `${category.title} Topics`}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                     {isSearching
                       ? 'खोज परिणाम'
-                      : 'अपना Topic चुनें और सीखना शुरू करें।'}
+                      : 'अपना विषय चुनें और सीखना शुरू करें।'}
                   </p>
                 </div>
 
@@ -1997,24 +2174,24 @@ export const CategoryPage: React.FC = () => {
               {publishedTopics.length === 0 ? (
                 <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center text-slate-500">
                   <HelpCircle className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                  <p className="text-base font-semibold text-slate-700">No published topics yet</p>
+                  <p className="text-base font-semibold text-slate-700">अभी कोई प्रकाशित विषय उपलब्ध नहीं है</p>
                   <p className="text-xs text-slate-400 mt-1">
-                    Learning topics for {category.title} are currently being curated. Check back soon!
+                    इस श्रेणी के लिए पाठ तैयार किए जा रहे हैं।
                   </p>
                 </div>
               ) : visibleTopics.length === 0 ? (
                 <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center text-slate-500">
                   <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                  <p className="text-base font-bold text-slate-800">कोई Topic नहीं मिला</p>
+                  <p className="text-base font-bold text-slate-800">कोई विषय नहीं मिला</p>
                   <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
-                    आपके द्वारा खोजे गए शब्द या Filter से मेल खाता कोई Topic उपलब्ध नहीं है।
+                    आपके द्वारा खोजे गए शब्द से मेल खाता कोई पाठ इस श्रेणी में उपलब्ध नहीं है।
                   </p>
                   <button
                     type="button"
                     onClick={() => { setSearchQuery(''); setSelectedLevel('All'); }}
                     className="mt-4 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                   >
-                    Clear Search
+                    खोज साफ करें
                   </button>
                 </div>
               ) : isCameraCategory && !isSearching ? (
@@ -2375,6 +2552,331 @@ export const CategoryPage: React.FC = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                       {['safety-incident-response-critical-first-5-minutes', 'safety-whatsapp-unauthorized-messages']
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+                </div>
+              ) : isCitizenServicesCategory && !isSearching ? (
+                /* 4 Clear Learning Sections for घर बैठे हर काम */
+                <div className="space-y-10 sm:space-y-12">
+                  {/* Section 1: सरकारी पोर्टल (Sky Theme) */}
+                  <section id="section-citizen-portals" className="scroll-mt-8 bg-gradient-to-b from-sky-50/70 via-sky-50/20 to-white border-2 border-sky-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-sky-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sky-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
+                          <Building2 className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            1. जरूरी सरकारी पोर्टल
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Aadhaar, PAN, DigiLocker, UMANG और जरूरी सरकारी पोर्टल के असली URL की पहचान
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200 w-fit shrink-0">
+                        1 विषय • 1 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {['essential-gov-portals']
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 2: ऑनलाइन किराना और ई-कॉमर्स शॉपिंग (Emerald Theme) */}
+                  <section id="section-citizen-grocery" className="scroll-mt-8 bg-gradient-to-b from-emerald-50/70 via-emerald-50/20 to-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-emerald-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                          <ShoppingBag className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            2. ऑनलाइन किराना और ई-कॉमर्स शॉपिंग
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Blinkit, Zepto, BigBasket, Amazon, Flipkart और रिटर्न व रिफंड पाने का तरीका
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 w-fit shrink-0">
+                        5 विषय • 7 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'grocery-overview',
+                        'quick-grocery-delivery',
+                        'bigbasket-grocery',
+                        'ecom-shopping',
+                        'ecom-returns-refunds'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 3: खाना डिलीवरी और स्वास्थ्य सेवाएं (Amber Theme) */}
+                  <section id="section-citizen-food-health" className="scroll-mt-8 bg-gradient-to-b from-amber-50/70 via-amber-50/20 to-white border-2 border-amber-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-amber-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+                          <Utensils className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            3. खाना डिलीवरी और स्वास्थ्य सेवाएं
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Swiggy, Zomato, Dineout, PGI चंडीगढ़ OPD पर्ची और घर पर ऑनलाइन दवाई
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 w-fit shrink-0">
+                        5 विषय • 6 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'swiggy-food-delivery',
+                        'zomato-food-dineout',
+                        'food-safety-hygiene',
+                        'pgi-hospital-booking',
+                        'online-medicine'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 4: बिजली, गैस और बिल भुगतान (Indigo Theme) */}
+                  <section id="section-citizen-utilities" className="scroll-mt-8 bg-gradient-to-b from-indigo-50/70 via-indigo-50/20 to-white border-2 border-indigo-100 rounded-3xl p-5 sm:p-7 sm:p-8 shadow-sm shadow-indigo-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigo-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-indigo-100 border border-indigo-200 text-indigo-700 flex items-center justify-center shrink-0">
+                          <Receipt className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            4. बिजली, गैस और बिल भुगतान
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            बिजली, पानी, LPG गैस सिलेंडर बुकिंग, मोबाइल व DTH रिचार्ज और प्रॉपर्टी टैक्स
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 w-fit shrink-0">
+                        5 विषय • 7 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'electricity-bill-payment',
+                        'water-bill-payment',
+                        'lpg-cylinder-booking',
+                        'mobile-recharge',
+                        'property-tax-payment'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+                </div>
+              ) : isMobileBasicsCategory && !isSearching ? (
+                /* 5 Clear Learning Sections for मोबाइल की स्मार्ट दुनिया (35 topics, 66 infographics) */
+                <div className="space-y-10 sm:space-y-12">
+                  {/* Section 1: फोन की शुरुआत और जरूरी सेटिंग्स (Sky Theme) */}
+                  <section id="section-mobile-basics-settings" className="scroll-mt-8 bg-gradient-to-b from-sky-50/70 via-sky-50/20 to-white border-2 border-sky-100 rounded-3xl p-5 sm:p-8 shadow-sm shadow-sky-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sky-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
+                          <Smartphone className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            1. फोन की शुरुआत और जरूरी सेटिंग्स
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            ऐप शब्दकोश, रोज़मर्रा के बेसिक कंट्रोल, डिस्प्ले जेस्चर, स्क्रीन टाइम और स्व-जाँच वर्कशीट
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200 w-fit shrink-0">
+                        7 विषय • 14 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'mobile-smart-life-roadmap',
+                        'mobile-essential-apps-glossary',
+                        'mobile-self-assessment-needs',
+                        'mobile-everyday-faq-basics',
+                        'mobile-20-daily-basics',
+                        'mobile-smart-display-gestures',
+                        'mobile-digital-wellbeing'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 2: WhatsApp, संदेश, Hotspot और ब्लूटूथ (Emerald Theme) */}
+                  <section id="section-mobile-whatsapp-connectivity" className="scroll-mt-8 bg-gradient-to-b from-emerald-50/70 via-emerald-50/20 to-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-8 shadow-sm shadow-emerald-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                          <MessageSquare className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            2. WhatsApp, संदेश, Hotspot और ब्लूटूथ
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            WhatsApp स्टोरेज सफाई, वॉइस ट्रांसक्रिप्ट, SMS हेडर सुरक्षा, स्पीकर पेयरिंग और सुरक्षित Hotspot
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 w-fit shrink-0">
+                        8 विषय • 16 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'mobile-whatsapp-daily-essentials',
+                        'mobile-whatsapp-status-sharing',
+                        'mobile-whatsapp-voice-transcripts',
+                        'mobile-whatsapp-storage-cleanup',
+                        'mobile-sms-header-safety',
+                        'mobile-bluetooth-speaker-pairing',
+                        'mobile-hotspot-setup-guide',
+                        'mobile-hotspot-safety-reference'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 3: Google टूल्स, ब्राउज़र, Lens और YouTube (Indigo Theme) */}
+                  <section id="section-mobile-google-tools" className="scroll-mt-8 bg-gradient-to-b from-indigo-50/70 via-indigo-50/20 to-white border-2 border-indigo-100 rounded-3xl p-5 sm:p-8 shadow-sm shadow-indigo-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigo-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-indigo-100 border border-indigo-200 text-indigo-700 flex items-center justify-center shrink-0">
+                          <Search className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            3. Google टूल्स, ब्राउज़र, Lens और YouTube
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Google बनाम Chrome, Google Lens, PDF स्कैन, गैलरी QR स्कैन, OCR लिखावट व YouTube भाषा
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 w-fit shrink-0">
+                        10 विषय • 19 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'mobile-internet-google-faq',
+                        'mobile-google-vs-chrome-basics',
+                        'mobile-google-vs-chrome-practice',
+                        'mobile-always-chrome-golden-rule',
+                        'mobile-google-lens-visual-search',
+                        'mobile-document-scanning-pdf',
+                        'mobile-scan-qr-same-phone',
+                        'mobile-handwriting-ocr-copy',
+                        'mobile-smart-screenshots',
+                        'mobile-youtube-audio-track'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 4: बोलकर काम और स्मार्ट AI सहायता (Amber Theme) */}
+                  <section id="section-mobile-voice-ai" className="scroll-mt-8 bg-gradient-to-b from-amber-50/70 via-amber-50/20 to-white border-2 border-amber-100 rounded-3xl p-5 sm:p-8 shadow-sm shadow-amber-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+                          <Wand2 className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            4. बोलकर काम और स्मार्ट AI सहायता
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Hey Google Voice Match, AI व ChatGPT से दैनिक मदद के 5 सुरक्षित उपयोग और प्रिंट शीट
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 w-fit shrink-0">
+                        4 विषय • 4 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'mobile-voice-assistant-match',
+                        'mobile-ai-smart-search-faq',
+                        'mobile-ai-chatgpt-5-tasks',
+                        'mobile-ai-readiness-checklist'
+                      ]
+                        .map(id => visibleTopics.find(t => t.id === id))
+                        .filter((t): t is TopicItem => Boolean(t))
+                        .map(renderTopicCard)}
+                    </div>
+                  </section>
+
+                  {/* Section 5: बैटरी बचत, चार्जिंग नियम और फोन देखभाल (Teal Theme) */}
+                  <section id="section-mobile-battery-care" className="scroll-mt-8 bg-gradient-to-b from-teal-50/70 via-teal-50/20 to-white border-2 border-teal-100 rounded-3xl p-5 sm:p-8 shadow-sm shadow-teal-500/5 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-teal-100">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-teal-100 border border-teal-200 text-teal-700 flex items-center justify-center shrink-0">
+                          <BatteryCharging className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                            5. बैटरी बचत, चार्जिंग नियम और फोन देखभाल
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Downloads सफाई, 20–80% चार्जिंग, Battery Saver, Adaptive Battery और 6 स्वर्णिम नियम
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-teal-100 text-teal-800 border border-teal-200 w-fit shrink-0">
+                        6 विषय • 13 सचित्र गाइड
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                      {[
+                        'mobile-downloads-folder-hygiene',
+                        'mobile-battery-charging-rules',
+                        'mobile-battery-saver-rules',
+                        'mobile-battery-drain-tracking',
+                        'mobile-adaptive-battery-setup',
+                        'mobile-battery-myths-golden-rules'
+                      ]
                         .map(id => visibleTopics.find(t => t.id === id))
                         .filter((t): t is TopicItem => Boolean(t))
                         .map(renderTopicCard)}

@@ -1,12 +1,12 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { 
-  BarChart3, 
-  Workflow, 
-  TableProperties, 
-  GitBranch, 
-  Sparkles, 
-  Binary, 
+import {
+  BarChart3,
+  Workflow,
+  TableProperties,
+  GitBranch,
+  Sparkles,
+  Binary,
   ArrowRight,
   Layers,
   Mail,
@@ -14,7 +14,9 @@ import {
   ShieldCheck,
   ShieldAlert,
   Camera,
-  Navigation
+  Navigation,
+  ShoppingBag,
+  Smartphone
 } from 'lucide-react'
 import type { CategoryItem } from '../types'
 
@@ -81,6 +83,20 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
           cardHover: 'hover:border-sky-300',
           desc: 'रास्ता ढूँढना हो, Cab बुलानी हो या Train से जाना हो — मोबाइल बने आपका मददगार!'
         }
+      case 'citizen-services':
+        return {
+          icon: <ShoppingBag className="w-8 h-8 text-indigo-600" />,
+          iconBg: 'bg-indigo-50 border-indigo-200/80',
+          cardHover: 'hover:border-indigo-300',
+          desc: 'घर बैठे हर काम — किराना, खाना, दवाई, बिल भुगतान और जरूरी सरकारी सेवाएं।'
+        }
+      case 'smart-work':
+        return {
+          icon: <Smartphone className="w-8 h-8 text-teal-600" />,
+          iconBg: 'bg-teal-50 border-teal-200/80',
+          cardHover: 'hover:border-teal-300',
+          desc: 'फोन की जरूरी सेटिंग्स, बैटरी बचत, Google टूल्स, WhatsApp और रोजमर्रा के स्मार्ट फीचर्स।'
+        }
       default: {
         let iconElem = <Layers className="w-8 h-8 text-teal-600" />
         if (category.iconName === 'BarChart3') iconElem = <BarChart3 className="w-8 h-8 text-teal-600" />
@@ -90,6 +106,8 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
         else if (category.iconName === 'Sparkles') iconElem = <Sparkles className="w-8 h-8 text-teal-600" />
         else if (category.iconName === 'Binary') iconElem = <Binary className="w-8 h-8 text-teal-600" />
         else if (category.iconName === 'Mail') iconElem = <Mail className="w-8 h-8 text-rose-600" />
+        else if (category.iconName === 'ShoppingBag') iconElem = <ShoppingBag className="w-8 h-8 text-indigo-600" />
+        else if (category.iconName === 'Smartphone') iconElem = <Smartphone className="w-8 h-8 text-teal-600" />
         return {
           icon: iconElem,
           iconBg: 'bg-teal-50 border-teal-200',
@@ -126,6 +144,11 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
           {(category.id === 'digital-safety' || category.slug === 'digital-safety') && (
             <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1">
               साइबर सुरक्षा • 1930 हेल्पलाइन • CEIR • फ्रॉड से बचाव
+            </p>
+          )}
+          {(category.id === 'smart-work' || category.slug === 'smart-work') && (
+            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1">
+              फोन सेटिंग्स • WhatsApp • Google टूल्स • AI • बैटरी
             </p>
           )}
         </div>

@@ -38,13 +38,24 @@ import {
   Folder,
   ShieldCheck,
   AlertTriangle,
+  Utensils,
+  Building2,
+  ShoppingBag,
+  Receipt,
+  Mail,
+  Calendar,
   Navigation,
   Car,
   Train,
   Compass,
   ChevronDown,
   ShieldAlert,
-  Lock
+  Lock,
+  Smartphone,
+  Wifi,
+  BatteryCharging,
+  Printer,
+  Wand2
 } from 'lucide-react'
 import { getTopicTutorial, buildTutorialUrl } from '../config/topicTutorials'
 import { formatSecondsToTime, formatClipDuration } from '../utils/timeFormat'
@@ -60,6 +71,11 @@ import {
   SAFETY_PAIRED_TOPICS,
   SAFETY_SINGLE_TOPICS
 } from '../data/safetyTopicMetadata'
+import { CITIZEN_SERVICES_TOPIC_METADATA } from '../data/citizenServicesTopicMetadata'
+import { SMART_BANKING_TOPIC_METADATA } from '../data/smartBankingTopicMetadata'
+import { GMAIL_SMARTCLASS_METADATA } from '../data/gmailSmartClassMetadata'
+import { CALENDAR_SMARTCLASS_METADATA } from '../data/calendarSmartClassMetadata'
+import { MOBILE_BASICS_TOPIC_METADATA } from '../data/mobileBasicsTopicMetadata'
 
 type ResourceTabKey = 'All' | 'Infographics' | 'Videos' | 'PDFs' | 'Tutorials' | 'External Links'
 
@@ -631,7 +647,7 @@ const PHOTOS_TOPIC_METADATA: Record<string, PhotoLessonMetadata> = {
     problemTitle: 'उलझन: मेरे फोन में दो-दो फोटो ऐप क्यों हैं, और दोनों में एक ही फोटो क्यों दिखती है?',
     problemDesc: 'हर फोन में एक लोकल Gallery होती है और एक Google Photos। नए सीखने वालों को लगता है कि दोनों ऐप में फोटो सेव होने से फोन की मेमोरी डबल भर रही है, या जो दिख रहा है वह अपने-आप क्लाउड पर सुरक्षित है।',
     keyLearning: 'गैलरी केवल आपके फोन की लोकल मेमोरी में सेव फोटो दिखाती है। Google Photos आपके फोन की लोकल फोटो और क्लाउड पर बैकअप हुई फोटो दोनों को एक साथ दिखाता है। महत्वपूर्ण स्पष्टीकरण: केवल Google Photos ऐप में फोटो का दिखना यह साबित नहीं करता कि वह बैकअप हो चुकी है! बैकअप की वास्तविक स्थिति अलग से जाँचना आवश्यक है।',
-    infographicNum: '#119',
+    infographicNum: 'भाग 1',
     practiceTitle: 'सुरक्षित निरीक्षण अभ्यास (Observation Only):',
     practiceTask: 'फोन की होम स्क्रीन पर दोनों ऐप के आइकॉन पहचानें — पिनव्हील (रंग-बिरंगी पंखुड़ी) वाला Google Photos और साधारण फ्रेम वाली Gallery। Google Photos खोलें और ऊपर प्रोफाइल आइकन पर देखें कि क्या बैकअप का संकेत दिख रहा है। किसी फोटो को डिलीट न करें।',
     safetyNotice: '⚠️ सुरक्षा नियम: Google Photos में फोटो दिखना क्लाउड बैकअप की गारंटी नहीं है। जब तक बैकअप पूरा न हो, फोटो केवल फोन की लोकल मेमोरी में ही होती है।',
@@ -646,7 +662,7 @@ const PHOTOS_TOPIC_METADATA: Record<string, PhotoLessonMetadata> = {
     problemTitle: 'डर: अगर मेरा फोन खो जाए, गिर जाए या खराब हो जाए, तो क्या परिवार की पुरानी यादें वापस मिल सकती हैं?',
     problemDesc: 'नया फोन तो बाजार से खरीदा जा सकता है, लेकिन बच्चों के बचपन, त्योहारों और बुजुर्गों की तस्वीरें दोबारा नहीं मिल सकतीं।',
     keyLearning: 'केवल वही तस्वीरें क्लाउड से दोबारा मिल सकती हैं जिनका बैकअप सफलतापूर्वक पूरा हो चुका हो। यदि बैकअप चालू नहीं था या अधूरा था, तो लोकल फोन के साथ वे तस्वीरें हमेशा के लिए नष्ट हो जाएँगी। जब आप नए फोन में उसी Google Account (Gmail ID) से साइन-इन करते हैं, तो केवल बैकअप की गई तस्वीरें ही तुरंत वापस मिलती हैं।',
-    infographicNum: '#120',
+    infographicNum: 'भाग 2',
     practiceTitle: 'सुरक्षित निरीक्षण अभ्यास (Observation Only):',
     practiceTask: 'Google Photos खोलकर ऊपर दाईं ओर अपने गोल प्रोफाइल आइकॉन/अक्षर पर टैप करें। सिर्फ यह पढ़ें कि वहाँ कौन सी Gmail ID दिख रही है। इसी अकाउंट को नए फोन में डालने पर बैकअप हुई यादें वापस मिलेंगी।',
     safetyNotice: '⚠️ याद रखें: यदि किसी फोटो का बैकअप नहीं हुआ था और फोन खराब हो गया, तो वह क्लाउड से कभी वापस नहीं आ सकती। इसलिए बैकअप स्थिति की पुष्टि अनिवार्य है।',
@@ -663,7 +679,7 @@ const PHOTOS_TOPIC_METADATA: Record<string, PhotoLessonMetadata> = {
     problemTitle: 'सवाल: बैकअप चालू (ON) रखें या बंद (OFF)? और 15 GB फ्री स्टोरेज भर जाए तो क्या होगा?',
     problemDesc: 'कई बार बिना समझे बैकअप बंद कर दिया जाता है जिससे यादें असुरक्षित हो जाती हैं, या मोबाइल डेटा जल्दी खत्म होने की चिंता रहती है।',
     keyLearning: 'गूगल अकाउंट में कुल 15 GB फ्री स्टोरेज मिलती है, जो Gmail, Google Drive और Google Photos तीनों मिलकर साझा (share) करते हैं। बैकअप ON होने पर फोटो क्लाउड पर कॉपी होती हैं। मोबाइल डेटा बचाने के लिए सेटिंग्स में "Back up over Wi-Fi only" चुनना सबसे सुरक्षित उपाय है। प्रोफाइल पर "Backup complete" दिखने पर ही बैकअप पक्का समझें।',
-    infographicNum: '#121',
+    infographicNum: 'भाग 3',
     practiceTitle: 'सुरक्षित निरीक्षण अभ्यास (Observation Only):',
     practiceTask: 'Google Photos में प्रोफाइल आइकॉन पर टैप करें। सिर्फ यह पढ़ें कि बैकअप स्थिति क्या बता रही है (जैसे "Backup complete", "Backing up...", या "Backup is off") और 15 GB में से कितनी स्टोरेज उपयोग हुई है। किसी सेटिंग को न बदलें।',
     safetyNotice: '⚠️ किसी भी सेटिंग को बदले बिना सिर्फ अपनी स्टोरेज और बैकअप स्थिति का निरीक्षण करें। बैकअप और गैलरी सिंक फोन के अनुसार अलग हो सकते हैं।',
@@ -680,7 +696,7 @@ const PHOTOS_TOPIC_METADATA: Record<string, PhotoLessonMetadata> = {
     problemTitle: 'समस्या: शादी या जन्मदिन की 100 फोटो व्हाट्सएप पर भेजने से फोन भर गया और क्वालिटी भी खराब हो गई!',
     problemDesc: 'व्हाट्सएप पर फोटो भेजने से फोन की मेमोरी भरती है और फोटो कंप्रेस हो जाती है, लेकिन क्लाउड एल्बम शेयर करते समय प्राइवेसी और क्वालिटी का ध्यान रखना ज़रूरी है।',
     keyLearning: 'Google Photos का Shared Album फोटो शेयर करने का आसान तरीका है जिससे फोन की मेमोरी नहीं भरती। लेकिन प्राइवेसी समझना आवश्यक है: यदि आपने खुला लिंक (Link sharing) भेजा तो लिंक पाने वाला कोई भी व्यक्ति फोटो देख सकता है; जबकि विशिष्ट ईमेल से इनवाइट करना अधिक निजी और सुरक्षित है। परमिशन में तय करें कि लोग केवल देख सकते हैं (View only) या फोटो जोड़ भी सकते हैं (Collaborate)। फोटो की क्वालिटी आपके बैकअप फॉर्मेट (Storage Saver vs Original Quality) पर निर्भर करती है।',
-    infographicNum: '#122',
+    infographicNum: 'भाग 4',
     practiceTitle: 'सुरक्षित निरीक्षण अभ्यास (Observation Only):',
     practiceTask: 'Google Photos में नीचे दिए गए "Collections" या "Sharing" टैब पर सिर्फ टैप करके इंटरफ़ेस देखें। किसी को लिंक भेजे बिना या नई एल्बम बनाए बिना सिर्फ शेयरिंग स्क्रीन का लेआउट समझें।',
     safetyNotice: '🔒 प्राइवेसी नियम: पारिवारिक और संवेदनशील तस्वीरों के लिए कभी भी बिना सोचे पब्लिक लिंक शेयर न करें। केवल उन्हीं रिश्तेदारों की ईमेल ID जोड़ें जिन्हें आप अनुमति देना चाहते हैं।',
@@ -697,7 +713,7 @@ const PHOTOS_TOPIC_METADATA: Record<string, PhotoLessonMetadata> = {
     problemTitle: 'सावधानी: गलती से फोटो डिलीट हो गई! क्या फोन की गैलरी और गूगल फोटोज दोनों से उड़ जाएगी?',
     problemDesc: 'यदि फोन की गैलरी और गूगल फोटोज आपस में सिंक हैं, तो गूगल फोटोज से डिलीट करने पर डिवाइस की लोकल कॉपी भी डिलीट हो सकती है!',
     keyLearning: 'सावधानी: डिवाइस गैलरी और गूगल फोटोज सिंक्रोनाइज़ हो सकते हैं, इसलिए गूगल फोटोज से डिलीट करने पर फोन से भी फोटो गायब हो सकती है। ट्रैश (Bin) के नियम: (1) क्लाउड पर बैकअप हो चुकी फोटो ट्रैश में 60 दिनों तक सुरक्षित रहती हैं, (2) केवल फोन मेमोरी में रहने वाली गैर-बैकअप फोटो सामान्यतः 30 दिनों तक ट्रैश में रह सकती हैं (डिवाइस व ऐप पर निर्भर), (3) यदि ट्रैश से भी "Empty Trash" या स्थायी डिलीट कर दिया जाए, तो फोटो कभी वापस नहीं लाई जा सकती!',
-    infographicNum: '#123',
+    infographicNum: 'भाग 5',
     practiceTitle: 'सुरक्षित निरीक्षण अभ्यास — ट्रैश बिन देखना (Observation Only):',
     practiceTask: 'Google Photos खोलें → "Collections" या "Library" पर जाएँ → "Trash" या "Bin" पर टैप करें। केवल यह देखें कि ट्रैश कहाँ स्थित होता है और वहाँ क्या लिखा है। किसी भी फाइल को डिलीट या खाली (Empty Trash) न करें।',
     safetyNotice: '🚨 अत्यंत महत्वपूर्ण सुरक्षा नियम: सीखने या अभ्यास करने के लिए अपनी किसी भी असली या पारिवारिक फोटो को कभी डिलीट न करें! केवल ट्रैश फोल्डर का स्थान देखकर सीधे वापस आ जाएँ।',
@@ -714,7 +730,7 @@ const PHOTOS_TOPIC_METADATA: Record<string, PhotoLessonMetadata> = {
     problemTitle: 'समाधान: फोन की स्टोरेज भर गई! बिना कोई भी फोटो खोए मेमोरी कैसे खाली करें?',
     problemDesc: 'मेमोरी फुल होने का मैसेज आने पर घबराहट में लोग अपनी मनपसंद फोटो एक-एक करके डिलीट करने लगते हैं।',
     keyLearning: '"Free up space" केवल उन्हीं तस्वीरों की भारी फाइलें फोन की लोकल स्टोरेज से हटाता है जिनका क्लाउड बैकअप 100% पूरा हो चुका हो। तीन मुख्य नियम याद रखें: (1) इसे इस्तेमाल करने से पहले हमेशा सुनिश्चित करें कि बैकअप की स्थिति "Backup complete" हो, (2) लोकल कॉपी हटने के बाद उन तस्वीरों को बिना इंटरनेट (Offline) फुल रेजोल्यूशन में नहीं देखा जा सकेगा, (3) तस्वीरें क्लाउड पर सुरक्षित रहेंगी और इंटरनेट चालू होने पर Google Photos में सामान्य रूप से दिखेंगी।',
-    infographicNum: '#124',
+    infographicNum: 'भाग 6',
     practiceTitle: 'सुरक्षित निरीक्षण अभ्यास (Observation Only):',
     practiceTask: 'Google Photos में प्रोफाइल आइकॉन पर टैप करें। देखें कि क्या वहाँ "Free up X GB" का विकल्प लिखा दिखाई दे रहा है। सिर्फ यह पढ़ें कि वह कितने GB मेमोरी खाली करने का सुझाव दे रहा है। किसी भी कन्फर्मेशन बटन पर क्लिक न करें।',
     safetyNotice: '⚠️ सावधानी: बिना समझे "Free up space" न दबाएँ। यदि बैकअप अधूरा हुआ या आप बिना इंटरनेट वाले इलाके में हैं, तो हटाई गई लोकल तस्वीरें तुरंत ऑफलाइन उपलब्ध नहीं होंगी।',
@@ -725,11 +741,11 @@ const PHOTOS_TOPIC_METADATA: Record<string, PhotoLessonMetadata> = {
 }
 
 const PHOTOS_OVERVIEW_POSTER_METADATA = {
-  badge: 'सचित्र संदर्भ पोस्टर • Overview / Reference Poster (#100)',
+  badge: 'सचित्र संदर्भ पोस्टर • संपूर्ण सार',
   title: 'Google Photos: आपकी यादें - सुरक्षित, व्यवस्थित और हमेशा साथ',
   subtitle: '7 जरूरी बातें — आसान तरीके से (Digital Saathi Smart Life Series)',
   description: 'स्मार्टफोन में पारिवारिक फोटो संभालने, क्लाउड पर सुरक्षित बैकअप रखने, अनचाही फाइल्स हटाने और जरूरत पड़ने पर तुरंत पुरानी यादें ढूंढने का 1-पेज का संपूर्ण संदर्भ चार्ट।',
-  infographicNum: '#100',
+  infographicNum: 'संदर्भ पोस्टर',
   takeaways: [
     { num: 1, title: 'Gallery + Google Photos साथ इस्तेमाल करें', desc: 'सिर्फ फोन की गैलरी पर निर्भर न रहें; Google Photos आपकी सभी यादों को ऑनलाइन सुरक्षित रखता है।' },
     { num: 2, title: 'पुरानी फोटो आसानी से ढूंढें', desc: 'सर्च बार में नाम, जगह या तारीख लिखकर या People/Places/Dates पर टैप करके तुरंत फोटो पाएँ।' },
@@ -769,7 +785,7 @@ const CAMERA_ID_SCAN_METADATA = {
   title: 'Scan Both Sides of an ID Card',
   subtitle: 'Adobe Scan का Smart ID Mode — Front + Back एक ही Page PDF!',
   description: 'आधार या पैन कार्ड के दोनों साइड अपने स्मार्टफोन कैमरे से एक ही पेज पर साफ स्कैन करें। स्मार्ट आईडी मोड आगे और पीछे दोनों साइड को अलग-अलग स्कैन करके एक साफ A4 PDF में जोड़ देता है।',
-  infographicNum: '#25',
+  infographicNum: 'स्मार्ट स्कैन',
   keyLearnings: [
     'स्कैनर ऐप में "ID Card Mode" चुनने पर ऐप पहले Front Side स्कैन करता है, फिर "Flip the card" बोलता है और Back Side स्कैन करता है।',
     'दोनों साइड अपने-आप एक ही A4 पेज पर ऊपर-नीचे व्यवस्थित होकर PDF में बदल जाती हैं।',
@@ -879,12 +895,29 @@ export const TopicDetailPage: React.FC = () => {
       thumbnailUrl: r.thumbnailUrl ? resolveAssetUrl(r.thumbnailUrl) : undefined,
     }))
 
+  const handlePrintInfographic = (imageUrl: string, altTitle: string) => {
+    const resolvedUrl = resolveAssetUrl(imageUrl)
+    const printWindow = window.open('', '_blank', 'width=900,height=1100')
+    if (!printWindow) {
+      window.open(resolvedUrl, '_blank', 'noopener,noreferrer')
+      return
+    }
+    const safeTitle = altTitle.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    printWindow.document.write(
+      `<!DOCTYPE html><html><head><title>${safeTitle}</title><style>@page{margin:12mm;}body{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;}img{max-width:100%;max-height:95vh;height:auto;object-fit:contain;}</style></head><body><img src="${resolvedUrl}" alt="${safeTitle}" onload="setTimeout(function(){window.print();},150);" /></body></html>`
+    )
+    printWindow.document.close()
+  }
+
   // Check if topic has a registered dedicated interactive tutorial (e.g. Power BI Bookmarks or Calendar/Gmail)
   const isGmailCategory = category?.id === 'gmail'
   const isCalendarCategory = category?.id === 'calendar'
   const isCameraCategory = category?.id === 'camera-photos' || category?.slug === 'camera-photos'
   const isMapsCategory = category?.id === 'maps-travel' || category?.slug === 'maps-travel'
   const isSafetyCategory = category?.id === 'digital-safety' || category?.slug === 'digital-safety'
+  const isCitizenServicesCategory = category?.id === 'citizen-services' || category?.slug === 'citizen-services'
+  const isDigitalBankingCategory = category?.id === 'digital-banking' || category?.slug === 'digital-banking'
+  const isMobileBasicsCategory = category?.id === 'smart-work' || category?.slug === 'smart-work'
   const isVisualMasteryCategory = isGmailCategory || isCalendarCategory
 
   const isMapsOverviewPoster = isMapsCategory && (topic.id === 'maps-overview-reference-poster' || topic.slug === 'google-maps-overview-poster')
@@ -906,6 +939,12 @@ export const TopicDetailPage: React.FC = () => {
   const safetyOverviewMeta = isSafetyOverviewPoster ? SAFETY_OVERVIEW_POSTERS[topic.id] : undefined
   const safetyPairedMeta = isSafetyPairedLesson ? SAFETY_PAIRED_TOPICS[topic.id] : undefined
   const safetySingleMeta = isSafetySingleLesson ? SAFETY_SINGLE_TOPICS[topic.id] : undefined
+
+  const citizenServicesMeta = isCitizenServicesCategory ? (CITIZEN_SERVICES_TOPIC_METADATA[topic.id] || CITIZEN_SERVICES_TOPIC_METADATA[topic.slug]) : undefined
+  const smartBankingMeta = isDigitalBankingCategory ? (SMART_BANKING_TOPIC_METADATA[topic.id] || SMART_BANKING_TOPIC_METADATA[topic.slug]) : undefined
+  const gmailSmartClassMeta = isGmailCategory ? (GMAIL_SMARTCLASS_METADATA[topic.id] || GMAIL_SMARTCLASS_METADATA[topic.slug]) : undefined
+  const calendarSmartClassMeta = isCalendarCategory ? (CALENDAR_SMARTCLASS_METADATA[topic.id] || CALENDAR_SMARTCLASS_METADATA[topic.slug]) : undefined
+  const mobileBasicsMeta = isMobileBasicsCategory ? (MOBILE_BASICS_TOPIC_METADATA[topic.id] || MOBILE_BASICS_TOPIC_METADATA[topic.slug]) : undefined
 
   const tutorial = getTopicTutorial(topic.id) || (isCalendarCategory ? {
     tutorialPath: `tutorials/calendar/${topic.slug}/index.html`,
@@ -960,7 +999,7 @@ export const TopicDetailPage: React.FC = () => {
     problemTitle: topic.title,
     problemDesc: topic.shortDescription || '',
     keyLearning: topic.detailedDescription || '',
-    infographicNum: '#119',
+    infographicNum: 'भाग 1',
     practiceTitle: 'सुरक्षित निरीक्षण अभ्यास (Observation Only):',
     practiceTask: 'इस फीचर को अपने फोन में सिर्फ देखें और समझें।',
     deviceNote: '📱 विभिन्न फोन में सेटिंग्स का स्थान थोड़ा भिन्न हो सकता है।'
@@ -1196,14 +1235,14 @@ export const TopicDetailPage: React.FC = () => {
         <div className="bg-white border-b border-slate-200">
           <Breadcrumbs
             items={[
-              { label: isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : category.title, to: `/category/${category.slug}` },
+              { label: isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : isCitizenServicesCategory ? 'घर बैठे हर काम' : isDigitalBankingCategory ? 'डिजिटल बैंकिंग' : isMobileBasicsCategory ? 'मोबाइल की स्मार्ट दुनिया' : category.title, to: `/category/${category.slug}` },
               { label: topic.title },
             ]}
           />
         </div>
 
         {/* Topic Header */}
-        <section className={`bg-white border-b border-slate-200 ${isVisualMasteryCategory || isMapsCategory || isSafetyCategory ? 'py-6 sm:py-8' : 'py-10 sm:py-14'}`}>
+        <section className={`bg-white border-b border-slate-200 ${isVisualMasteryCategory || isMapsCategory || isSafetyCategory || isCitizenServicesCategory || isDigitalBankingCategory || isMobileBasicsCategory ? 'py-6 sm:py-8' : 'py-10 sm:py-14'}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {!isVisualMasteryCategory && (
               <button
@@ -1211,7 +1250,7 @@ export const TopicDetailPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-teal-700 transition-colors mb-4 sm:mb-5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>{isMapsCategory ? '← सफर का साथी पर वापस जाएँ' : isSafetyCategory ? '← सतर्क भी, सुरक्षित भी पर वापस जाएँ' : `Back to ${category.title}`}</span>
+                <span>{isMapsCategory ? 'सफर का साथी पर वापस जाएँ' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी पर वापस जाएँ' : isCitizenServicesCategory ? 'घर बैठे हर काम पर वापस जाएँ' : isDigitalBankingCategory ? 'डिजिटल बैंकिंग पर वापस जाएँ' : isMobileBasicsCategory ? 'मोबाइल की स्मार्ट दुनिया पर वापस जाएँ' : `Back to ${category.title}`}</span>
               </button>
             )}
 
@@ -1219,34 +1258,42 @@ export const TopicDetailPage: React.FC = () => {
               <div className="space-y-3.5 max-w-4xl">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100 uppercase tracking-wider">
-                    {isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : category.title}
+                    {isCameraCategory ? 'कैमरा, फोटो और यादें' : isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : isCitizenServicesCategory ? 'घर बैठे हर काम' : isDigitalBankingCategory ? 'डिजिटल बैंकिंग' : isMobileBasicsCategory ? 'मोबाइल की स्मार्ट दुनिया' : category.title}
                   </span>
-                  {!isMapsCategory && !isSafetyCategory && (
+                  {gmailSmartClassMeta && (
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
+                      {gmailSmartClassMeta.badge}
+                    </span>
+                  )}
+                  {calendarSmartClassMeta && (
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+                      {calendarSmartClassMeta.badge}
+                    </span>
+                  )}
+                  {mobileBasicsMeta && (
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                      {mobileBasicsMeta.badge}
+                    </span>
+                  )}
+                  {!isMapsCategory && !isSafetyCategory && !isCitizenServicesCategory && !isDigitalBankingCategory && !isMobileBasicsCategory && !gmailSmartClassMeta && !calendarSmartClassMeta && !isVisualMasteryCategory && (
                     <>
-                      {calendarMeta && (
-                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                          {calendarMeta.day} of 30
-                        </span>
-                      )}
-                      {gmailMeta && (
-                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
-                          {gmailMeta.day}
-                        </span>
-                      )}
                       <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
                         {topic.difficulty}
                       </span>
-                      {!isVisualMasteryCategory && (
-                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 flex items-center gap-1">
-                          {React.createElement(PRESENTATION_CONFIG[presentationStyle].icon, { className: 'w-3 h-3 text-teal-600' })}
-                          <span>{PRESENTATION_CONFIG[presentationStyle].badge}</span>
-                        </span>
-                      )}
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 flex items-center gap-1">
+                        {React.createElement(PRESENTATION_CONFIG[presentationStyle].icon, { className: 'w-3 h-3 text-teal-600' })}
+                        <span>{PRESENTATION_CONFIG[presentationStyle].badge}</span>
+                      </span>
                     </>
+                  )}
+                  {isVisualMasteryCategory && !gmailSmartClassMeta && !calendarSmartClassMeta && (
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                      {isGmailCategory ? 'Gmail स्मार्ट गाइड' : 'Calendar स्मार्ट गाइड'}
+                    </span>
                   )}
                 </div>
 
-                <h1 className={`${isMapsCategory || isSafetyCategory ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl lg:text-5xl'} font-extrabold text-slate-900 tracking-tight leading-snug`}>
+                <h1 className={`${isMapsCategory || isSafetyCategory || isCitizenServicesCategory || isDigitalBankingCategory || isMobileBasicsCategory || !!gmailSmartClassMeta || !!calendarSmartClassMeta ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl lg:text-5xl'} font-extrabold text-slate-900 tracking-tight leading-snug`}>
                   {topic.title}
                 </h1>
 
@@ -1255,7 +1302,7 @@ export const TopicDetailPage: React.FC = () => {
                 </p>
 
                 {/* Collapsible Resource Inventory for Safar Ka Saathi & Digital Safety */}
-                {(isMapsCategory || isSafetyCategory) && (
+                {(isMapsCategory || isSafetyCategory || isCitizenServicesCategory || isDigitalBankingCategory || isMobileBasicsCategory || !!gmailSmartClassMeta || !!calendarSmartClassMeta) && (
                   <div className="pt-3 border-t border-slate-100 mt-4">
                     <button
                       type="button"
@@ -1317,8 +1364,8 @@ export const TopicDetailPage: React.FC = () => {
                 )}
               </div>
 
-              {/* Topic Resource Summary Box (omitted for visual mastery, maps, and safety categories) */}
-              {!isVisualMasteryCategory && !isMapsCategory && !isSafetyCategory && (
+              {/* Topic Resource Summary Box (omitted for visual mastery, maps, safety, and mobile basics categories) */}
+              {!isVisualMasteryCategory && !isMapsCategory && !isSafetyCategory && !isCitizenServicesCategory && !isDigitalBankingCategory && !isMobileBasicsCategory && (
                 <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 shrink-0 w-full lg:w-72">
                   <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-3">
                     Resource Inventory
@@ -1433,7 +1480,7 @@ export const TopicDetailPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>← सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
+                      <span>सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
                     </Link>
                   </div>
                 </div>
@@ -1559,7 +1606,7 @@ export const TopicDetailPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>← सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
+                  <span>सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
                 </Link>
 
                 <Link
@@ -1594,14 +1641,14 @@ export const TopicDetailPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>← सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
+                      <span>सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
                     </Link>
                     <Link
                       to="/category/digital-safety/topic/digital-safety-faq-10-rules"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-200 transition-colors w-fit"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>⭐ सुरक्षा नियम पोस्टर (#11)</span>
+                      <span>⭐ सुरक्षा नियम पोस्टर</span>
                     </Link>
                   </div>
                 </div>
@@ -1834,7 +1881,7 @@ export const TopicDetailPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>← सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
+                  <span>सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
                 </Link>
 
                 <div className="flex items-center gap-2">
@@ -1889,7 +1936,7 @@ export const TopicDetailPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>← सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
+                      <span>सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
                     </Link>
                   </div>
                 </div>
@@ -2048,7 +2095,7 @@ export const TopicDetailPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>← सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
+                  <span>सतर्क भी, सुरक्षित भी पर वापस जाएँ</span>
                 </Link>
 
                 <div className="flex items-center gap-2">
@@ -2073,6 +2120,1375 @@ export const TopicDetailPage: React.FC = () => {
                 </div>
               </div>
             </section>
+          ) : isCitizenServicesCategory && citizenServicesMeta ? (
+            <section className="space-y-8">
+              {/* Navigation Ribbon */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
+                      {citizenServicesMeta.sectionGroup === 'gov-portals' ? (
+                        <Building2 className="w-5 h-5 text-sky-600" />
+                      ) : citizenServicesMeta.sectionGroup === 'online-shopping' ? (
+                        <ShoppingBag className="w-5 h-5 text-emerald-600" />
+                      ) : citizenServicesMeta.sectionGroup === 'food-delivery' ? (
+                        <Utensils className="w-5 h-5 text-amber-600" />
+                      ) : (
+                        <Receipt className="w-5 h-5 text-indigo-600" />
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                        {topic.title}
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        {citizenServicesMeta.badge}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      to="/category/citizen-services"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>घर बैठे हर काम पर वापस जाएँ</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Previous / Next Lesson Bar */}
+                <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                  {citizenServicesMeta.prevTopicSlug ? (
+                    <Link
+                      to={`/category/citizen-services/topic/${citizenServicesMeta.prevTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 font-bold text-slate-600 hover:text-indigo-700 transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>पिछला विषय: {citizenServicesMeta.prevTopicTitle}</span>
+                    </Link>
+                  ) : <span />}
+
+                  {citizenServicesMeta.nextTopicSlug ? (
+                    <Link
+                      to={`/category/citizen-services/topic/${citizenServicesMeta.nextTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 font-bold text-indigo-700 hover:text-indigo-800 transition-colors ml-auto"
+                    >
+                      <span>अगला विषय: {citizenServicesMeta.nextTopicTitle}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ) : <span />}
+                </div>
+              </div>
+
+              {/* Hero Card */}
+              <div className={`relative overflow-hidden text-white rounded-3xl p-6 sm:p-8 shadow-xl border ${
+                citizenServicesMeta.sectionGroup === 'gov-portals'
+                  ? 'bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 border-sky-500/30'
+                  : citizenServicesMeta.sectionGroup === 'online-shopping'
+                  ? 'bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 border-emerald-500/30'
+                  : citizenServicesMeta.sectionGroup === 'food-delivery'
+                  ? 'bg-gradient-to-br from-slate-900 via-amber-950 to-slate-900 border-amber-500/30'
+                  : 'bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border-indigo-500/30'
+              }`}>
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold border border-white/20 w-fit mb-3">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{citizenServicesMeta.badge}</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
+                  {citizenServicesMeta.topicTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl mb-4">
+                  {citizenServicesMeta.subtitle}
+                </p>
+
+                <div className="pt-3.5 border-t border-white/10 text-xs sm:text-sm text-slate-200 bg-white/5 p-4 rounded-xl border border-white/10">
+                  <span className="font-bold text-amber-300 block mb-1">🎯 क्या सीखेंगे:</span>
+                  <span className="leading-relaxed">{citizenServicesMeta.summary}</span>
+                </div>
+              </div>
+
+              {/* Key Learnings List */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    जरूरी बातें:
+                  </h3>
+                </div>
+                <div className="space-y-3">
+                  {citizenServicesMeta.keyLearnings.map((point, idx) => (
+                    <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                        {point}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Infographic Display (Single Centered or 2-Grid) */}
+              {visibleResources.length === 1 ? (
+                <div className="max-w-4xl mx-auto">
+                  <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                    <div 
+                      onClick={() => setSelectedDemoResource(visibleResources[0])}
+                      className="group cursor-pointer relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                    >
+                      <img
+                        src={resolveAssetUrl(visibleResources[0].directContentUrl || visibleResources[0].url)}
+                        alt={visibleResources[0].title}
+                        className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                      />
+                      <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                          <Eye className="w-4 h-4 text-emerald-700" /> बड़ा देखें (Click to Enlarge)
+                        </span>
+                      </div>
+                    </div>
+
+                    <h4 className="text-lg font-bold text-slate-900 mb-2">
+                      {visibleResources[0].title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                      {visibleResources[0].description}
+                    </p>
+
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-emerald-700">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDemoResource(visibleResources[0])}
+                        className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>इन्फोग्राफिक पूरा बड़ा देखें</span>
+                      </button>
+                      <span className="text-[11px] text-slate-400 font-mono">1 सचित्र गाइड</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-8">
+                  {visibleResources.map((res, idx) => (
+                    <React.Fragment key={res.id || idx}>
+                      {idx > 0 && (
+                        <div className="flex items-center justify-center gap-3 py-1">
+                          <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold shadow-xs">
+                            <span>↓ भाग {idx + 1}: अगला चरण व सचित्र गाइड</span>
+                          </div>
+                          <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                        </div>
+                      )}
+                      <div className="max-w-4xl mx-auto">
+                        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                          <div className="flex items-center justify-between mb-3">
+                            <span className="text-xs font-bold px-3 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">
+                              भाग {idx + 1}: {idx === 0 ? 'पहला चरण' : 'समाधान व अगला चरण'}
+                            </span>
+                            <span className="text-xs font-mono text-slate-400 font-semibold">
+                              {idx + 1} of {visibleResources.length}
+                            </span>
+                          </div>
+
+                          <div 
+                            onClick={() => setSelectedDemoResource(res)}
+                            className="group cursor-pointer relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                          >
+                            <img
+                              src={resolveAssetUrl(res.directContentUrl || res.url)}
+                              alt={res.title}
+                              className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                            />
+                            <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                              <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                                <Eye className="w-4 h-4 text-emerald-700" /> बड़ा देखें (Click to Enlarge)
+                              </span>
+                            </div>
+                          </div>
+
+                          <h4 className="text-lg font-bold text-slate-900 mb-2">
+                            {res.title}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            {res.description}
+                          </p>
+
+                          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-emerald-700">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedDemoResource(res)}
+                              className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>भाग {idx + 1} पूरा बड़ा देखें</span>
+                            </button>
+                            <span className="text-[11px] text-slate-400 font-mono">भाग {idx + 1}/{visibleResources.length}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
+
+              {/* Practice Task Card */}
+              <div className="bg-emerald-50/80 border border-emerald-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 rounded-2xl bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-emerald-700" />
+                  </div>
+                  <div className="space-y-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200/80 text-emerald-900 inline-block">
+                      {citizenServicesMeta.practiceTitle}
+                    </span>
+                    <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      {citizenServicesMeta.practiceTask}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Security / Safety Notice Card (if any) */}
+              {citizenServicesMeta.safetyNote && (
+                <div className="bg-amber-50/80 border border-amber-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-200 shrink-0">
+                      <AlertTriangle className="w-5 h-5 text-amber-700" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-bold text-amber-900 mb-1">
+                        सुरक्षा व सतर्कता नियम:
+                      </h4>
+                      <p className="text-xs sm:text-sm text-amber-800 leading-relaxed">
+                        {citizenServicesMeta.safetyNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Navigation */}
+              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <Link
+                  to="/category/citizen-services"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 transition-colors"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>घर बैठे हर काम पर वापस जाएँ</span>
+                </Link>
+
+                <div className="flex items-center gap-2">
+                  {citizenServicesMeta.prevTopicSlug && (
+                    <Link
+                      to={`/category/citizen-services/topic/${citizenServicesMeta.prevTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>पिछला</span>
+                    </Link>
+                  )}
+
+                  {citizenServicesMeta.nextTopicSlug && (
+                    <Link
+                      to={`/category/citizen-services/topic/${citizenServicesMeta.nextTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                    >
+                      <span>अगला ({citizenServicesMeta.nextTopicTitle?.split('(')[0]}) →</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </section>
+          ) : isDigitalBankingCategory && smartBankingMeta ? (
+            <section className="space-y-8">
+              {/* Navigation Ribbon */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                        {topic.title}
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        {smartBankingMeta.badge}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      to="/category/digital-banking"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>डिजिटल बैंकिंग पर वापस जाएँ</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Previous / Next Lesson Bar */}
+                <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                  {smartBankingMeta.prevTopicSlug ? (
+                    <Link
+                      to={`/category/digital-banking/topic/${smartBankingMeta.prevTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 font-bold text-slate-600 hover:text-emerald-700 transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>पिछला विषय: {smartBankingMeta.prevTopicTitle}</span>
+                    </Link>
+                  ) : <span />}
+
+                  {smartBankingMeta.nextTopicSlug ? (
+                    <Link
+                      to={`/category/digital-banking/topic/${smartBankingMeta.nextTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-emerald-800 transition-colors ml-auto"
+                    >
+                      <span>अगला विषय: {smartBankingMeta.nextTopicTitle}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ) : <span />}
+                </div>
+              </div>
+
+              {/* Hero Card */}
+              <div className="relative overflow-hidden text-white rounded-3xl p-6 sm:p-8 shadow-xl border bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 border-emerald-500/30">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold border border-white/20 w-fit mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <span>{smartBankingMeta.badge}</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
+                  {smartBankingMeta.topicTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl mb-4">
+                  {smartBankingMeta.subtitle}
+                </p>
+
+                <div className="pt-3.5 border-t border-white/10 text-xs sm:text-sm text-slate-200 bg-white/5 p-4 rounded-xl border border-white/10">
+                  <span className="font-bold text-amber-300 block mb-1">🎯 क्या सीखेंगे:</span>
+                  <span className="leading-relaxed">{smartBankingMeta.summary}</span>
+                </div>
+              </div>
+
+              {/* Key Learnings List */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    जरूरी बातें:
+                  </h3>
+                </div>
+                <div className="space-y-3">
+                  {smartBankingMeta.keyLearnings.map((point, idx) => (
+                    <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                        {point}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Infographic Display (Single Centered or Vertical Stacked for Paired) */}
+              {visibleResources.length === 1 ? (
+                <div className="max-w-4xl mx-auto">
+                  <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                    <div 
+                      onClick={() => setSelectedDemoResource(visibleResources[0])}
+                      className="group cursor-pointer relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                    >
+                      <img
+                        src={resolveAssetUrl(visibleResources[0].directContentUrl || visibleResources[0].url)}
+                        alt={visibleResources[0].title}
+                        className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                      />
+                      <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                          <Eye className="w-4 h-4 text-emerald-700" /> बड़ा देखें (Click to Enlarge)
+                        </span>
+                      </div>
+                    </div>
+
+                    <h4 className="text-lg font-bold text-slate-900 mb-2">
+                      {visibleResources[0].title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                      {visibleResources[0].description}
+                    </p>
+
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-emerald-700">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDemoResource(visibleResources[0])}
+                        className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>इन्फोग्राफिक पूरा बड़ा देखें</span>
+                      </button>
+                      <span className="text-[11px] text-slate-400 font-mono">1 सचित्र गाइड</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-8">
+                  {visibleResources.map((res, idx) => (
+                    <React.Fragment key={res.id || idx}>
+                      {idx > 0 && (
+                        <div className="flex items-center justify-center gap-3 py-1">
+                          <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-bold shadow-xs">
+                            <span>↓ भाग {idx + 1}: अगला चरण व सचित्र गाइड</span>
+                          </div>
+                          <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                        </div>
+                      )}
+                      <div className="max-w-4xl mx-auto">
+                        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                          <div className="flex items-center justify-between mb-3">
+                            <span className="text-xs font-bold px-3 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              भाग {idx + 1}: {idx === 0 ? 'पहला भाग' : 'समाधान व अगला भाग'}
+                            </span>
+                            <span className="text-xs font-mono text-slate-400 font-semibold">
+                              {idx + 1} of {visibleResources.length}
+                            </span>
+                          </div>
+
+                          <div 
+                            onClick={() => setSelectedDemoResource(res)}
+                            className="group cursor-pointer relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                          >
+                            <img
+                              src={resolveAssetUrl(res.directContentUrl || res.url)}
+                              alt={res.title}
+                              className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                            />
+                            <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                              <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                                <Eye className="w-4 h-4 text-emerald-700" /> बड़ा देखें (Click to Enlarge)
+                              </span>
+                            </div>
+                          </div>
+
+                          <h4 className="text-lg font-bold text-slate-900 mb-2">
+                            {res.title}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            {res.description}
+                          </p>
+
+                          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-emerald-700">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedDemoResource(res)}
+                              className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>भाग {idx + 1} पूरा बड़ा देखें</span>
+                            </button>
+                            <span className="text-[11px] text-slate-400 font-mono">भाग {idx + 1}/{visibleResources.length}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
+
+              {/* Practice Task Card */}
+              <div className="bg-emerald-50/80 border border-emerald-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 rounded-2xl bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-emerald-700" />
+                  </div>
+                  <div className="space-y-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200/80 text-emerald-900 inline-block">
+                      {smartBankingMeta.practiceTitle}
+                    </span>
+                    <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      {smartBankingMeta.practiceTask}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Security / Safety Notice Card */}
+              {smartBankingMeta.safetyNote && (
+                <div className="bg-rose-50/80 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-rose-100 text-rose-800 border border-rose-200 shrink-0">
+                      <ShieldAlert className="w-5 h-5 text-rose-700" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-bold text-rose-900 mb-1">
+                        सुरक्षा व सतर्कता नियम:
+                      </h4>
+                      <p className="text-xs sm:text-sm text-rose-800 leading-relaxed">
+                        {smartBankingMeta.safetyNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Navigation */}
+              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <Link
+                  to="/category/digital-banking"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 transition-colors"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>डिजिटल बैंकिंग पर वापस जाएँ</span>
+                </Link>
+
+                <div className="flex items-center gap-2">
+                  {smartBankingMeta.prevTopicSlug && (
+                    <Link
+                      to={`/category/digital-banking/topic/${smartBankingMeta.prevTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>पिछला</span>
+                    </Link>
+                  )}
+
+                  {smartBankingMeta.nextTopicSlug && (
+                    <Link
+                      to={`/category/digital-banking/topic/${smartBankingMeta.nextTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                    >
+                      <span>अगला ({smartBankingMeta.nextTopicTitle?.split('(')[0]}) →</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </section>
+          ) : isGmailCategory && gmailSmartClassMeta ? (
+            <section className="space-y-8">
+              {/* Navigation Ribbon */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                        {topic.title}
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        {gmailSmartClassMeta.badge} • इन्फोग्राफिक {gmailSmartClassMeta.infographicNums}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      to="/category/gmail"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Gmail पर वापस जाएँ</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Previous / Next Lesson Bar */}
+                <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                  {gmailSmartClassMeta.prevTopicSlug ? (
+                    <Link
+                      to={`/category/gmail/topic/${gmailSmartClassMeta.prevTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 font-bold text-slate-600 hover:text-rose-700 transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>पिछला विषय: {gmailSmartClassMeta.prevTopicTitle}</span>
+                    </Link>
+                  ) : <span />}
+
+                  {gmailSmartClassMeta.nextTopicSlug ? (
+                    <Link
+                      to={`/category/gmail/topic/${gmailSmartClassMeta.nextTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 font-bold text-rose-700 hover:text-rose-800 transition-colors ml-auto"
+                    >
+                      <span>अगला विषय: {gmailSmartClassMeta.nextTopicTitle}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ) : <span />}
+                </div>
+              </div>
+
+              {/* Hero Card */}
+              <div className="relative overflow-hidden text-white rounded-3xl p-6 sm:p-8 shadow-xl border bg-gradient-to-br from-slate-900 via-rose-950 to-slate-900 border-rose-500/30">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold border border-white/20 w-fit mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <span>{gmailSmartClassMeta.badge}</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
+                  {gmailSmartClassMeta.topicTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl mb-4">
+                  {gmailSmartClassMeta.subtitle}
+                </p>
+
+                <div className="pt-3.5 border-t border-white/10 text-xs sm:text-sm text-slate-200 bg-white/5 p-4 rounded-xl border border-white/10">
+                  <span className="font-bold text-amber-300 block mb-1">🎯 क्या सीखेंगे:</span>
+                  <span className="leading-relaxed">{gmailSmartClassMeta.summary}</span>
+                </div>
+              </div>
+
+              {/* Key Learnings List */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-rose-600" />
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    जरूरी बातें:
+                  </h3>
+                </div>
+                <div className="space-y-3">
+                  {gmailSmartClassMeta.keyLearnings.map((point, idx) => (
+                    <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                        {point}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Infographic Display (Single Centered or Vertical Stacked for Paired) */}
+              {visibleResources.length === 1 ? (
+                <div className="max-w-4xl mx-auto">
+                  <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                    <div 
+                      onClick={() => setSelectedDemoResource(visibleResources[0])}
+                      className="group cursor-pointer relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                    >
+                      <img
+                        src={resolveAssetUrl(visibleResources[0].directContentUrl || visibleResources[0].url)}
+                        alt={visibleResources[0].title}
+                        className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                      />
+                      <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                          <Eye className="w-4 h-4 text-rose-700" /> बड़ा देखें (Click to Enlarge)
+                        </span>
+                      </div>
+                    </div>
+
+                    <h4 className="text-lg font-bold text-slate-900 mb-2">
+                      {visibleResources[0].title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                      {visibleResources[0].description}
+                    </p>
+
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-rose-700">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDemoResource(visibleResources[0])}
+                        className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>इन्फोग्राफिक पूरा बड़ा देखें</span>
+                      </button>
+                      <span className="text-[11px] text-slate-400 font-mono">1 सचित्र गाइड</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-8">
+                  {visibleResources.map((res, idx) => (
+                    <React.Fragment key={res.id || idx}>
+                      {idx > 0 && (
+                        <div className="flex items-center justify-center gap-3 py-1">
+                          <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 text-xs sm:text-sm font-bold shadow-xs">
+                            <span>↓ भाग {idx + 1}: अगला चरण व सचित्र गाइड</span>
+                          </div>
+                          <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                        </div>
+                      )}
+                      <div className="max-w-4xl mx-auto">
+                        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                          <div className="flex items-center justify-between mb-3">
+                            <span className="text-xs font-bold px-3 py-1 rounded-md bg-rose-50 text-rose-800 border border-rose-200">
+                              भाग {idx + 1}: {idx === 0 ? 'पहला भाग' : 'समाधान व अगला भाग'}
+                            </span>
+                            <span className="text-xs font-mono text-slate-400 font-semibold">
+                              {idx + 1} of {visibleResources.length}
+                            </span>
+                          </div>
+
+                          <div 
+                            onClick={() => setSelectedDemoResource(res)}
+                            className="group cursor-pointer relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                          >
+                            <img
+                              src={resolveAssetUrl(res.directContentUrl || res.url)}
+                              alt={res.title}
+                              className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                            />
+                            <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                              <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                                <Eye className="w-4 h-4 text-rose-700" /> बड़ा देखें (Click to Enlarge)
+                              </span>
+                            </div>
+                          </div>
+
+                          <h4 className="text-lg font-bold text-slate-900 mb-2">
+                            {res.title}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            {res.description}
+                          </p>
+
+                          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-rose-700">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedDemoResource(res)}
+                              className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>भाग {idx + 1} पूरा बड़ा देखें</span>
+                            </button>
+                            <span className="text-[11px] text-slate-400 font-mono">भाग {idx + 1}/{visibleResources.length}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
+
+              {/* Practice Task */}
+              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <h4 className="text-base font-bold text-slate-900 mb-1">
+                  🎯 {gmailSmartClassMeta.practiceTitle}
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {gmailSmartClassMeta.practiceTask}
+                </p>
+              </div>
+
+              {/* Safety Note */}
+              {gmailSmartClassMeta.safetyNote && (
+                <div className="bg-amber-50/80 border border-amber-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-bold text-amber-900 mb-1">
+                        सुरक्षा सलाह:
+                      </h4>
+                      <p className="text-xs sm:text-sm text-amber-800 leading-relaxed font-medium">
+                        {gmailSmartClassMeta.safetyNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Navigation */}
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs">
+                <Link
+                  to="/category/gmail"
+                  className="text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>सभी Gmail विषय</span>
+                </Link>
+
+                <div className="flex items-center gap-3">
+                  {gmailSmartClassMeta.prevTopicSlug && (
+                    <Link
+                      to={`/category/gmail/topic/${gmailSmartClassMeta.prevTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>पिछला</span>
+                    </Link>
+                  )}
+                  {gmailSmartClassMeta.nextTopicSlug && (
+                    <Link
+                      to={`/category/gmail/topic/${gmailSmartClassMeta.nextTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-rose-700 hover:bg-rose-600 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                    >
+                      <span>अगला ({gmailSmartClassMeta.nextTopicTitle?.split('(')[0]}) →</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </section>
+          ) : isCalendarCategory && calendarSmartClassMeta ? (
+            <section className="space-y-8">
+              {/* Navigation Ribbon */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-700">
+                      <Calendar className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                        {topic.title}
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        {calendarSmartClassMeta.badge} • इन्फोग्राफिक {calendarSmartClassMeta.infographicNums}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      to="/category/calendar"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Google Calendar पर वापस जाएँ</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Hero Card */}
+              <div className="relative overflow-hidden text-white rounded-3xl p-6 sm:p-8 shadow-xl border bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border-blue-500/30">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold border border-white/20 w-fit mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <span>{calendarSmartClassMeta.badge}</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
+                  {calendarSmartClassMeta.topicTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl mb-4">
+                  {calendarSmartClassMeta.subtitle}
+                </p>
+
+                <div className="pt-3.5 border-t border-white/10 text-xs sm:text-sm text-slate-200 bg-white/5 p-4 rounded-xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span className="font-bold text-amber-300 block mb-1">🎯 क्या सीखेंगे:</span>
+                    <span className="leading-relaxed">{calendarSmartClassMeta.summary}</span>
+                  </div>
+                  {tutorial && (
+                    <a
+                      href={buildTutorialUrl(tutorial.tutorialPath)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md shrink-0"
+                    >
+                      <span>पूरा Interactive Tutorial खोलें</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* Key Learnings List */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                  <CheckCircle2 className="w-5 h-5 text-blue-600" />
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    जरूरी बातें:
+                  </h3>
+                </div>
+                <div className="space-y-3">
+                  {calendarSmartClassMeta.keyLearnings.map((point, idx) => (
+                    <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                        {point}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Infographic Display (Vertical Stacked for 54b.webp + 54a.webp) */}
+              <div className="space-y-8">
+                {visibleResources.filter(r => r.type === 'Infographic').map((res, idx) => (
+                  <React.Fragment key={res.id || idx}>
+                    {idx > 0 && (
+                      <div className="flex items-center justify-center gap-3 py-1">
+                        <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs sm:text-sm font-bold shadow-xs">
+                          <span>↓ भाग {idx + 1}: अगला चरण व सचित्र गाइड</span>
+                        </div>
+                        <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                      </div>
+                    )}
+                    <div className="max-w-4xl mx-auto">
+                      <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-xs font-bold px-3 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200">
+                            भाग {idx + 1}: {idx === 0 ? 'समस्या व स्थिति (Story)' : 'चरण-दर-चरण समाधान (Steps)'}
+                          </span>
+                          <span className="text-xs font-mono text-slate-400 font-semibold">
+                            {idx + 1} of {visibleResources.filter(r => r.type === 'Infographic').length}
+                          </span>
+                        </div>
+
+                        <div 
+                          onClick={() => setSelectedDemoResource(res)}
+                          className="group cursor-pointer relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4"
+                        >
+                          <img
+                            src={resolveAssetUrl(res.directContentUrl || res.url)}
+                            alt={res.title}
+                            className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                          />
+                          <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                            <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                              <Eye className="w-4 h-4 text-blue-700" /> बड़ा देखें (Click to Enlarge)
+                            </span>
+                          </div>
+                        </div>
+
+                        <h4 className="text-lg font-bold text-slate-900 mb-2">
+                          {res.title}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                          {res.description}
+                        </p>
+
+                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-blue-700">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedDemoResource(res)}
+                            className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>भाग {idx + 1} पूरा बड़ा देखें</span>
+                          </button>
+                          <span className="text-[11px] text-slate-400 font-mono">भाग {idx + 1}/{visibleResources.filter(r => r.type === 'Infographic').length}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
+
+              {/* Practice Task */}
+              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1 max-w-2xl">
+                    <h4 className="text-base font-bold text-slate-900 mb-1">
+                      🎯 {calendarSmartClassMeta.practiceTitle}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      {calendarSmartClassMeta.practiceTask}
+                    </p>
+                  </div>
+                  {tutorial && (
+                    <a
+                      href={buildTutorialUrl(tutorial.tutorialPath, '#section-3')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors shrink-0"
+                    >
+                      <span>अभ्यास शुरू करें</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* Safety Note */}
+              {calendarSmartClassMeta.safetyNote && (
+                <div className="bg-blue-50/80 border border-blue-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-bold text-blue-900 mb-1">
+                        खास सलाह:
+                      </h4>
+                      <p className="text-xs sm:text-sm text-blue-800 leading-relaxed font-medium">
+                        {calendarSmartClassMeta.safetyNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Navigation */}
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs">
+                <Link
+                  to="/category/calendar"
+                  className="text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>सभी Google Calendar विषय</span>
+                </Link>
+                {tutorial && (
+                  <a
+                    href={buildTutorialUrl(tutorial.tutorialPath)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-700 hover:bg-blue-600 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                  >
+                    <span>पूरा Tutorial खोलें</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+            </section>
+          ) : isMobileBasicsCategory && mobileBasicsMeta ? (
+            <section className="space-y-8">
+              {/* Navigation Ribbon */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 shrink-0">
+                      {mobileBasicsMeta.sectionGroup === 'whatsapp-connectivity' ? (
+                        <Wifi className="w-5 h-5" />
+                      ) : mobileBasicsMeta.sectionGroup === 'google-tools-browser' ? (
+                        <Globe className="w-5 h-5" />
+                      ) : mobileBasicsMeta.sectionGroup === 'voice-ai-tools' ? (
+                        <Wand2 className="w-5 h-5" />
+                      ) : mobileBasicsMeta.sectionGroup === 'battery-phone-care' ? (
+                        <BatteryCharging className="w-5 h-5" />
+                      ) : (
+                        <Smartphone className="w-5 h-5" />
+                      )}
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-bold text-teal-700 uppercase tracking-wider block">
+                        {mobileBasicsMeta.sectionGroup === 'phone-basics-settings'
+                          ? '1. फोन की शुरुआत और जरूरी सेटिंग्स'
+                          : mobileBasicsMeta.sectionGroup === 'whatsapp-connectivity'
+                          ? '2. WhatsApp, संदेश, Hotspot और ब्लूटूथ'
+                          : mobileBasicsMeta.sectionGroup === 'google-tools-browser'
+                          ? '3. Google टूल्स, ब्राउज़र, Lens और YouTube'
+                          : mobileBasicsMeta.sectionGroup === 'voice-ai-tools'
+                          ? '4. बोलकर काम और स्मार्ट AI सहायता'
+                          : '5. बैटरी बचत, चार्जिंग नियम और फोन देखभाल'}
+                      </span>
+                      <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                        {mobileBasicsMeta.topicTitle}
+                      </h2>
+                      <p className="text-xs text-slate-500">
+                        {mobileBasicsMeta.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {mobileBasicsMeta.prevTopicSlug && (
+                      <Link
+                        to={`/category/smart-work/topic/${mobileBasicsMeta.prevTopicSlug}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>पिछला</span>
+                      </Link>
+                    )}
+                    {mobileBasicsMeta.nextTopicSlug && (
+                      <Link
+                        to={`/category/smart-work/topic/${mobileBasicsMeta.nextTopicSlug}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-teal-700 hover:bg-teal-600 px-3 py-1.5 rounded-lg transition-colors shadow-xs"
+                      >
+                        <span>अगला →</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {mobileBasicsMeta.summary}
+                </p>
+              </div>
+
+              {/* Printable Worksheet Callout if Applicable */}
+              {mobileBasicsMeta.isPrintableWorksheet && (
+                <div className="bg-amber-50/90 border-2 border-amber-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-200 shrink-0">
+                        <Printer className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-sm sm:text-base font-bold text-amber-950">
+                          प्रिंट करने योग्य अभ्यास वर्कशीट (Printable A4 Worksheet)
+                        </h3>
+                        <p className="text-xs sm:text-sm text-amber-900/90 mt-0.5 leading-relaxed">
+                          आप नीचे दिए "प्रिंट करें (Print)" बटन से यह शीट कागज़ पर निकाल सकते हैं या "बड़ा देखें" पर दबाकर आराम से पढ़ सकते हैं।
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Key Learnings Card */}
+              <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex items-center gap-2 mb-4">
+                  <CheckCircle2 className="w-5 h-5 text-teal-600" />
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    इस पाठ की मुख्य बातें:
+                  </h3>
+                </div>
+                <div className="space-y-3">
+                  {mobileBasicsMeta.keyLearnings.map((point, idx) => (
+                    <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                        {point}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Infographic Display (Single Centered or Vertical Stacked for Paired/Group) */}
+              {visibleResources.length === 1 ? (() => {
+                const singleRes = visibleResources[0]
+                const rawUrl = singleRes.directContentUrl || singleRes.url || ''
+                const aspectType = Object.entries(mobileBasicsMeta.aspectOverrides || {}).find(([fname]) => rawUrl.includes(fname))?.[1]
+                const aspectClass =
+                  aspectType === 'square'
+                    ? 'aspect-square max-w-2xl mx-auto'
+                    : aspectType === 'landscape'
+                    ? 'aspect-[3/2]'
+                    : 'aspect-[3/4]'
+
+                return (
+                  <div className="max-w-4xl mx-auto">
+                    <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                      <div
+                        onClick={() => setSelectedDemoResource(singleRes)}
+                        className={`group cursor-pointer relative ${aspectClass} w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4`}
+                      >
+                        <img
+                          src={resolveAssetUrl(rawUrl)}
+                          alt={singleRes.title}
+                          className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                        />
+                        <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                          <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                            <Eye className="w-4 h-4 text-teal-700" /> बड़ा देखें (Click to Enlarge)
+                          </span>
+                        </div>
+                      </div>
+
+                      <h4 className="text-lg font-bold text-slate-900 mb-2">
+                        {singleRes.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                        {singleRes.description}
+                      </p>
+
+                      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold text-teal-700">
+                        <div className="flex flex-wrap items-center gap-4">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedDemoResource(singleRes)}
+                            className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>इन्फोग्राफिक पूरा बड़ा देखें</span>
+                          </button>
+                          {mobileBasicsMeta.isPrintableWorksheet && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handlePrintInfographic(rawUrl, singleRes.title)}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-colors cursor-pointer"
+                              >
+                                <Printer className="w-3.5 h-3.5" />
+                                <span>शीट प्रिंट करें (Print)</span>
+                              </button>
+                              <a
+                                href={resolveAssetUrl(rawUrl)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
+                              >
+                                <ExternalLink className="w-3.5 h-3.5" />
+                                <span>अलग टैब में खोलें</span>
+                              </a>
+                            </>
+                          )}
+                        </div>
+                        <span className="text-[11px] text-slate-400 font-mono">1 सचित्र गाइड</span>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })() : (
+                <div className="space-y-8">
+                  {visibleResources.map((res, idx) => {
+                    const rawUrl = res.directContentUrl || res.url || ''
+                    const aspectType = Object.entries(mobileBasicsMeta.aspectOverrides || {}).find(([fname]) => rawUrl.includes(fname))?.[1]
+                    const aspectClass =
+                      aspectType === 'square'
+                        ? 'aspect-square max-w-2xl mx-auto'
+                        : aspectType === 'landscape'
+                        ? 'aspect-[3/2]'
+                        : 'aspect-[3/4]'
+
+                    return (
+                      <React.Fragment key={res.id || idx}>
+                        {idx > 0 && (
+                          <div className="flex items-center justify-center gap-3 py-1">
+                            <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs sm:text-sm font-bold shadow-xs">
+                              <span>↓ भाग {idx + 1}: अगला चरण व सचित्र गाइड</span>
+                            </div>
+                            <div className="h-px bg-slate-200 flex-1 max-w-[120px]" />
+                          </div>
+                        )}
+                        <div className="max-w-4xl mx-auto">
+                          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+                            <div className="flex items-center justify-between mb-3">
+                              <span className="text-xs font-bold px-3 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200">
+                                {res.durationOrPages || `भाग ${idx + 1}`}
+                              </span>
+                              <span className="text-xs font-mono text-slate-400 font-semibold">
+                                {idx + 1} of {visibleResources.length}
+                              </span>
+                            </div>
+
+                            <div
+                              onClick={() => setSelectedDemoResource(res)}
+                              className={`group cursor-pointer relative ${aspectClass} w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 mb-4`}
+                            >
+                              <img
+                                src={resolveAssetUrl(rawUrl)}
+                                alt={res.title}
+                                className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
+                              />
+                              <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                                <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                                  <Eye className="w-4 h-4 text-teal-700" /> बड़ा देखें (Click to Enlarge)
+                                </span>
+                              </div>
+                            </div>
+
+                            <h4 className="text-lg font-bold text-slate-900 mb-2">
+                              {res.title}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                              {res.description}
+                            </p>
+
+                            <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold text-teal-700">
+                              <div className="flex flex-wrap items-center gap-4">
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedDemoResource(res)}
+                                  className="inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                  <span>भाग {idx + 1} पूरा बड़ा देखें</span>
+                                </button>
+                                {mobileBasicsMeta.isPrintableWorksheet && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => handlePrintInfographic(rawUrl, res.title)}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-colors cursor-pointer"
+                                    >
+                                      <Printer className="w-3.5 h-3.5" />
+                                      <span>शीट {idx + 1} प्रिंट करें</span>
+                                    </button>
+                                    <a
+                                      href={resolveAssetUrl(rawUrl)}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
+                                    >
+                                      <ExternalLink className="w-3.5 h-3.5" />
+                                      <span>अलग टैब में खोलें</span>
+                                    </a>
+                                  </>
+                                )}
+                              </div>
+                              <span className="text-[11px] text-slate-400 font-mono">भाग {idx + 1}/{visibleResources.length}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </React.Fragment>
+                    )
+                  })}
+                </div>
+              )}
+
+              {/* Practice Task Card */}
+              <div className="bg-teal-50/70 border border-teal-200 rounded-3xl p-6 sm:p-7 shadow-xs">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 rounded-2xl bg-teal-100 text-teal-800 border border-teal-200 shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-teal-700" />
+                  </div>
+                  <div className="space-y-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-200/80 text-teal-950 inline-block">
+                      🎯 {mobileBasicsMeta.practiceTitle}
+                    </span>
+                    <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                      {mobileBasicsMeta.practiceTask}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Safety / Caution Notice Card */}
+              {mobileBasicsMeta.safetyNote && (
+                <div className="bg-amber-50/80 border border-amber-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-200 shrink-0">
+                      <ShieldAlert className="w-5 h-5 text-amber-700" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-bold text-amber-950 mb-1">
+                        सावधानी और उपयोगी सलाह:
+                      </h4>
+                      <p className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
+                        {mobileBasicsMeta.safetyNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Navigation */}
+              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <Link
+                  to="/category/smart-work"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 transition-colors"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>सभी विषय — मोबाइल की स्मार्ट दुनिया</span>
+                </Link>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {mobileBasicsMeta.prevTopicSlug && (
+                    <Link
+                      to={`/category/smart-work/topic/${mobileBasicsMeta.prevTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>पिछला</span>
+                    </Link>
+                  )}
+
+                  {mobileBasicsMeta.nextTopicSlug && (
+                    <Link
+                      to={`/category/smart-work/topic/${mobileBasicsMeta.nextTopicSlug}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-teal-700 hover:bg-teal-600 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                    >
+                      <span>अगला ({mobileBasicsMeta.nextTopicTitle}) →</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </section>
           ) : isMapsOverviewPoster ? (
             <section className="space-y-8">
               {/* Overview Navigation Ribbon */}
@@ -2084,7 +3500,7 @@ export const TopicDetailPage: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                        Google Maps Masterclass Overview (#136)
+                        Google Maps संपूर्ण मार्गदर्शिका
                       </h3>
                       <p className="text-xs text-slate-500">
                         सचित्र संदर्भ चार्ट • 7 जरूरी बातें (Quick Reference & Overview Roadmap)
@@ -2103,7 +3519,7 @@ export const TopicDetailPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>← सफर का साथी पर वापस जाएँ</span>
+                      <span>सफर का साथी पर वापस जाएँ</span>
                     </Link>
                   </div>
                 </div>
@@ -2298,7 +3714,7 @@ export const TopicDetailPage: React.FC = () => {
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 py-1"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>← सफर का साथी पर वापस जाएँ</span>
+                    <span>सफर का साथी पर वापस जाएँ</span>
                   </Link>
                 </div>
               </div>
@@ -2327,14 +3743,14 @@ export const TopicDetailPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>← सफर का साथी पर वापस जाएँ</span>
+                      <span>सफर का साथी पर वापस जाएँ</span>
                     </Link>
                     <Link
                       to="/category/maps-travel/topic/google-maps-overview-poster"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-800 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-lg border border-sky-200 transition-colors w-fit"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>⭐ संदर्भ पोस्टर (#136)</span>
+                      <span>⭐ संदर्भ पोस्टर</span>
                     </Link>
                   </div>
                 </div>
@@ -2549,7 +3965,7 @@ export const TopicDetailPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>← सफर का साथी पर वापस जाएँ</span>
+                  <span>सफर का साथी पर वापस जाएँ</span>
                 </Link>
 
                 <div className="flex items-center gap-2">
@@ -2611,7 +4027,7 @@ export const TopicDetailPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors w-fit"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>← सफर का साथी पर वापस जाएँ</span>
+                      <span>सफर का साथी पर वापस जाएँ</span>
                     </Link>
                   </div>
                 </div>
@@ -2767,7 +4183,7 @@ export const TopicDetailPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>← सफर का साथी पर वापस जाएँ</span>
+                  <span>सफर का साथी पर वापस जाएँ</span>
                 </Link>
 
                 <div className="flex items-center gap-2">
@@ -2803,7 +4219,7 @@ export const TopicDetailPage: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                        Google Photos Masterclass Overview (#100)
+                        Google Photos संपूर्ण मार्गदर्शिका
                       </h3>
                       <p className="text-xs text-slate-500">
                         सचित्र संदर्भ चार्ट • 7 जरूरी बातें (Quick Reference & Overview Roadmap)
@@ -3027,7 +4443,7 @@ export const TopicDetailPage: React.FC = () => {
                       to="/category/camera-photos/topic/photos-overview-reference-poster"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition-colors w-fit"
                     >
-                      <span>⭐ संदर्भ पोस्टर (#100)</span>
+                      <span>⭐ संदर्भ पोस्टर</span>
                     </Link>
                     <Link
                       to="/category/camera-photos"
@@ -3076,7 +4492,7 @@ export const TopicDetailPage: React.FC = () => {
                           भाग 1: फोटो क्लीनिंग और स्टैकिंग
                         </span>
                         <span className="text-xs font-mono text-slate-400 font-semibold">
-                          #57 
+                          भाग 1
                         </span>
                       </div>
 
@@ -3146,7 +4562,7 @@ export const TopicDetailPage: React.FC = () => {
                           भाग 2: सर्च और एल्बम्स आसान बनाएँ
                         </span>
                         <span className="text-xs font-mono text-slate-400 font-semibold">
-                          #58 
+                          भाग 2
                         </span>
                       </div>
 
@@ -3330,7 +4746,7 @@ export const TopicDetailPage: React.FC = () => {
                           स्मार्ट आईडी स्कैन गाइड
                         </span>
                         <span className="text-xs font-mono text-slate-400 font-semibold">
-                          #25 
+                          सचित्र गाइड
                         </span>
                       </div>
 
@@ -3451,14 +4867,14 @@ export const TopicDetailPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-200 transition-colors w-fit"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      <span>7-सूत्रीय संदर्भ चार्ट (#100)</span>
+                      <span>7-सूत्रीय संदर्भ चार्ट</span>
                     </Link>
                     <Link
                       to="/category/camera-photos"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition-colors w-fit"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>कैटलॉग पर लौटें (All Topics)</span>
+                      <span>कैटलॉग पर लौटें</span>
                     </Link>
                   </div>
                 </div>
@@ -3532,7 +4948,7 @@ export const TopicDetailPage: React.FC = () => {
                             सचित्र गाइड (Infographic Guide)
                           </span>
                           <span className="text-xs font-mono text-slate-400 font-semibold">
-                            {photosMeta?.infographicNum || '#Infographic'}
+                            {photosMeta?.infographicNum || 'सचित्र गाइड'}
                           </span>
                         </div>
 
@@ -3661,7 +5077,7 @@ export const TopicDetailPage: React.FC = () => {
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg border border-rose-200 transition-colors w-fit"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>कैटलॉग पर लौटें (All Topics)</span>
+                    <span>कैटलॉग पर लौटें</span>
                   </Link>
                 </div>
 
@@ -4558,51 +5974,74 @@ export const TopicDetailPage: React.FC = () => {
           )}
 
           {/* Section: Related Topics */}
-          {!isVisualMasteryCategory && !isCameraCategory && relatedTopics.length > 0 && (
-            <section className="pt-8 border-t border-slate-200">
-              <div className="mb-6">
-                <div className="flex items-center gap-2 text-teal-700 text-xs font-bold tracking-wider uppercase mb-1">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Cross-Discipline Connections</span>
+          {!isVisualMasteryCategory && !isCameraCategory && relatedTopics.length > 0 && (() => {
+            const isHindiTopicCategory = isMapsCategory || isSafetyCategory || isCitizenServicesCategory || isDigitalBankingCategory || isMobileBasicsCategory
+            const localizedCategoryTitle = isMapsCategory
+              ? 'सफर का साथी'
+              : isSafetyCategory
+              ? 'सतर्क भी, सुरक्षित भी'
+              : isCitizenServicesCategory
+              ? 'घर बैठे हर काम'
+              : isDigitalBankingCategory
+              ? 'डिजिटल बैंकिंग'
+              : isMobileBasicsCategory
+              ? 'मोबाइल की स्मार्ट दुनिया'
+              : category.title
+
+            return (
+              <section className="pt-8 border-t border-slate-200">
+                <div className="mb-6">
+                  {!isHindiTopicCategory && (
+                    <div className="flex items-center gap-2 text-teal-700 text-xs font-bold tracking-wider uppercase mb-1">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Cross-Discipline Connections</span>
+                    </div>
+                  )}
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+                    {isHindiTopicCategory ? `${localizedCategoryTitle} के अन्य जुड़े विषय` : `Related Topics in ${category.title}`}
+                  </h3>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight">
-                  Related Topics in {category.title}
-                </h3>
-              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {relatedTopics.map((relTopic) => (
-                  <Link
-                    key={relTopic.id}
-                    to={`/category/${category.slug}/topic/${relTopic.slug}`}
-                    className="group bg-white border border-slate-200 hover:border-teal-300 rounded-xl p-5 transition-all hover:shadow-md flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] font-bold text-teal-700 uppercase">
-                          {relTopic.difficulty}
-                        </span>
-                        <span className="text-xs text-slate-600 font-medium">
-                          {relTopic.resources.length} items
-                        </span>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {relatedTopics.map((relTopic) => (
+                    <Link
+                      key={relTopic.id}
+                      to={`/category/${category.slug}/topic/${relTopic.slug}`}
+                      className="group bg-white border border-slate-200 hover:border-teal-300 rounded-xl p-5 transition-all hover:shadow-md flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          {!isHindiTopicCategory ? (
+                            <span className="text-[11px] font-bold text-teal-700 uppercase">
+                              {relTopic.difficulty}
+                            </span>
+                          ) : (
+                            <span className="text-[11px] font-bold text-teal-700">
+                              जुड़ा पाठ
+                            </span>
+                          )}
+                          <span className="text-xs text-slate-600 font-medium">
+                            {isHindiTopicCategory ? `${relTopic.resources.length} सचित्र गाइड` : `${relTopic.resources.length} items`}
+                          </span>
+                        </div>
+                        <h4 className="font-bold text-slate-900 text-base mb-1.5 group-hover:text-teal-800 transition-colors">
+                          {relTopic.title}
+                        </h4>
+                        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-4">
+                          {relTopic.shortDescription}
+                        </p>
                       </div>
-                      <h4 className="font-bold text-slate-900 text-base mb-1.5 group-hover:text-teal-800 transition-colors">
-                        {relTopic.title}
-                      </h4>
-                      <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-4">
-                        {relTopic.shortDescription}
-                      </p>
-                    </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-teal-700 group-hover:text-teal-800">
-                      <span>View Topic</span>
-                      <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-teal-700 group-hover:text-teal-800">
+                        <span>{isHindiTopicCategory ? 'पाठ देखें' : 'View Topic'}</span>
+                        <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )
+          })()}
 
         </main>
       </div>

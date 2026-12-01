@@ -70,10 +70,10 @@
     {
       "id": "smart-work",
       "slug": "smart-work",
-      "title": "Smart Work",
-      "description": "Practical strategies, AI tools, keyboard mastery, and digital productivity frameworks for professionals.",
-      "iconName": "Sparkles",
-      "resourceCount": 0,
+      "title": "मोबाइल की स्मार्ट दुनिया",
+      "description": "फोन की जरूरी सेटिंग्स, बैटरी बचत, Google टूल्स, WhatsApp, Hotspot और रोजमर्रा के स्मार्ट फीचर्स आसान भाषा में सीखें।",
+      "iconName": "Smartphone",
+      "resourceCount": 66,
       "color": "teal",
       "displayOrder": 5
     },
@@ -93,7 +93,7 @@
       "title": "Gmail",
       "description": "Email को स्मार्ट तरीके से लिखें, शेड्यूल करें और समय बचाएँ।",
       "iconName": "Mail",
-      "resourceCount": 4,
+      "resourceCount": 39,
       "color": "teal",
       "displayOrder": 7
     },
@@ -103,24 +103,24 @@
       "title": "Google Calendar",
       "description": "समय की कद्र, जीवन में शांति — Google Calendar से दिन को बेहतर प्लान करें।",
       "iconName": "Calendar",
-      "resourceCount": 30,
+      "resourceCount": 32,
       "color": "teal",
       "displayOrder": 8
     },
     {
       "id": "digital-banking",
       "slug": "digital-banking",
-      "title": "Digital Banking & Security",
+      "title": "डिजिटल बैंकिंग",
       "description": "सीखें • समझें • सुरक्षित रहें — वरिष्ठ नागरिकों और नए उपयोगकर्ताओं के लिए डिजिटल बैंकिंग और सुरक्षा की संपूर्ण सचित्र गाइड।",
       "iconName": "ShieldCheck",
-      "resourceCount": 72,
+      "resourceCount": 83,
       "color": "emerald",
       "displayOrder": 9
     },
     {
       "id": "camera-photos",
       "slug": "camera-photos",
-      "title": "कैमरा, फोटो और यादें (Camera, Photos & Backup)",
+      "title": "कैमरा, फोटो और यादें",
       "description": "फोटो खींचें, सँभालें और सुरक्षित रखें",
       "iconName": "Camera",
       "resourceCount": 26,
@@ -136,6 +136,16 @@
       "resourceCount": 31,
       "color": "sky",
       "displayOrder": 11
+    },
+    {
+      "id": "citizen-services",
+      "slug": "citizen-services",
+      "title": "घर बैठे हर काम",
+      "description": "घर बैठे किराना, खाना, दवाई मंगाना, बिजली-गैस के बिल भरना और जरूरी सरकारी सेवाओं का लाभ उठाना सीखें।",
+      "iconName": "ShoppingBag",
+      "resourceCount": 21,
+      "color": "indigo",
+      "displayOrder": 12
     }
   ],
   "topics": [
@@ -2462,7 +2472,7 @@
       "resources": [
         {
           "id": "res-calendar-recurring-events-1",
-          "title": "Day 02: Recurring Events — रोज़ या हर महीने के काम बार-बार क्यों टाइप करें?",
+          "title": "Recurring Events — रोज़ या हर महीने के काम बार-बार क्यों टाइप करें?",
           "description": "Google Calendar में Recurring Events (दोहराए जाने वाले काम) सेट करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/recurring-events/index.html",
@@ -2496,7 +2506,7 @@
       "resources": [
         {
           "id": "res-calendar-edit-delete-events-1",
-          "title": "Day 03: Edit, Reschedule & Delete — समय बदलना या मीटिंग हटाना",
+          "title": "Edit, Reschedule & Delete — समय बदलना या मीटिंग हटाना",
           "description": "Google Calendar में किसी भी इवेंट का समय बदलना, एडिट करना और डिलीट करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/edit-delete-events/index.html",
@@ -2530,7 +2540,7 @@
       "resources": [
         {
           "id": "res-calendar-notifications-reminders-1",
-          "title": "Day 04: Event Notifications & Reminders — सही समय पर Alert पाएँ",
+          "title": "Event Notifications & Reminders — सही समय पर Alert पाएँ",
           "description": "Google Calendar में कस्टम नोटिफिकेशन और मल्टीपल रिमाइंडर्स सेट करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/notifications-reminders/index.html",
@@ -2564,7 +2574,7 @@
       "resources": [
         {
           "id": "res-calendar-event-location-1",
-          "title": "Day 05: Add Location to Events — लोकेशन जोड़ें और मैप का रास्ता पाएँ",
+          "title": "Add Location to Events — लोकेशन जोड़ें और मैप का रास्ता पाएँ",
           "description": "Google Calendar इवेंट में Google Maps लोकेशन जोड़ना और नेविगेशन पाना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/event-location/index.html",
@@ -2598,7 +2608,7 @@
       "resources": [
         {
           "id": "res-calendar-share-calendar-1",
-          "title": "Day 06: Share Your Calendar — टीम या परिवार के साथ कैलेंडर साझा करें",
+          "title": "Share Your Calendar — टीम या परिवार के साथ कैलेंडर साझा करें",
           "description": "Google Calendar को टीम के सदस्यों या परिवार के साथ शेयर करना और परमिशन सेट करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/share-calendar/index.html",
@@ -2632,7 +2642,7 @@
       "resources": [
         {
           "id": "res-calendar-alarm-vs-calendar-1",
-          "title": "Day 07: Alarm vs Google Calendar — कब क्या इस्तेमाल करें?",
+          "title": "Alarm vs Google Calendar — कब क्या इस्तेमाल करें?",
           "description": "Alarm और Google Calendar के बीच का अंतर समझें और दोनों का सही उपयोग करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/alarm-vs-calendar/index.html",
@@ -2666,7 +2676,7 @@
       "resources": [
         {
           "id": "res-calendar-departure-time-1",
-          "title": "Day 08: Departure Time Reminder — घर से निकलने का सही समय जानें",
+          "title": "Departure Time Reminder — घर से निकलने का सही समय जानें",
           "description": "Google Calendar में Time to Leave (घर से निकलने का अलर्ट) सेट करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/departure-time/index.html",
@@ -2700,7 +2710,7 @@
       "resources": [
         {
           "id": "res-calendar-all-day-events-1",
-          "title": "Day 09: All-Day Events — जन्मदिन, सालगिरह और पूरे दिन की छुट्टियाँ",
+          "title": "All-Day Events — जन्मदिन, सालगिरह और पूरे दिन की छुट्टियाँ",
           "description": "Google Calendar में All-day (पूरे दिन के) इवेंट्स बनाना और व्यवस्थित करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/all-day-events/index.html",
@@ -2709,6 +2719,34 @@
           "difficulty": "Beginner",
           "status": "Published",
           "isDemo": false
+        },
+        {
+          "id": "res-calendar-birthday-54b",
+          "title": "भाग 1: जन्मदिन व वर्षगांठ भूलने का पछतावा",
+          "description": "कागजी डायरी भूल सकती है, लेकिन Google Calendar हमेशा सही समय पर याद दिलाता है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/calendar/calendar-annual-birthday-anniversary-story.webp",
+          "directContentUrl": "/assets/smartclass-part2/calendar/calendar-annual-birthday-anniversary-story.webp",
+          "displayOrder": 2,
+          "durationOrPages": "कहानी व समस्या",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "isDemo": false,
+          "originalFilename": "54b.webp"
+        },
+        {
+          "id": "res-calendar-birthday-54a",
+          "title": "भाग 2: वार्षिक Google Calendar रिमाइंडर सेट करने के 7 चरण",
+          "description": "All-day टिक करें, Repeat Yearly चुनें और 1 दिन पहले 9:00 AM का नोटिफिकेशन लगाएँ।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/calendar/calendar-annual-birthday-anniversary-steps.webp",
+          "directContentUrl": "/assets/smartclass-part2/calendar/calendar-annual-birthday-anniversary-steps.webp",
+          "displayOrder": 3,
+          "durationOrPages": "कदम-दर-कदम समाधान",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "isDemo": false,
+          "originalFilename": "54a.webp"
         }
       ],
       "recommendedSequence": [
@@ -2734,7 +2772,7 @@
       "resources": [
         {
           "id": "res-calendar-color-coding-1",
-          "title": "Day 10: Color Coding for Better Planning — रंगों से पहचानें अपने काम",
+          "title": "Color Coding for Better Planning — रंगों से पहचानें अपने काम",
           "description": "Google Calendar में इवेंट्स को अलग-अलग रंगों (Color Codes) से व्यवस्थित करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/color-coding/index.html",
@@ -2768,7 +2806,7 @@
       "resources": [
         {
           "id": "res-calendar-multiple-calendars-1",
-          "title": "Day 11: Multiple Calendars — काम, घर और शौक के लिए अलग-अलग लेयर्स",
+          "title": "Multiple Calendars — काम, घर और शौक के लिए अलग-अलग लेयर्स",
           "description": "Google Calendar में Multiple Calendars (अनेक कैलेंडर लेयर्स) बनाना और प्रबंधित करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/multiple-calendars/index.html",
@@ -2802,7 +2840,7 @@
       "resources": [
         {
           "id": "res-calendar-search-events-1",
-          "title": "Day 12: Search Old Events — पुरानी मीटिंग या डॉक्टर विजिट 5 सेकंड में ढूँढें",
+          "title": "Search Old Events — पुरानी मीटिंग या डॉक्टर विजिट 5 सेकंड में ढूँढें",
           "description": "Google Calendar में सर्च बार और सर्च फिल्टर्स से पुराने इवेंट्स को खोजना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/search-events/index.html",
@@ -2836,7 +2874,7 @@
       "resources": [
         {
           "id": "res-calendar-invite-guests-1",
-          "title": "Day 13: Invite Guests and Plan — दूसरों को मीटिंग में आमंत्रित करें",
+          "title": "Invite Guests and Plan — दूसरों को मीटिंग में आमंत्रित करें",
           "description": "Google Calendar में मेहमानों (Guests) को इनवाइट करना और RSVP ट्रैक करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/invite-guests/index.html",
@@ -2870,7 +2908,7 @@
       "resources": [
         {
           "id": "res-calendar-google-meet-1",
-          "title": "Day 14: Google Meet Link — 1 क्लिक में वीडियो कॉल लिंक जोड़ें",
+          "title": "Google Meet Link — 1 क्लिक में वीडियो कॉल लिंक जोड़ें",
           "description": "Google Calendar इवेंट में 1 क्लिक में सुरक्षित Google Meet वीडियो कॉन्फ्रेंसिंग जोड़ना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/google-meet/index.html",
@@ -2904,7 +2942,7 @@
       "resources": [
         {
           "id": "res-calendar-working-hours-1",
-          "title": "Day 15: Working Hours & Location — काम के घंटे और ऑफिस/घर का स्थान",
+          "title": "Working Hours & Location — काम के घंटे और ऑफिस/घर का स्थान",
           "description": "Google Calendar में Working Hours (काम के घंटे) और Work Location सेट करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/working-hours/index.html",
@@ -2938,7 +2976,7 @@
       "resources": [
         {
           "id": "res-calendar-appointment-schedule-1",
-          "title": "Day 16: Appointment Schedule — अपना पर्सनल बुकिंग पेज बनाएँ",
+          "title": "Appointment Schedule — अपना पर्सनल बुकिंग पेज बनाएँ",
           "description": "Google Calendar में Professional Appointment Schedule (बुकिंग पेज) बनाना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/appointment-schedule/index.html",
@@ -2972,7 +3010,7 @@
       "resources": [
         {
           "id": "res-calendar-tasks-in-calendar-1",
-          "title": "Day 17: Tasks in Google Calendar — टू-डू लिस्ट और कैलेंडर एक साथ",
+          "title": "Tasks in Google Calendar — टू-डू लिस्ट और कैलेंडर एक साथ",
           "description": "Google Calendar में Google Tasks को जोड़ना, टिक करना और ट्रैक करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/tasks-in-calendar/index.html",
@@ -3006,7 +3044,7 @@
       "resources": [
         {
           "id": "res-calendar-public-holidays-1",
-          "title": "Day 18: Public Holidays Calendar — सरकारी व क्षेत्रीय छुट्टियों की लिस्ट",
+          "title": "Public Holidays Calendar — सरकारी व क्षेत्रीय छुट्टियों की लिस्ट",
           "description": "Google Calendar में Holidays in India (सार्वजनिक अवकाश) चालू करना और देखना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/public-holidays/index.html",
@@ -3040,7 +3078,7 @@
       "resources": [
         {
           "id": "res-calendar-common-mistakes-1",
-          "title": "Day 19: Common 10 Mistakes in Calendar — कैलेंडर इस्तेमाल की 10 बड़ी गलतियाँ",
+          "title": "Common 10 Mistakes in Calendar — कैलेंडर इस्तेमाल की 10 बड़ी गलतियाँ",
           "description": "Google Calendar में होने वाली 10 आम गलतियों और उनके आसान सुधारों को समझें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/common-mistakes/index.html",
@@ -3074,7 +3112,7 @@
       "resources": [
         {
           "id": "res-calendar-views-navigation-1",
-          "title": "Day 20: Calendar Views — Day, Week, Month व Schedule View",
+          "title": "Calendar Views — Day, Week, Month व Schedule View",
           "description": "Day, Week, Month, Year और Schedule View के बीच स्विच करना और कीबोर्ड शॉर्टकट्स सीखना।",
           "type": "Tutorial",
           "url": "tutorials/calendar/views-navigation/index.html",
@@ -3108,7 +3146,7 @@
       "resources": [
         {
           "id": "res-calendar-import-export-1",
-          "title": "Day 21: Import & Export Calendar — बैकअप लें और डेटा सुरक्षित रखें",
+          "title": "Import & Export Calendar — बैकअप लें और डेटा सुरक्षित रखें",
           "description": "Google Calendar से .ics फाइल एक्सपोर्ट करना और दूसरे अकाउंट में इंपोर्ट करना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/import-export/index.html",
@@ -3142,7 +3180,7 @@
       "resources": [
         {
           "id": "res-calendar-print-calendar-1",
-          "title": "Day 22: Print Calendar — दीवार या डेस्क के लिए कैलेंडर प्रिंट करें",
+          "title": "Print Calendar — दीवार या डेस्क के लिए कैलेंडर प्रिंट करें",
           "description": "Google Calendar में किसी भी दिन, हफ्ते या महीने का प्रिंटआउट या PDF बनाना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/print-calendar/index.html",
@@ -3176,7 +3214,7 @@
       "resources": [
         {
           "id": "res-calendar-settings-preferences-1",
-          "title": "Day 23: Calendar Settings — भाषा, हफ़्ते की शुरुआत और डिफ़ॉल्ट समय",
+          "title": "Calendar Settings — भाषा, हफ़्ते की शुरुआत और डिफ़ॉल्ट समय",
           "description": "Google Calendar की जनरल सेटिंग्स: Start of week, Default duration और View options कॉन्फ़िगर करना।",
           "type": "Tutorial",
           "url": "tutorials/calendar/settings-preferences/index.html",
@@ -3210,7 +3248,7 @@
       "resources": [
         {
           "id": "res-calendar-time-zones-1",
-          "title": "Day 24: Time Zone Settings — विदेश में काम या ट्रैवल के समय कोई भ्रम नहीं",
+          "title": "Time Zone Settings — विदेश में काम या ट्रैवल के समय कोई भ्रम नहीं",
           "description": "Google Calendar में Primary और Secondary Time Zone सेट करना और अंतरराष्ट्रीय मीटिंग्स मैनेज करना।",
           "type": "Tutorial",
           "url": "tutorials/calendar/time-zones/index.html",
@@ -3244,7 +3282,7 @@
       "resources": [
         {
           "id": "res-calendar-trash-restore-1",
-          "title": "Day 25: Trash & Restore Deleted Events — गलती से डिलीट हुआ इवेंट वापस पाएँ",
+          "title": "Trash & Restore Deleted Events — गलती से डिलीट हुआ इवेंट वापस पाएँ",
           "description": "Google Calendar में Trash (कचरा पेटी) से हटाए गए इवेंट्स को वापस पाना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/trash-restore/index.html",
@@ -3278,7 +3316,7 @@
       "resources": [
         {
           "id": "res-calendar-events-from-gmail-1",
-          "title": "Day 26: Events from Gmail — टिकट और बुकिंग का ऑटोमैटिक कैलेंडर एंट्री",
+          "title": "Events from Gmail — टिकट और बुकिंग का ऑटोमैटिक कैलेंडर एंट्री",
           "description": "Gmail से आने वाले बुकिंग और टिकट ईमेल्स को कैलेंडर में स्वतः जोड़ना सीखें।",
           "type": "Tutorial",
           "url": "tutorials/calendar/events-from-gmail/index.html",
@@ -3312,7 +3350,7 @@
       "resources": [
         {
           "id": "res-calendar-notification-settings-1",
-          "title": "Day 27: Notification Settings — मोबाइल व डेस्कटॉप अलर्ट्स पर पूरा नियंत्रण",
+          "title": "Notification Settings — मोबाइल व डेस्कटॉप अलर्ट्स पर पूरा नियंत्रण",
           "description": "Google Calendar की संपूर्ण नोटिफिकेशन सेटिंग्स और फोन बैटरी ऑप्टिमाइज़ेशन समझना।",
           "type": "Tutorial",
           "url": "tutorials/calendar/notification-settings/index.html",
@@ -3346,7 +3384,7 @@
       "resources": [
         {
           "id": "res-calendar-offline-sync-1",
-          "title": "Day 28: Offline Access & Sync — बिना इंटरनेट के भी कैलेंडर देखें",
+          "title": "Offline Access & Sync — बिना इंटरनेट के भी कैलेंडर देखें",
           "description": "Google Calendar में Offline Access सक्षम करना और इंटरनेट आते ही ऑटोमैटिक सिंक समझना।",
           "type": "Tutorial",
           "url": "tutorials/calendar/offline-sync/index.html",
@@ -3380,7 +3418,7 @@
       "resources": [
         {
           "id": "res-calendar-smart-habits-1",
-          "title": "Day 29: 20 Smart Calendar Habits — समय के पक्के और तनावमुक्त बनने के 20 नियम",
+          "title": "20 Smart Calendar Habits — समय के पक्के और तनावमुक्त बनने के 20 नियम",
           "description": "Google Calendar के 20 सबसे शक्तिशाली नियम और दैनिक आदतें जो आपकी प्रोडक्टिविटी दोगुनी कर देंगी।",
           "type": "Tutorial",
           "url": "tutorials/calendar/smart-habits/index.html",
@@ -3414,7 +3452,7 @@
       "resources": [
         {
           "id": "res-calendar-mobile-vs-desktop-1",
-          "title": "Day 30: Mobile vs Desktop — कौन-सा फीचर कहाँ सबसे बेहतर चलता है?",
+          "title": "Mobile vs Desktop — कौन-सा फीचर कहाँ सबसे बेहतर चलता है?",
           "description": "Google Calendar Mobile App और Desktop Web की तुलना और दोनों का सही उपयोग।",
           "type": "Tutorial",
           "url": "tutorials/calendar/mobile-vs-desktop/index.html",
@@ -3948,7 +3986,7 @@
           "url": "/assets/smartclass-part2/camera-photos/photos-digital-hygiene-cleaning-stacking-day49.png",
           "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-digital-hygiene-cleaning-stacking-day49.png",
           "displayOrder": 1,
-          "durationOrPages": "भाग 1 (Day 49)",
+          "durationOrPages": "भाग 1",
           "difficulty": "Beginner",
           "status": "Published",
           "originalFilename": "57.png"
@@ -3961,7 +3999,7 @@
           "url": "/assets/smartclass-part2/camera-photos/photos-digital-hygiene-searchable-albums-day50.png",
           "directContentUrl": "/assets/smartclass-part2/camera-photos/photos-digital-hygiene-searchable-albums-day50.png",
           "displayOrder": 2,
-          "durationOrPages": "भाग 2 (Day 50)",
+          "durationOrPages": "भाग 2",
           "difficulty": "Beginner",
           "status": "Published",
           "originalFilename": "58.png"
@@ -3987,7 +4025,7 @@
           "url": "/assets/smartclass-part2/camera-photos/camera-id-card-two-sided-scan-day28.jpg",
           "directContentUrl": "/assets/smartclass-part2/camera-photos/camera-id-card-two-sided-scan-day28.jpg",
           "displayOrder": 1,
-          "durationOrPages": "प्रैक्टिकल गाइड (Day 28)",
+          "durationOrPages": "प्रैक्टिकल गाइड",
           "difficulty": "Beginner",
           "status": "Published",
           "originalFilename": "25.jpg"
@@ -5269,6 +5307,2269 @@
         }
       ],
       "categoryId": "digital-safety"
+    },
+    {
+      "id": "essential-gov-portals",
+      "slug": "essential-gov-portals",
+      "title": "सरकारी वेबसाइटें — असली पहचान",
+      "shortDescription": "Aadhaar, PAN, DigiLocker और जरूरी सरकारी पोर्टल के असली URL की पहचान।",
+      "detailedDescription": "Aadhaar, PAN, DigiLocker, UMANG और IRCTC जैसे जरूरी सरकारी पोर्टल के असली URL का एक-पेज संदर्भ चार्ट। नकली वेबसाइटों से बचाव के लिए .gov.in और .nic.in डोमेन पहचानना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 1,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "citizen-gov-portals-directory",
+          "title": "सरकारी वेबसाइटें — असली पहचान",
+          "description": "Aadhaar, PAN, DigiLocker, UMANG और जरूरी सरकारी पोर्टल की असली वेबसाइट डायरेक्टरी।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/citizen-essential-gov-portals-directory.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/citizen-essential-gov-portals-directory.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र संदर्भ पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "4.png"
+        }
+      ]
+    },
+    {
+      "id": "grocery-overview",
+      "slug": "grocery-overview",
+      "title": "ऑनलाइन शॉपिंग और सेवाएं: 5 काम के क्षेत्र",
+      "shortDescription": "किराना, खाना, दवाई, बिल और कपड़े — सब कुछ एक मोबाइल से।",
+      "detailedDescription": "ऑनलाइन खरीदारी और सेवाओं के 5 मुख्य क्षेत्रों का परिचय: किराना, खाना, दवाई, बिल भुगतान और ई-कॉमर्स।",
+      "difficulty": "Beginner",
+      "displayOrder": 2,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "shopping-services-5-daily-domains",
+          "title": "ऑनलाइन शॉपिंग और सेवाएं: 5 काम के क्षेत्र",
+          "description": "रोजमर्रा की 5 ऑनलाइन सेवाओं का संपूर्ण अवलोकन चार्ट।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/shopping-services-5-daily-domains-overview.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/shopping-services-5-daily-domains-overview.png",
+          "displayOrder": 1,
+          "durationOrPages": "अवलोकन चार्ट",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "71.png"
+        }
+      ]
+    },
+    {
+      "id": "quick-grocery-delivery",
+      "slug": "quick-grocery-delivery",
+      "title": "Blinkit और Zepto: 10 मिनट में किराना",
+      "shortDescription": "10-15 मिनट में दूध, सब्जी, फल और रोजमर्रा का सामान घर तक।",
+      "detailedDescription": "Blinkit और Zepto जैसे Quick Commerce ऐप्स से 10-15 मिनट में किराने का सामान घर पर मंगाना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 3,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "shopping-blinkit-grocery",
+          "title": "Blinkit: 10 मिनट में तुरंत डिलीवरी",
+          "description": "Blinkit ऐप से 10 मिनट में जरूरी किराने का सामान मंगाने का तरीका।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/shopping-blinkit-10min-urgent-grocery.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/shopping-blinkit-10min-urgent-grocery.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "73.png"
+        },
+        {
+          "id": "shopping-zepto-grocery",
+          "title": "Zepto: 10 मिनट किराना डिलीवरी",
+          "description": "Zepto ऐप से ताजे फल, सब्जियां और दूध तुरंत मंगाने के आसान चरण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/shopping-zepto-10min-grocery-delivery.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/shopping-zepto-10min-grocery-delivery.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "74.png"
+        }
+      ]
+    },
+    {
+      "id": "bigbasket-grocery",
+      "slug": "bigbasket-grocery",
+      "title": "BigBasket: हफ्ते भर की किराना शॉपिंग",
+      "shortDescription": "महीने या हफ्ते भर का बड़ा किराना ऑर्डर — समय पर सुरक्षित डिलीवरी।",
+      "detailedDescription": "BigBasket से हफ्ते या महीने भर का किराना एक बार में ऑर्डर करना सीखें। Senior-friendly इंटरफेस और आसान सर्च।",
+      "difficulty": "Beginner",
+      "displayOrder": 4,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "shopping-bigbasket-steps",
+          "title": "BigBasket: पूरे हफ्ते का किराना",
+          "description": "BigBasket ऐप से बड़ी किराना लिस्ट बनाना और शेड्यूल डिलीवरी का तरीका।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/shopping-bigbasket-grocery-steps.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/shopping-bigbasket-grocery-steps.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "72.png"
+        }
+      ]
+    },
+    {
+      "id": "ecom-shopping",
+      "slug": "ecom-shopping",
+      "title": "Amazon और Flipkart: ऑनलाइन खरीदारी",
+      "shortDescription": "रेटिंग देखकर सामान खरीदें, ऑर्डर ट्रैक करें और सुरक्षित डिलीवरी पाएं।",
+      "detailedDescription": "Amazon India और Flipkart से घरेलू सामान, कपड़े या इलेक्ट्रॉनिक्स खरीदना सीखें। Product Ratings पढ़ना और कस्टमर केयर मदद।",
+      "difficulty": "Beginner",
+      "displayOrder": 5,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "shopping-flipkart-deals",
+          "title": "Flipkart: डील्स, रेटिंग और ऑर्डर ट्रैकिंग",
+          "description": "Flipkart पर सही रेटिंग वाले सामान की पहचान और लाइव ट्रैकिंग।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/shopping-flipkart-deals-ratings-tracking.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/shopping-flipkart-deals-ratings-tracking.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "76.png"
+        },
+        {
+          "id": "shopping-amazon-shopping",
+          "title": "Amazon: शॉपिंग व कस्टमर केयर सपोर्ट",
+          "description": "Amazon India Prime शॉपिंग, ऑर्डर डिलीवरी और 24x7 कस्टमर केयर मदद।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/shopping-amazon-prime-shopping-care.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/shopping-amazon-prime-shopping-care.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "77.png"
+        }
+      ]
+    },
+    {
+      "id": "ecom-returns-refunds",
+      "slug": "ecom-returns-refunds",
+      "title": "सामान वापस करना और पैसे वापस पाना",
+      "shortDescription": "पसंद न आने पर Return Request डालें, घर से Pickup होगा और Refund खाते में।",
+      "detailedDescription": "ऑनलाइन मंगाया सामान पसंद न आए, टूटा हुआ आए या गलत आए तो ऐप से Return Request डालें, Pickup Schedule करें और पैसे वापस पाएं।",
+      "difficulty": "Beginner",
+      "displayOrder": 6,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "shopping-returns-refunds",
+          "title": "रिटर्न व रिफंड के नियम और तरीका",
+          "description": "ऑनलाइन ऑर्डर का रिटर्न, रिप्लेसमेंट और रिफंड पाने की सरल गाइड।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/shopping-ecom-returns-replacements-refunds.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/shopping-ecom-returns-replacements-refunds.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "78.png"
+        }
+      ]
+    },
+    {
+      "id": "swiggy-food-delivery",
+      "slug": "swiggy-food-delivery",
+      "title": "Swiggy: घर पर रेस्टोरेंट का खाना",
+      "shortDescription": "पसंदीदा रेस्टोरेंट से खाना ऑर्डर करें और Live Map में डिलीवरी ट्रैक करें।",
+      "detailedDescription": "Swiggy से आसपास के रेस्टोरेंट का खाना घर पर मंगाना सीखें। Filter से Pure Veg या Rating 4+ चुनें।",
+      "difficulty": "Beginner",
+      "displayOrder": 7,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "food-swiggy-delivery",
+          "title": "Swiggy: खाना ऑर्डर और लाइव ट्रैकिंग",
+          "description": "Swiggy से खाना ऑर्डर करने के आसान स्टेप्स और लाइव मैप ट्रैकिंग।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/food-swiggy-ordering-live-delivery-map.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/food-swiggy-ordering-live-delivery-map.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "79.png"
+        }
+      ]
+    },
+    {
+      "id": "zomato-food-dineout",
+      "slug": "zomato-food-dineout",
+      "title": "Zomato: खाना और रेस्टोरेंट डील्स",
+      "shortDescription": "घर पर खाना मंगाएं या रेस्टोरेंट में Dineout से बिल पर 20-50% छूट पाएं।",
+      "detailedDescription": "Zomato से घर पर खाना मंगाएं या Zomato Dineout से रेस्टोरेंट में बैठकर खाने पर छूट पाएं।",
+      "difficulty": "Beginner",
+      "displayOrder": 8,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "food-zomato-tracking",
+          "title": "Zomato: रेस्टोरेंट खोज और ऑर्डर ट्रैकिंग",
+          "description": "Zomato ऐप से रेटिंग देखकर रेस्टोरेंट चुनना और खाना मंगाना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/food-zomato-restaurant-order-tracking.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/food-zomato-restaurant-order-tracking.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "80.png"
+        },
+        {
+          "id": "food-zomato-dineout",
+          "title": "Zomato Dineout: रेस्टोरेंट बिल पर छूट",
+          "description": "रेस्टोरेंट में बैठकर खाने पर Zomato Dineout से 20-50% डिस्काउंट पाने का तरीका।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/food-zomato-dineout-restaurant-deals.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/food-zomato-dineout-restaurant-deals.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "81.png"
+        }
+      ]
+    },
+    {
+      "id": "food-safety-hygiene",
+      "slug": "food-safety-hygiene",
+      "title": "खाना ऑर्डर करते समय सुरक्षा और स्वच्छता",
+      "shortDescription": "FSSAI लाइसेंस, सीलबंद पैकेजिंग और रेटिंग देखकर सुरक्षित खाना चुनें।",
+      "detailedDescription": "ऑनलाइन खाना ऑर्डर करते समय FSSAI License, Hygiene Rating और Sealed Packaging की जांच करना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 9,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "food-safety-hygiene-guide",
+          "title": "खाना डिलीवरी सुरक्षा व स्वच्छता नियम",
+          "description": "पैकेजिंग सील, हाइजीन रेटिंग और सुरक्षित फूड डिलीवरी के जरूरी नियम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/food-ordering-safety-packaging-hygiene.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/food-ordering-safety-packaging-hygiene.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "82.png"
+        }
+      ]
+    },
+    {
+      "id": "pgi-hospital-booking",
+      "slug": "pgi-hospital-booking",
+      "title": "PGI Chandigarh: OPD कार्ड ऑनलाइन",
+      "shortDescription": "सरकारी अस्पताल में पर्ची की लंबी लाइन से मुक्ति — घर से ऑनलाइन अपॉइंटमेंट।",
+      "detailedDescription": "PGI Chandigarh जैसे बड़े सरकारी अस्पतालों में OPD Registration ऑनलाइन संभव है। लंबी लाइन से बचें।",
+      "difficulty": "Beginner",
+      "displayOrder": 10,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "health-pgi-registration",
+          "title": "PGI Chandigarh: ऑनलाइन OPD रजिस्ट्रेशन",
+          "description": "घर बैठे PGI चंडीगढ़ में ऑनलाइन OPD पर्ची और डॉक्टर अपॉइंटमेंट बुक करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/health-pgi-chandigarh-opd-registration.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/health-pgi-chandigarh-opd-registration.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "89.png"
+        }
+      ]
+    },
+    {
+      "id": "online-medicine",
+      "slug": "online-medicine",
+      "title": "दवाई ऑनलाइन मंगाना",
+      "shortDescription": "PharmEasy और 1mg से पर्ची अपलोड करके दवाएं और लैब टेस्ट घर पर।",
+      "detailedDescription": "PharmEasy, 1mg से डॉक्टर की पर्ची अपलोड करके दवाएं घर पर मंगाएं। Blood Sample Home Collection सुविधा।",
+      "difficulty": "Beginner",
+      "displayOrder": 11,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "health-online-medicine-guide",
+          "title": "ऑनलाइन दवाई और फार्मेसी ऑर्डर",
+          "description": "पर्ची अपलोड करके असली दवाएं मंगाना और घर पर ब्लड टेस्ट कराना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/health-online-medicine-ordering-pharmacy.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/health-online-medicine-ordering-pharmacy.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "75.png"
+        }
+      ]
+    },
+    {
+      "id": "electricity-bill-payment",
+      "slug": "electricity-bill-payment",
+      "title": "बिजली का बिल ऑनलाइन भरना",
+      "shortDescription": "PhonePe, Google Pay या DHBVN से 2 मिनट में बिजली बिल भरें।",
+      "detailedDescription": "DHBVN या किसी भी बिजली बोर्ड का बिल PhonePe, Google Pay या वेबसाइट से घर बैठे भरें।",
+      "difficulty": "Beginner",
+      "displayOrder": 12,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "utility-electricity-dhbvn",
+          "title": "बिजली बिल ऑनलाइन भुगतान",
+          "description": "DHBVN और अन्य बिजली बोर्ड का बिल मोबाइल से भरने की सचित्र गाइड।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/utility-electricity-bill-payment-dhbvn.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/utility-electricity-bill-payment-dhbvn.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "83.png"
+        }
+      ]
+    },
+    {
+      "id": "water-bill-payment",
+      "slug": "water-bill-payment",
+      "title": "पानी का बिल ऑनलाइन भरना",
+      "shortDescription": "नगर निगम व जल बोर्ड का पानी-सीवर बिल घर बैठे भरें।",
+      "detailedDescription": "नगर निगम या जल बोर्ड का पानी और सीवर का बिल PhonePe, Google Pay से ऑनलाइन भरें।",
+      "difficulty": "Beginner",
+      "displayOrder": 13,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "utility-water-bill-guide",
+          "title": "पानी व सीवरेज बिल ऑनलाइन भुगतान",
+          "description": "नगर निगम या जल बोर्ड का पानी-सीवरेज बिल ऑनलाइन भरने के चरण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/utility-water-sewerage-bill-online.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/utility-water-sewerage-bill-online.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "84.png"
+        }
+      ]
+    },
+    {
+      "id": "lpg-cylinder-booking",
+      "slug": "lpg-cylinder-booking",
+      "title": "LPG गैस सिलेंडर ऑनलाइन बुक करना",
+      "shortDescription": "HP, Bharat, Indane सिलेंडर बुक करें और सब्सिडी चेक करें।",
+      "detailedDescription": "HP Gas, Bharat Gas या Indane का LPG सिलेंडर फोन से बुक करना सीखें और सब्सिडी की जांच करें।",
+      "difficulty": "Beginner",
+      "displayOrder": 14,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "utility-lpg-gas-booking",
+          "title": "LPG गैस सिलेंडर बुकिंग व सब्सिडी",
+          "description": "HP, Bharat और Indane गैस सिलेंडर की ऑनलाइन बुकिंग और सब्सिडी ट्रैकिंग।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/utility-lpg-cylinder-booking-subsidy.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/utility-lpg-cylinder-booking-subsidy.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "85.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-recharge",
+      "slug": "mobile-recharge",
+      "title": "मोबाइल रिचार्ज और DTH",
+      "shortDescription": "Jio, Airtel, Vi प्लान तुलना और Tata Play/Airtel DTH रिचार्ज।",
+      "detailedDescription": "प्रीपेड मोबाइल रिचार्ज और DTH के चैनल पैक ऑनलाइन चुनें और रिचार्ज करें। Plan Comparison से बचत।",
+      "difficulty": "Beginner",
+      "displayOrder": 15,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "utility-mobile-recharge-plans",
+          "title": "मोबाइल प्रीपेड रिचार्ज व प्लान तुलना",
+          "description": "प्रीपेड मोबाइल रिचार्ज और 28 vs 84 दिन के प्लान की समझदारी से तुलना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/utility-mobile-prepaid-recharge-plans.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/utility-mobile-prepaid-recharge-plans.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "86.png"
+        },
+        {
+          "id": "utility-dth-recharge-guide",
+          "title": "DTH केबल टीवी रिचार्ज व पैक चुनाव",
+          "description": "DTH टीवी रिचार्ज और मनपसंद चैनल बुके चुनने का सरल तरीका।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/utility-dth-cable-tv-recharge-bouquet.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/utility-dth-cable-tv-recharge-bouquet.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "87.png"
+        }
+      ]
+    },
+    {
+      "id": "property-tax-payment",
+      "slug": "property-tax-payment",
+      "title": "प्रॉपर्टी और हाउस टैक्स ऑनलाइन",
+      "shortDescription": "कुरुक्षेत्र NDC पोर्टल से हाउस टैक्स भरना — ऑनलाइन बनाम ऑफलाइन तुलना।",
+      "detailedDescription": "कुरुक्षेत्र नगर परिषद का हाउस टैक्स NDC पोर्टल से भरना और ऑनलाइन बनाम ऑफलाइन तुलना।",
+      "difficulty": "Beginner",
+      "displayOrder": 16,
+      "presentationStyle": "situation-based",
+      "categoryId": "citizen-services",
+      "resources": [
+        {
+          "id": "utility-kurukshetra-house-tax",
+          "title": "कुरुक्षेत्र हाउस टैक्स NDC पोर्टल",
+          "description": "NDC पोर्टल से प्रॉपर्टी टैक्स व हाउस टैक्स भरने की पूरी प्रक्रिया।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/utility-kurukshetra-house-tax-ndc-portal.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/utility-kurukshetra-house-tax-ndc-portal.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "92.png"
+        },
+        {
+          "id": "utility-property-tax-comparison",
+          "title": "प्रॉपर्टी टैक्स: ऑनलाइन vs ऑफलाइन गाइड",
+          "description": "ऑनलाइन बनाम ऑफलाइन टैक्स भुगतान के फायदे, छूट और रसीद प्राप्ति।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/citizen-services/utility-property-tax-online-vs-offline.png",
+          "directContentUrl": "/assets/smartclass-part2/citizen-services/utility-property-tax-online-vs-offline.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "93.png"
+        }
+      ]
+    },
+    {
+      "id": "banking-faq-basics",
+      "slug": "banking-faq-basics",
+      "title": "UPI व डिजिटल बैंकिंग के 10 ज़रूरी सवाल",
+      "shortDescription": "पिन कब डालना है, गलत खाते में पैसे और फेल्ड ट्रांजेक्शन की सही जानकारी।",
+      "detailedDescription": "डिजिटल पेमेंट को लेकर वरिष्ठ नागरिकों के मन में उठने वाले 10 सबसे आम सवालों के सरल समाधान — पैसे भेजने बनाम पाने का अंतर, ट्रांजेक्शन फेल होने पर क्या करें और फ्रॉड से कैसे बचें।",
+      "difficulty": "Beginner",
+      "displayOrder": 1,
+      "presentationStyle": "situation-based",
+      "categoryId": "digital-banking",
+      "resources": [
+        {
+          "id": "banking-faq-basics-poster",
+          "title": "UPI & Banking के रोज़मर्रा के सवाल",
+          "description": "पैसे भेजने बनाम पाने, गलत ट्रांजेक्शन रिवर्सल और UPI सुरक्षा के 10 मूलभूत सवाल-जवाब।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-upi-mobile-banking-faq-basics.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-upi-mobile-banking-faq-basics.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र संदर्भ पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "8.png"
+        }
+      ]
+    },
+    {
+      "id": "banking-upi-core-rules",
+      "slug": "banking-upi-core-rules",
+      "title": "UPI भुगतान के 8 मूल नियम व समझ की परख",
+      "shortDescription": "दैनिक भुगतान के अचूक सुरक्षा नियम और अपनी तैयारी का आकलन।",
+      "detailedDescription": "हर नागरिक के लिए UPI के 8 अचूक नियम — स्क्रीन शेयरिंग से बचाव, नाम की पुष्टि, डेली लिमिट का अनुशासन और अपनी पेमेंट तैयारी की स्व-जांच क्विज़।",
+      "difficulty": "Beginner",
+      "displayOrder": 2,
+      "presentationStyle": "situation-based",
+      "categoryId": "digital-banking",
+      "resources": [
+        {
+          "id": "banking-upi-8-rules",
+          "title": "डिजिटल पेमेंट (UPI) के 8 ज़रूरी नियम",
+          "description": "दैनिक सुरक्षित भुगतान, नाम जांच और स्क्रीन शेयरिंग से बचाव के 8 स्वर्णिम नियम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-upi-8-core-rules-everyday-payments.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-upi-8-core-rules-everyday-payments.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "126.png"
+        },
+        {
+          "id": "banking-payment-readiness-quiz",
+          "title": "डिजिटल पेमेंट क्लास: समझ और तैयारी की जांच",
+          "description": "स्व-मूल्यांकन प्रश्नावली जिससे आप अपनी डिजिटल पेमेंट की समझ और सुरक्षा तैयारियों को जांच सकें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-payment-readiness-quiz-assessment.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-payment-readiness-quiz-assessment.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "127.png"
+        }
+      ]
+    },
+    {
+      "id": "banking-gallery-qr-payment",
+      "slug": "banking-gallery-qr-payment",
+      "title": "व्हाट्सएप पर आए QR कोड पर भुगतान व ₹2,000 लिमिट समाधान",
+      "shortDescription": "गैलरी से QR स्कैन करने का तरीका और लिमिट आने पर 3 सुरक्षित विकल्प।",
+      "detailedDescription": "जब कोई व्हाट्सएप पर QR कोड की फ़ोटो भेजता है, तो उसी फोन से गैलरी अपलोड स्कैनर द्वारा भुगतान करना सीखें। साथ ही सुरक्षा कारणों से लगने वाली ₹2,000 की लिमिट को सुरक्षित रूप से पार करने के 3 उपाय।",
+      "difficulty": "Beginner",
+      "displayOrder": 3,
+      "presentationStyle": "situation-based",
+      "categoryId": "digital-banking",
+      "resources": [
+        {
+          "id": "banking-scan-whatsapp-qr",
+          "title": "व्हाट्सएप पर आए QR कोड फ़ोटो से भुगतान (भाग 1: प्रक्रिया)",
+          "description": "GPay, PhonePe या Paytm स्कैनर में गैलरी फ़ोटो चुनकर सीधे भुगतान करने के 5 आसान कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-scan-whatsapp-gallery-qr-code.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-scan-whatsapp-gallery-qr-code.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "128.png"
+        },
+        {
+          "id": "banking-gallery-qr-limit-bypass",
+          "title": "गैलरी QR पर ₹2,000 की लिमिट — कारण और 3 समाधान (भाग 2: समाधान)",
+          "description": "NPCI की सुरक्षा सीमा को समझें और ₹2,000 से अधिक भुगतान के लिए 3 सुरक्षित बैंक-स्वीकृत विकल्प।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-gallery-qr-2000-limit-solution.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-gallery-qr-2000-limit-solution.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "129.png"
+        }
+      ]
+    },
+    {
+      "id": "banking-custom-amount-qr",
+      "slug": "banking-custom-amount-qr",
+      "title": "सही राशि का QR कोड बनाना",
+      "shortDescription": "पैसे मंगाते समय निश्चित राशि का QR बनाएं ताकि कोई गलत रकम न भेज सके।",
+      "detailedDescription": "जब किसी से निश्चित पैसे लेने हों (जैसे ₹500 या ₹1,250), तो ऐप में अपने QR कोड के साथ पहले से रकम जोड़कर भेजें। सामने वाले को रकम भरने की जरूरत नहीं पड़ेगी और गलती की कोई गुंजाइश नहीं रहेगी।",
+      "difficulty": "Beginner",
+      "displayOrder": 4,
+      "presentationStyle": "situation-based",
+      "categoryId": "digital-banking",
+      "resources": [
+        {
+          "id": "banking-create-amount-qr",
+          "title": "निश्चित राशि (Fixed Amount) का QR कोड जनरेट करना",
+          "description": "गलत रकम ट्रांसफर रोकने के लिए अपने ऐप से तय राशि वाला QR कोड बनाकर शेयर करने की विधि।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-create-custom-amount-qr-code.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-create-custom-amount-qr-code.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "130.png"
+        }
+      ]
+    },
+    {
+      "id": "banking-cardless-atm-cash",
+      "slug": "banking-cardless-atm-cash",
+      "title": "बिना डेबिट कार्ड ATM से कैश निकालना",
+      "shortDescription": "SBI YONO Cash और UPI-ATM (ICCW) से कार्ड भूल जाने पर भी सुरक्षित नकदी पाएं।",
+      "detailedDescription": "डेबिट कार्ड घर भूल जाने या क्लोनिंग/स्किमिंग के डर से बचने के लिए बिना कार्ड ATM से पैसे निकालने के दो आधुनिक तरीके: SBI YONO Cash और राष्ट्रीय स्तर पर शुरू हुआ UPI-ATM (ICCW)।",
+      "difficulty": "Beginner",
+      "displayOrder": 5,
+      "presentationStyle": "situation-based",
+      "categoryId": "digital-banking",
+      "resources": [
+        {
+          "id": "banking-sbi-yono-cash",
+          "title": "SBI YONO Cash: बिना ATM कार्ड नकदी निकासी (भाग 1: YONO)",
+          "description": "YONO ऐप से ट्रांजेक्शन पिन बनाकर किसी भी SBI ATM से 4 घंटे के भीतर बिना कार्ड पैसे निकालना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-sbi-yono-cash-cardless-atm.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-sbi-yono-cash-cardless-atm.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "131.png"
+        },
+        {
+          "id": "banking-upi-atm-iccw",
+          "title": "UPI-ATM (ICCW): मोबाइल QR स्कैन से ATM कैश निकासी (भाग 2: UPI-ATM)",
+          "description": "बिना कार्ड किसी भी बैंक के इंटरऑपरेबल UPI-ATM से मोबाइल से QR स्कैन करके नकदी प्राप्त करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-upi-atm-iccw-cardless-cash.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-upi-atm-iccw-cardless-cash.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "132.png"
+        }
+      ]
+    },
+    {
+      "id": "banking-self-service-kiosks",
+      "slug": "banking-self-service-kiosks",
+      "title": "कैश व चेक डिपॉजिट मशीन (CDM Kiosk)",
+      "shortDescription": "बिना बैंक काउंटर की लंबी लाइन के स्वयं कैश और चेक जमा करने का तरीका।",
+      "detailedDescription": "बैंक शाखा के अंदर लंबी कतारों में खड़े होने से मुक्ति — शाखा के बाहर लगे कियोस्क से सीधे खाते में नकदी जमा करना (CDM) और चेक ड्रॉप मशीन (CTS Kiosk) का उपयोग करना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 6,
+      "presentationStyle": "situation-based",
+      "categoryId": "digital-banking",
+      "resources": [
+        {
+          "id": "banking-cdm-cash-deposit",
+          "title": "कैश डिपॉजिट मशीन (CDM) से सीधे खाते में नकदी जमा (भाग 1: कैश)",
+          "description": "शाखा में बिना कतार के CDM में अकाउंट नंबर डालकर नोट जमा करने और तुरंत रसीद पाने के चरण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-cdm-cash-deposit-kiosk-guide.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-cdm-cash-deposit-kiosk-guide.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "133.png"
+        },
+        {
+          "id": "banking-cts-cheque-deposit",
+          "title": "चेक डिपॉजिट कियोस्क (CTS Kiosk) से चेक जमा करना (भाग 2: चेक)",
+          "description": "स्वयं-सेवा मशीन में चेक स्कैन करके जमा करने और चेक की फोटो वाली रसीद प्राप्त करने का तरीका।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-cts-cheque-deposit-kiosk-guide.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-cts-cheque-deposit-kiosk-guide.png",
+          "displayOrder": 2,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "134.png"
+        }
+      ]
+    },
+    {
+      "id": "banking-atm-green-pin",
+      "slug": "banking-atm-green-pin",
+      "title": "ATM ग्रीन पिन: 2 मिनट में नया पिन बनाएं",
+      "shortDescription": "पिन भूल जाने पर या नया कार्ड आने पर शाखा जाए बिना तुरंत पिन सेट करें।",
+      "detailedDescription": "यदि आप अपने एटीएम कार्ड का 4 अंकों का पिन भूल गए हैं या नया कार्ड आया है, तो बैंक शाखा में आवेदन देने की आवश्यकता नहीं है। किसी भी नजदीकी ATM पर 2 मिनट में कागज-रहित ग्रीन पिन जनरेट करें।",
+      "difficulty": "Beginner",
+      "displayOrder": 7,
+      "presentationStyle": "situation-based",
+      "categoryId": "digital-banking",
+      "resources": [
+        {
+          "id": "banking-green-pin-generation",
+          "title": "ATM ग्रीन पिन: नया या भूला हुआ पिन तुरंत रीसेट करें",
+          "description": "बैंक शाखा जाए बिना नजदीकी ATM पर मोबाइल OTP द्वारा 2 मिनट में नया मजबूत पिन बनाने की गाइड।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/digital-banking/banking-atm-green-pin-instant-generation.png",
+          "directContentUrl": "/assets/smartclass-part2/digital-banking/banking-atm-green-pin-instant-generation.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "135.png"
+        }
+      ]
+    },
+    {
+      "id": "gmail-inbox-decluttering",
+      "categoryId": "gmail",
+      "slug": "gmail-inbox-decluttering",
+      "title": "ईमेल इनबॉक्स की सफाई व व्यवस्था",
+      "difficulty": "Beginner",
+      "presentationStyle": "situation-based",
+      "shortDescription": "रोज़ सिर्फ 5 मिनट में 4 आसान तरीकों से अनचाही ईमेल्स हटाएं, जरूरी ईमेल लेबल व स्टार करें।",
+      "detailedDescription": "इनबॉक्स में अनचाहे विज्ञापन और प्रमोशनल ईमेल्स भर जाने से जरूरी संदेश ढूँढना मुश्किल हो जाता है। रोज़ केवल 5 मिनट में 4 स्मार्ट तरीके (Unsubscribe, Labels, Star, Delete) अपनाकर आप अपने Gmail को साफ रख सकते हैं।",
+      "relatedTopicIds": [
+        "gmail-storage",
+        "gmail-inbox-categories"
+      ],
+      "resources": [
+        {
+          "id": "res-gmail-declutter-59",
+          "title": "Email को Organise करना — रोज़ 5 मिनट में साफ और व्यवस्थित इनबॉक्स",
+          "description": "4 आसान तरीके: Unsubscribe करना, Labels बनाना, Star मार्क करना और अनचाही ईमेल्स Delete करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/gmail/gmail-inbox-decluttering-clean-storage.png",
+          "directContentUrl": "/assets/smartclass-part2/gmail/gmail-inbox-decluttering-clean-storage.png",
+          "displayOrder": 1,
+          "durationOrPages": "1 सचित्र गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "isDemo": false,
+          "originalFilename": "59.png"
+        }
+      ],
+      "recommendedSequence": [
+        {
+          "stepNumber": 1,
+          "resourceId": "res-gmail-declutter-59",
+          "phaseTitle": "सचित्र गाइड",
+          "objective": "4 आसान तरीकों (Unsubscribe, Labels, Star, Delete) से अपना Gmail इनबॉक्स साफ व व्यवस्थित रखें।"
+        }
+      ],
+      "displayOrder": 37
+    },
+    {
+      "id": "gmail-account-recovery",
+      "categoryId": "gmail",
+      "slug": "gmail-account-recovery",
+      "title": "Gmail अकाउंट रिकवरी व सुरक्षा",
+      "difficulty": "Beginner",
+      "presentationStyle": "situation-based",
+      "shortDescription": "पासवर्ड भूलने पर Backup मोबाइल/ईमेल और Google के g.co/recover टूल से अपना खाता सुरक्षित वापस पाएँ।",
+      "detailedDescription": "अगर आप Gmail का पासवर्ड भूल गए हैं या लॉगिन नहीं हो रहा है, तो Forgot password? के ज़रिए Backup Mobile या Backup Email से नया पासवर्ड बना सकते हैं। और यदि बैकअप विकल्प न हों, तो g.co/recover टूल से खाता रिकवर किया जा सकता है।",
+      "relatedTopicIds": [
+        "gmail-block-spam-phishing"
+      ],
+      "resources": [
+        {
+          "id": "res-gmail-recovery-178",
+          "title": "भाग 1: Recovery Phone या Recovery Email से Gmail वापस पाना",
+          "description": "Gmail लॉगिन न होने पर \"Forgot password?\" से Backup मोबाइल (6-अंकीय SMS/Call कोड) या Backup ईमेल द्वारा नया पासवर्ड बनाना सीखें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/gmail/gmail-account-recovery-trusted-contacts-story.jpg",
+          "directContentUrl": "/assets/smartclass-part2/gmail/gmail-account-recovery-trusted-contacts-story.jpg",
+          "displayOrder": 1,
+          "durationOrPages": "कहानी व समाधान",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "isDemo": false,
+          "originalFilename": "178.jpg"
+        },
+        {
+          "id": "res-gmail-recovery-179",
+          "title": "भाग 2: g.co/recover — आधिकारिक Account Recovery Tool व सुरक्षा जाँच",
+          "description": "जब बैकअप मोबाइल/ईमेल न हो, तो g.co/recover का उपयोग, आवश्यक विवरण और रिकवर होने के बाद 2-Step Verification व डिवाइस लॉगआउट करना सीखें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/gmail/gmail-account-recovery-trusted-contacts-steps.jpg",
+          "directContentUrl": "/assets/smartclass-part2/gmail/gmail-account-recovery-trusted-contacts-steps.jpg",
+          "displayOrder": 2,
+          "durationOrPages": "एडवांस रिकवरी व सुरक्षा",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "isDemo": false,
+          "originalFilename": "179.jpg"
+        }
+      ],
+      "recommendedSequence": [
+        {
+          "stepNumber": 1,
+          "resourceId": "res-gmail-recovery-178",
+          "phaseTitle": "Backup मोबाइल/ईमेल रिकवरी",
+          "objective": "Forgot password? से Backup मोबाइल या ईमेल द्वारा पासवर्ड रीसेट करें।"
+        },
+        {
+          "stepNumber": 2,
+          "resourceId": "res-gmail-recovery-179",
+          "phaseTitle": "आधिकारिक टूल g.co/recover",
+          "objective": "बैकअप के बिना g.co/recover से खाता वापस पाएँ और 2-Step Verification व सुरक्षा जाँच करें।"
+        }
+      ],
+      "displayOrder": 38
+    },
+    {
+      "id": "mobile-smart-life-roadmap",
+      "slug": "mobile-smart-life-roadmap",
+      "title": "स्मार्ट जीवन गाइड — शुरुआत और विषय सूची",
+      "shortDescription": "वरिष्ठ नागरिकों के लिए सरल डिजिटल गाइड का परिचय, आत्मविश्वास नियम और पूरी विषय सूची।",
+      "detailedDescription": "यह 2-भाग की शुरुआत बताती है कि बिना तकनीकी डर के स्मार्टफोन को रोज़मर्रा का मददगार साथी कैसे बनाएं और आगे कौन से मुख्य विषय सीखने हैं।",
+      "difficulty": "Beginner",
+      "displayOrder": 16,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-essential-apps-glossary"
+      ],
+      "resources": [
+        {
+          "id": "mobile-smart-life-roadmap-res-1",
+          "title": "स्मार्ट जीवन की शुरुआत — परिचय पोस्टर",
+          "description": "वरिष्ठ नागरिकों के लिए स्मार्टफोन सीखने का सरल व भरोसा दिलाने वाला स्वागत गाइड।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-smart-life-welcome-overview.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-smart-life-welcome-overview.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • स्वागत पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "1.png"
+        },
+        {
+          "id": "mobile-smart-life-roadmap-res-2",
+          "title": "पूरी विषय सूची व 6 मुख्य स्तंभ",
+          "description": "WhatsApp, रोज़मर्रा की सेवाएं, Maps, फोटो, सुरक्षा और जरूरी फोन सेटिंग्स की विषय सूची।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-smart-life-table-of-contents.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-smart-life-table-of-contents.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • विषय सूची",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "2.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-essential-apps-glossary",
+      "slug": "mobile-essential-apps-glossary",
+      "title": "ज़रूरी ऐप्स और आसान डिजिटल शब्दकोश",
+      "shortDescription": "रोज़ काम आने वाले ऐप्स की पहचान और Link, OTP, Backup, PDF जैसे शब्दों का सरल अर्थ।",
+      "detailedDescription": "WhatsApp, Chrome, Maps, DigiLocker, UPI और YouTube जैसे मुख्य ऐप्स का परिचय व रोज़ आने वाले अंग्रेजी डिजिटल शब्दों का आसान हिंदी अर्थ।",
+      "difficulty": "Beginner",
+      "displayOrder": 17,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-smart-life-roadmap",
+        "mobile-self-assessment-needs"
+      ],
+      "resources": [
+        {
+          "id": "mobile-essential-apps-glossary-res-1",
+          "title": "वरिष्ठ नागरिकों के ज़रूरी डिजिटल ऐप्स",
+          "description": "संवाद, रास्ते, भुगतान, सेहत और मनोरंजन के सबसे उपयोगी ऐप्स का एक-पेज चार्ट।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-essential-apps-directory.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-essential-apps-directory.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • ऐप परिचय",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "3.png"
+        },
+        {
+          "id": "mobile-essential-apps-glossary-res-2",
+          "title": "सरल डिजिटल शब्दकोश",
+          "description": "Link, OTP, App, Cache, Backup, Wi-Fi और PDF जैसे तकनीकी शब्दों की आसान परिभाषा।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-digital-glossary-plain-hindi.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-digital-glossary-plain-hindi.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • शब्दकोश",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "5.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-self-assessment-needs",
+      "slug": "mobile-self-assessment-needs",
+      "title": "मेरी डिजिटल ज़रूरत — स्व-जाँच वर्कशीट",
+      "shortDescription": "अपनी डिजिटल आवश्यकताओं व 20 बुनियादी क्षमताओं की स्व-जाँच करें (A4 प्रिंट योग्य शीट)।",
+      "detailedDescription": "ये दोनों प्रिंट करने योग्य अभ्यास वर्कशीट आपकी वर्तमान जानकारी को परखने और पहले सीखने योग्य विषय चुनने में मदद करती हैं।",
+      "difficulty": "Beginner",
+      "displayOrder": 18,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-essential-apps-glossary",
+        "mobile-everyday-faq-basics"
+      ],
+      "resources": [
+        {
+          "id": "mobile-self-assessment-needs-res-1",
+          "title": "मेरी डिजिटल ज़रूरत जांच शीट",
+          "description": "प्रिंटेबल अभ्यास शीट — परिवार, बैंकिंग, सेवाएं व सुरक्षा से जुड़ी अपनी मुख्य जरूरतें चिह्नित करें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-need-diagnosis-self-check.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-need-diagnosis-self-check.png",
+          "displayOrder": 1,
+          "durationOrPages": "प्रिंटेबल शीट 1",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "12.png"
+        },
+        {
+          "id": "mobile-self-assessment-needs-res-2",
+          "title": "20 दैनिक डिजिटल क्षमताओं की चेकलिस्ट",
+          "description": "प्रिंटेबल स्व-जाँच शीट — 20 आम मोबाइल कौशलों पर \"आता है / सीखना है\" लिखकर अभ्यास की योजना बनाएं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-20-point-capability-checklist.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-20-point-capability-checklist.png",
+          "displayOrder": 2,
+          "durationOrPages": "प्रिंटेबल शीट 2",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "13.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-everyday-faq-basics",
+      "slug": "mobile-everyday-faq-basics",
+      "title": "फोन से जुड़े रोज़मर्रा के 10 आसान सवाल",
+      "shortDescription": "फॉन्ट छोटा दिखने, आवाज़ कम होने, फोन अटकने व सामान्य उलझनों के तुरंत जवाब।",
+      "detailedDescription": "फोन चलाते समय सामने आने वाले 10 सबसे आम रोज़मर्रा के सवालों और उनकी तुरंत ठीक होने वाली सेटिंग्स का संदर्भ पोस्टर।",
+      "difficulty": "Beginner",
+      "displayOrder": 19,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-self-assessment-needs",
+        "mobile-20-daily-basics"
+      ],
+      "resources": [
+        {
+          "id": "mobile-everyday-faq-basics-res-1",
+          "title": "फोन व सामान्य उपयोग FAQ",
+          "description": "छोटे अक्षर बड़े करना, फोन रीस्टार्ट करना और आम सेटिंग उलझनों के 10 त्वरित हल।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-faq-everyday-troubleshooting.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-faq-everyday-troubleshooting.png",
+          "displayOrder": 1,
+          "durationOrPages": "FAQ संदर्भ पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "6.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-20-daily-basics",
+      "slug": "mobile-20-daily-basics",
+      "title": "स्मार्टफोन के 20 सबसे ज़रूरी बेसिक नियंत्रण",
+      "shortDescription": "ऊपर स्वाइप Quick Settings, टॉर्च, वॉल्यूम, स्क्रीन रोटेशन और लॉक के 20 बुनियादी बटन।",
+      "detailedDescription": "दो भागों में फोन के 20 सबसे जरूरी दैनिक बटन: Wi-Fi, डेटा, ब्राइटनेस, टॉर्च, स्क्रीन रोटेशन, साइलेंट/रिंग और सुरक्षित स्क्रीन लॉक।",
+      "difficulty": "Beginner",
+      "displayOrder": 20,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-everyday-faq-basics",
+        "mobile-smart-display-gestures"
+      ],
+      "resources": [
+        {
+          "id": "mobile-20-daily-basics-res-1",
+          "title": "पहली 10 ज़रूरी मोबाइल बेसिक बातें — भाग 1",
+          "description": "Quick Settings पैनल, टॉर्च, वॉल्यूम, Wi-Fi, ब्राइटनेस और स्क्रीन रोटेशन नियंत्रण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-basics-first-10-essentials-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-basics-first-10-essentials-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • बेसिक 1–10",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "16.png"
+        },
+        {
+          "id": "mobile-20-daily-basics-res-2",
+          "title": "अगली 10 ज़रूरी मोबाइल बेसिक बातें — भाग 2",
+          "description": "स्क्रीन लॉक, नोटिफिकेशन पैनल, बैक बटन, रीस्टार्ट और डेटा-बैटरी स्विच।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-basics-next-10-controls-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-basics-next-10-controls-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • बेसिक 11–20",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "17.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-smart-display-gestures",
+      "slug": "mobile-smart-display-gestures",
+      "title": "स्मार्ट डिस्प्ले और आसान जेस्चर सेटिंग्स",
+      "shortDescription": "Eye Comfort, स्क्रीन टाइमआउट, Double Tap व Raise to Wake जैसी सुविधाजनक सेटिंग्स।",
+      "detailedDescription": "आंखों के आराम के लिए Display सेटिंग्स, स्क्रीन जल्दी बंद न होने देने वाला Screen Timeout और फोन ब्रांड के अनुसार उपलब्ध स्मार्ट जेस्चर सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 21,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-20-daily-basics",
+        "mobile-digital-wellbeing"
+      ],
+      "resources": [
+        {
+          "id": "mobile-smart-display-gestures-res-1",
+          "title": "10 मददगार स्मार्ट एडवांस सेटिंग्स",
+          "description": "ऑटो-ब्राइटनेस, डार्क मोड, फोंट आकार और फोन को आरामदायक बनाने वाले प्रमुख विकल्प।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-10-helpful-advanced-settings.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-10-helpful-advanced-settings.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • स्मार्ट सेटिंग्स",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "18.png"
+        },
+        {
+          "id": "mobile-smart-display-gestures-res-2",
+          "title": "डिस्प्ले, Eye Comfort व जेस्चर सेटिंग गाइड",
+          "description": "Screen Timeout, Double Tap to Wake और आंखों की सुरक्षा वाले डिस्प्ले नियंत्रण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-gesture-display-settings-guide.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-gesture-display-settings-guide.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • डिस्प्ले व जेस्चर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "19.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-digital-wellbeing",
+      "slug": "mobile-digital-wellbeing",
+      "title": "डिजिटल संतुलन: स्क्रीन समय देखें और विजेट लगाएं",
+      "shortDescription": "Digital Wellbeing डैशबोर्ड, होम स्क्रीन पर 2x2 विजेट सेटअप और App Timer लगाना।",
+      "detailedDescription": "फोन पर बीतने वाले समय की सही जानकारी देखना, होम स्क्रीन पर 2x2 Screen Time विजेट लगाना और YouTube/सोशल ऐप्स पर समय सीमा (Timer) सेट करना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 22,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-smart-display-gestures",
+        "mobile-whatsapp-daily-essentials"
+      ],
+      "resources": [
+        {
+          "id": "mobile-digital-wellbeing-res-1",
+          "title": "स्क्रीन समय की हकीकत और डिजिटल संतुलन",
+          "description": "कहानी द्वारा समझें कि दिनभर में किन ऐप्स पर कितना समय खर्च होता है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-wellbeing-screen-time-story-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-wellbeing-screen-time-story-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • परिचय व कहानी",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "26.png"
+        },
+        {
+          "id": "mobile-digital-wellbeing-res-2",
+          "title": "होम स्क्रीन पर Digital Wellbeing 2x2 विजेट",
+          "description": "Settings डैशबोर्ड व होम स्क्रीन पर स्क्रीन-टाइम 2x2 विजेट जोड़ने के कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-wellbeing-widget-dashboard-setup-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-wellbeing-widget-dashboard-setup-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • विजेट सेटअप",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "27.png"
+        },
+        {
+          "id": "mobile-digital-wellbeing-res-3",
+          "title": "Dashboard देखना और App Timer सेट करना",
+          "description": "ऐप का दैनिक समय सीमित करने (App Timer) और Bedtime विकल्प का चरण-दर-चरण उपयोग।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-wellbeing-dashboard-timers-guide-part3.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-wellbeing-dashboard-timers-guide-part3.png",
+          "displayOrder": 3,
+          "durationOrPages": "भाग 3 • डैशबोर्ड व टाइमर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "28.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-whatsapp-daily-essentials",
+      "slug": "mobile-whatsapp-daily-essentials",
+      "title": "WhatsApp के 10 रोज़मर्रा के उपयोगी फीचर्स",
+      "shortDescription": "चैट Pin, Starred मैसेज, HD फोटो, Live Location और WhatsApp के 10 आम सवाल।",
+      "detailedDescription": "WhatsApp को रोज़मर्रा के लिए ज्यादा व्यवस्थित व आसान बनाने वाले 10 उपयोगी फीचर्स और बार-बार पूछे जाने वाले सवालों का समाधान।",
+      "difficulty": "Beginner",
+      "displayOrder": 23,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-digital-wellbeing",
+        "mobile-whatsapp-status-sharing"
+      ],
+      "resources": [
+        {
+          "id": "mobile-whatsapp-daily-essentials-res-1",
+          "title": "WhatsApp रोज़मर्रा के आम सवाल — FAQ",
+          "description": "फोटो न खुलने, चैट ढूंढने, ग्रुप साइलेंट करने और आवाज़ भेजने के आम सवाल।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-faq-whatsapp-daily-basics.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-faq-whatsapp-daily-basics.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • WhatsApp FAQ",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "7.png"
+        },
+        {
+          "id": "mobile-whatsapp-daily-essentials-res-2",
+          "title": "WhatsApp के 10 सबसे काम के फीचर्स",
+          "description": "Chat Pin, Star message, HD फोटो, डॉक्यूमेंट भेजना और Live Location की सचित्र सूची।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-10-essential-features.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-10-essential-features.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • 10 मुख्य फीचर्स",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "94.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-whatsapp-status-sharing",
+      "slug": "mobile-whatsapp-status-sharing",
+      "title": "WhatsApp Status को रिशेयर करने योग्य बनाना",
+      "shortDescription": "जरूरत होने पर परिचितों को अपना Status आगे शेयर (Reshare) करने की अनुमति सेट करना।",
+      "detailedDescription": "खास पारिवारिक या सामुदायिक सूचना के लिए Status बनाते समय \"Share my status updates / Allow resharing\" विकल्प और Privacy सेटिंग समझें।",
+      "difficulty": "Beginner",
+      "displayOrder": 24,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-whatsapp-daily-essentials",
+        "mobile-whatsapp-voice-transcripts"
+      ],
+      "resources": [
+        {
+          "id": "mobile-whatsapp-status-sharing-res-1",
+          "title": "Status रिशेयर क्यों जरूरी होता है — कहानी",
+          "description": "जब परिचित आपकी जानकारी को आगे साझा करना चाहें, तब क्या अड़चन आती है कहानी।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-status-reshare-story-day92.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-status-reshare-story-day92.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • कहानी",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "95.png"
+        },
+        {
+          "id": "mobile-whatsapp-status-sharing-res-2",
+          "title": "Status Reshare अनुमति चालू करने के कदम",
+          "description": "Status डालते समय Privacy / Reshare सेटिंग चालू या बंद करने का चरण-दर-चरण तरीका।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-status-reshare-steps-day92.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-status-reshare-steps-day92.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • कदम-दर-कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "96.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-whatsapp-voice-transcripts",
+      "slug": "mobile-whatsapp-voice-transcripts",
+      "title": "WhatsApp वॉइस मैसेज को पढ़कर समझना (Transcripts)",
+      "shortDescription": "भीड़ या शांत जगह में बिना स्पीकर पर सुने वॉइस नोट को टेक्स्ट के रूप में पढ़ना।",
+      "detailedDescription": "WhatsApp के Voice Message Transcripts विकल्प को चालू करना और समर्थित भाषा व डिवाइस पर ऑडियो मैसेज को पढ़कर समझना।",
+      "difficulty": "Beginner",
+      "displayOrder": 25,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-whatsapp-status-sharing",
+        "mobile-whatsapp-storage-cleanup"
+      ],
+      "resources": [
+        {
+          "id": "mobile-whatsapp-voice-transcripts-res-1",
+          "title": "WhatsApp Voice Message Transcripts गाइड",
+          "description": "ऑडियो संदेश के नीचे लिखा हुआ पाठ (Transcript) देखने की सेटिंग व समर्थित सीमाएं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-voice-to-text-transcripts.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-voice-to-text-transcripts.png",
+          "displayOrder": 1,
+          "durationOrPages": "सचित्र टिप",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "97.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-whatsapp-storage-cleanup",
+      "slug": "mobile-whatsapp-storage-cleanup",
+      "title": "WhatsApp स्टोरेज सफाई: अनावश्यक फाइलें हटाना",
+      "shortDescription": "Manage Storage टूल से पुरानी भारी वीडियो व बार-बार फॉरवर्ड हुई फाइलें सुरक्षित साफ करना।",
+      "detailedDescription": "जरूरी पारिवारिक यादें खोए बिना केवल बड़ी और बेकार फॉरवर्ड फाइलें हटाकर फोन की मेमोरी खाली करने का आसान तरीका।",
+      "difficulty": "Beginner",
+      "displayOrder": 26,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-whatsapp-voice-transcripts",
+        "mobile-sms-header-safety"
+      ],
+      "resources": [
+        {
+          "id": "mobile-whatsapp-storage-cleanup-res-1",
+          "title": "WhatsApp Manage Storage सफाई गाइड",
+          "description": "5 MB से बड़ी फाइलें व फॉरवर्डेड वीडियो छांटकर सुरक्षित डिलीट करने के कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-manage-storage-cleanup.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-whatsapp-manage-storage-cleanup.png",
+          "displayOrder": 1,
+          "durationOrPages": "स्टोरेज गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "99.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-sms-header-safety",
+      "slug": "mobile-sms-header-safety",
+      "title": "SMS की सही पहचान और अनचाहे संदेश हटाना",
+      "shortDescription": "बैंक/सरकारी SMS के -S/-G/-T/-P कोड पहचानना और Swipe सेटिंग से इनबॉक्स साफ रखना।",
+      "detailedDescription": "TRAI के हेडर कोड की पहचान, संदिग्ध लिंक वाले फर्जी SMS से बचाव और Google Messages ऐप में स्वाइप से कचरा हटाना।",
+      "difficulty": "Beginner",
+      "displayOrder": 27,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-whatsapp-storage-cleanup",
+        "mobile-bluetooth-speaker-pairing"
+      ],
+      "resources": [
+        {
+          "id": "mobile-sms-header-safety-res-1",
+          "title": "SMS हेडर कोड व Swipe सफाई",
+          "description": "संदेश हेडर (-S, -G, -T, -P) की समझ और Messages ऐप में एक स्वाइप सफाई।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-sms-headers-swipe-hygiene-day52.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-sms-headers-swipe-hygiene-day52.png",
+          "displayOrder": 1,
+          "durationOrPages": "SMS गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "60.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-bluetooth-speaker-pairing",
+      "slug": "mobile-bluetooth-speaker-pairing",
+      "title": "ब्लूटूथ और बड़े स्पीकर से फोन जोड़ना",
+      "shortDescription": "पहली बार Bluetooth स्पीकर पेयर करना और बड़े होम स्पीकर (Bluetooth/AUX) से जोड़ना।",
+      "detailedDescription": "छोटे वायरलेस स्पीकर या बड़े होम थिएटर से भजन, संगीत और कक्षा की स्पष्ट आवाज़ के लिए Bluetooth पेयरिंग व AUX केबल विकल्प सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 28,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-sms-header-safety",
+        "mobile-hotspot-setup-guide"
+      ],
+      "resources": [
+        {
+          "id": "mobile-bluetooth-speaker-pairing-res-1",
+          "title": "ब्लूटूथ स्पीकर पेयर करने के आसान चरण",
+          "description": "फोन व स्पीकर का ब्लूटूथ ऑन करके Pair new device से जोड़ने की विधि (चरण क्रम पाठ में स्पष्ट है)।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-bluetooth-pairing-simple-steps.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-bluetooth-pairing-simple-steps.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • Bluetooth पेयरिंग",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "23.png"
+        },
+        {
+          "id": "mobile-bluetooth-speaker-pairing-res-2",
+          "title": "बड़े होम स्पीकर से जोड़ना: Bluetooth व तार",
+          "description": "पार्टी या होम स्पीकर को वायरलेस या 3.5mm AUX तार से जोड़ने के व्यावहारिक तरीके।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-connect-large-speaker-bluetooth-cables.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-connect-large-speaker-bluetooth-cables.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • बड़े स्पीकर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "24.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-hotspot-setup-guide",
+      "slug": "mobile-hotspot-setup-guide",
+      "title": "Mobile Hotspot: दूसरे डिवाइस पर इंटरनेट चलाना",
+      "shortDescription": "Wi-Fi बंद होने पर फोन में Hotspot चालू करके लैपटॉप या दूसरे फोन से जोड़ने का पूरा तरीका।",
+      "detailedDescription": "चार भागों में Hotspot सेटअप की कहानी, विकल्पों का चुनाव, फोन में पासवर्ड व Hotspot सेटिंग और लैपटॉप को सुरक्षित Wi-Fi से जोड़ना।",
+      "difficulty": "Intermediate",
+      "displayOrder": 29,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-bluetooth-speaker-pairing",
+        "mobile-hotspot-safety-reference"
+      ],
+      "resources": [
+        {
+          "id": "mobile-hotspot-setup-guide-res-1",
+          "title": "Wi-Fi बंद हो जाए तो क्या करें — कहानी",
+          "description": "भाग 1: जरूरत की स्थिति समझें जब लैपटॉप या दूसरे फोन को तुरंत इंटरनेट चाहिए।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-wifi-down-story-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-wifi-down-story-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • परिस्थिति",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "49.png"
+        },
+        {
+          "id": "mobile-hotspot-setup-guide-res-2",
+          "title": "Hotspot विकल्प की सही समझ",
+          "description": "भाग 2: मोबाइल डेटा से सुरक्षित Hotspot बनाना कब सही विकल्प है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-options-choice-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-options-choice-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • सही विकल्प",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "50.png"
+        },
+        {
+          "id": "mobile-hotspot-setup-guide-res-3",
+          "title": "फोन में Personal Hotspot चालू करना",
+          "description": "भाग 3: नाम, सुरक्षित पासवर्ड सेट करना और Hotspot बटन ऑन करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-phone-setup-steps-part3.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-phone-setup-steps-part3.png",
+          "displayOrder": 3,
+          "durationOrPages": "भाग 3 • फोन सेटअप",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "51.png"
+        },
+        {
+          "id": "mobile-hotspot-setup-guide-res-4",
+          "title": "लैपटॉप या दूसरे फोन को Hotspot से जोड़ना",
+          "description": "भाग 4: Wi-Fi सूची में नाम चुनकर पासवर्ड डालना व कनेक्शन जांचना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-laptop-connect-steps-part4.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-laptop-connect-steps-part4.png",
+          "displayOrder": 4,
+          "durationOrPages": "भाग 4 • डिवाइस जोड़ें",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "52.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-hotspot-safety-reference",
+      "slug": "mobile-hotspot-safety-reference",
+      "title": "Hotspot सुरक्षा नियम और क्विक संदर्भ कार्ड",
+      "shortDescription": "मजबूत पासवर्ड, डेटा लिमिट, मुख्य सार और वन-पेज संदर्भ शीट।",
+      "detailedDescription": "Hotspot उपयोग के बाद तुरंत बंद करने, डेटा सीमा लगाने, सुरक्षित पासवर्ड रखने के नियम और त्वरित रिवीजन चार्ट।",
+      "difficulty": "Intermediate",
+      "displayOrder": 30,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-hotspot-setup-guide",
+        "mobile-internet-google-faq"
+      ],
+      "resources": [
+        {
+          "id": "mobile-hotspot-safety-reference-res-1",
+          "title": "Hotspot सुरक्षा और डेटा बचाने के नियम",
+          "description": "भाग 5: WPA2 पासवर्ड, डेटा लिमिट और काम खत्म होते ही Hotspot बंद करने की आदत।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-security-data-rules-part5.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-security-data-rules-part5.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 5 • सुरक्षा नियम",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "53.png"
+        },
+        {
+          "id": "mobile-hotspot-safety-reference-res-2",
+          "title": "Hotspot अध्याय का मुख्य सार",
+          "description": "भाग 6: पूरी प्रक्रिया का संक्षिप्त सारांश व दैनिक उपयोग के प्रमुख सबक।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-summary-milestone-part6.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-summary-milestone-part6.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 6 • मुख्य सार",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "54.png"
+        },
+        {
+          "id": "mobile-hotspot-safety-reference-res-3",
+          "title": "Hotspot 1-पेज संपूर्ण संदर्भ कार्ड",
+          "description": "भाग 7: फोन से लैपटॉप जोड़ने और सुरक्षित रखने का संपूर्ण रेफरेंस चार्ट।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-complete-reference-sheet-part7.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-hotspot-complete-reference-sheet-part7.png",
+          "displayOrder": 3,
+          "durationOrPages": "भाग 7 • संदर्भ शीट",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "55.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-internet-google-faq",
+      "slug": "mobile-internet-google-faq",
+      "title": "इंटरनेट, Google और वेबसाइट के आम सवाल",
+      "shortDescription": "ब्राउज़र क्या है, बुकमार्क कैसे बनाएं और संदिग्ध पॉप-अप बंद करने के 10 मूल सवाल।",
+      "detailedDescription": "इंटरनेट चलाते समय सुरक्षित वेबसाइट पहचानने, जरूरी पतों को Bookmark करने और फर्जी इनाम पॉप-अप से तुरंत बाहर निकलने का FAQ चार्ट।",
+      "difficulty": "Beginner",
+      "displayOrder": 31,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-hotspot-safety-reference",
+        "mobile-google-vs-chrome-basics"
+      ],
+      "resources": [
+        {
+          "id": "mobile-internet-google-faq-res-1",
+          "title": "इंटरनेट व वेबसाइट सुरक्षा — FAQ",
+          "description": "Google सर्च, सुरक्षित पोर्टल और अनचाहे पॉप-अप से बचाव के 10 आसान उत्तर।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-faq-internet-google-websites.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-faq-internet-google-websites.png",
+          "displayOrder": 1,
+          "durationOrPages": "FAQ पोस्टर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "9.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-google-vs-chrome-basics",
+      "slug": "mobile-google-vs-chrome-basics",
+      "title": "Google बनाम Chrome: अंतर व ब्राउज़र बनाम सर्च इंजन",
+      "shortDescription": "Search Engine (Google/Bing) और Browser (Chrome/Edge/Firefox) का असली अंतर समझें।",
+      "detailedDescription": "तीन दृश्य कार्ड (#41 चौकोर, #42 तुलना, #47 सर्च इंजन बनाम ब्राउज़र चार्ट) से समझें कि वेबसाइट खोलने के लिए ब्राउज़र क्यों जरूरी है।",
+      "difficulty": "Beginner",
+      "displayOrder": 32,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-internet-google-faq",
+        "mobile-google-vs-chrome-practice"
+      ],
+      "resources": [
+        {
+          "id": "mobile-google-vs-chrome-basics-res-1",
+          "title": "अक्सर उठने वाला सवाल: Google या Chrome?",
+          "description": "दोनों आइकन दिखने में मिलते-जुलते पर काम में कैसे अलग हैं — प्रारंभिक प्रश्न कार्ड।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-question-card.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-question-card.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • प्रश्न कार्ड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "41.png"
+        },
+        {
+          "id": "mobile-google-vs-chrome-basics-res-2",
+          "title": "सर्च इंजन बनाम वेब ब्राउज़र का सरल अंतर",
+          "description": "गाड़ी (Browser) बनाम गाइड (Search Engine) की तुलना से पूरा फर्क समझें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-search-vs-browser.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-search-vs-browser.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • मुख्य अंतर",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "42.png"
+        },
+        {
+          "id": "mobile-google-vs-chrome-basics-res-3",
+          "title": "प्रमुख सर्च इंजन और वेब ब्राउज़र तुलना चार्ट",
+          "description": "Google, Bing, DuckDuckGo (Search Engines) व Chrome, Edge, Firefox, Brave (Browsers) चार्ट।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-search-engines-vs-browsers-comparison.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-search-engines-vs-browsers-comparison.png",
+          "displayOrder": 3,
+          "durationOrPages": "भाग 3 • तुलना चार्ट",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "47.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-google-vs-chrome-practice",
+      "slug": "mobile-google-vs-chrome-practice",
+      "title": "असली अभ्यास: पोर्टल, मौसम व 4-स्टेप डेमो",
+      "shortDescription": "कुरुक्षेत्र पोर्टल, मौसम खोज और ब्राउज़र में एक साथ कई टैब (Tabs) संभालने का अभ्यास।",
+      "detailedDescription": "वास्तविक उदाहरणों में देखें कि सरकारी फॉर्म व मल्टी-टैब काम के लिए ब्राउज़र क्यों सुरक्षित है, और झटपट जवाब के लिए सर्च बार कब काफी है।",
+      "difficulty": "Beginner",
+      "displayOrder": 33,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-google-vs-chrome-basics",
+        "mobile-always-chrome-golden-rule"
+      ],
+      "resources": [
+        {
+          "id": "mobile-google-vs-chrome-practice-res-1",
+          "title": "सरकारी/सिटी पोर्टल उदाहरण: कुरुक्षेत्र पोर्टल",
+          "description": "सरकारी वेबसाइट पर काम करते समय Chrome/ब्राउज़र में पेज व डाउनलोड कैसे सुरक्षित रहते हैं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-kurukshetra-portal.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-kurukshetra-portal.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • पोर्टल उदाहरण",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "43.png"
+        },
+        {
+          "id": "mobile-google-vs-chrome-practice-res-2",
+          "title": "मौसम जांच उदाहरण: त्वरित सर्च बनाम ब्राउज़र",
+          "description": "अल्प जानकारी (मौसम/समय) के लिए Google सर्च और विस्तृत पढ़ने के लिए ब्राउज़र।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-weather-practice.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-weather-practice.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • मौसम अभ्यास",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "44.png"
+        },
+        {
+          "id": "mobile-google-vs-chrome-practice-res-3",
+          "title": "4-चरणीय डेमो: मल्टी-टैब ब्राउज़िंग का कमाल",
+          "description": "बिना पुराना पेज खोए दूसरी टैब खोलने व वापस लौटने का लाइव 4-स्टेप प्रदर्शन।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-4way-demo.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-4way-demo.png",
+          "displayOrder": 3,
+          "durationOrPages": "भाग 3 • 4-स्टेप डेमो",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "48.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-always-chrome-golden-rule",
+      "slug": "mobile-always-chrome-golden-rule",
+      "title": "गोल्डन रूल: ब्राउज़र कब और क्यों बेहतर है",
+      "shortDescription": "फॉर्म व पोर्टल के लिए पूरा ब्राउज़र (Chrome/Edge/Firefox) चुनने का आसान नियम।",
+      "detailedDescription": "निर्णय सार व त्वरित मैट्रिक्स चार्ट जिसमें समझाया गया है कि गंभीर काम, PDF व बुकमार्क के लिए ब्राउज़र ऐप ही क्यों चुनना चाहिए।",
+      "difficulty": "Beginner",
+      "displayOrder": 34,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-google-vs-chrome-practice",
+        "mobile-google-lens-visual-search"
+      ],
+      "resources": [
+        {
+          "id": "mobile-always-chrome-golden-rule-res-1",
+          "title": "गोल्डन रूल पोस्टर: Chrome / ब्राउज़र कब खोलें",
+          "description": "दैनिक कार्यों में सही ऐप चुनने का सरल निष्कर्ष (Chrome व अन्य मान्य ब्राउज़र सहित)।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-golden-rule.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-golden-rule.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • गोल्डन रूल",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "45.png"
+        },
+        {
+          "id": "mobile-always-chrome-golden-rule-res-2",
+          "title": "20-सेकंड निर्णय मैट्रिक्स: Google या Browser?",
+          "description": "काम के प्रकार के अनुसार तुरंत सही आइकन चुनने की अंतिम सारांश तालिका।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-conclusion-matrix.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-vs-chrome-conclusion-matrix.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • निर्णय चार्ट",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "46.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-google-lens-visual-search",
+      "slug": "mobile-google-lens-visual-search",
+      "title": "Google Lens: कैमरे से पहचान, अनुवाद और खोज",
+      "shortDescription": "बिना टाइप किए अंग्रेजी बोर्ड का हिंदी अनुवाद, पौधे/दवाई पहचान व टेक्स्ट कॉपी।",
+      "detailedDescription": "तीन भागों में जानें Google Lens से फोटो के जरिए जानकारी खोजने, अंग्रेजी लिखावट को सीधे हिंदी में पढ़ने और फोन में Lens का आइकन पहचानने का तरीका।",
+      "difficulty": "Beginner",
+      "displayOrder": 35,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-always-chrome-golden-rule",
+        "mobile-document-scanning-pdf"
+      ],
+      "resources": [
+        {
+          "id": "mobile-google-lens-visual-search-res-1",
+          "title": "Google Lens क्या है — कहानी व परिचय",
+          "description": "भाग 1: जब नाम टाइप करना मुश्किल हो, तब कैमरा कैसे मदद करता है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-lens-story-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-lens-story-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • परिचय",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "20.png"
+        },
+        {
+          "id": "mobile-google-lens-visual-search-res-2",
+          "title": "फोन में Google Lens कहाँ मिलता है",
+          "description": "भाग 2: Google सर्च बार, Chrome व Google Photos में कैमरा आइकन की पहचान।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-lens-where-to-find-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-lens-where-to-find-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • कहाँ खोजें",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "21.png"
+        },
+        {
+          "id": "mobile-google-lens-visual-search-res-3",
+          "title": "Google Lens उपयोग के 3 आसान कदम",
+          "description": "भाग 3: Translate, Text व Search मोड का चरण-दर-चरण व्यावहारिक प्रयोग।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-google-lens-how-to-use-part3.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-google-lens-how-to-use-part3.png",
+          "displayOrder": 3,
+          "durationOrPages": "भाग 3 • इस्तेमाल कैसे करें",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "22.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-document-scanning-pdf",
+      "slug": "mobile-document-scanning-pdf",
+      "title": "कागज़ स्कैन करके साफ PDF बनाना और भेजना",
+      "shortDescription": "Google Drive व WhatsApp के इन-बिल्ट विकल्प से बिना थर्ड-पार्टी स्कैनर साफ PDF बनाना।",
+      "detailedDescription": "बाहरी असुरक्षित स्कैनर ऐप्स की जगह फोन में पहले से मौजूद Google Drive Scan व WhatsApp विकल्प से सीधा, साफ व क्रॉप PDF तैयार करें।",
+      "difficulty": "Beginner",
+      "displayOrder": 36,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-google-lens-visual-search",
+        "mobile-scan-qr-same-phone"
+      ],
+      "resources": [
+        {
+          "id": "mobile-document-scanning-pdf-res-1",
+          "title": "कागज़ स्कैन करके PDF बनाना — WhatsApp & Drive",
+          "description": "बिना किसी नए ऐप के साफ-सुथरा PDF दस्तावेज़ बनाकर साझा करने का सुरक्षित तरीका।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-document-scan-whatsapp-drive-pdf.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-document-scan-whatsapp-drive-pdf.png",
+          "displayOrder": 1,
+          "durationOrPages": "दस्तावेज़ गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "98.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-scan-qr-same-phone",
+      "slug": "mobile-scan-qr-same-phone",
+      "title": "एक ही फोन में आई फोटो से QR स्कैन कैसे करें",
+      "shortDescription": "WhatsApp पर आए QR फोटो को Gallery से ही स्कैन करने का तरीका।",
+      "detailedDescription": "जब कोई परिचित या संस्थान WhatsApp पर QR भेजे और आपके पास दूसरा फोन न हो, तो फोटो को Gallery से UPI ऐप या Google Lens में पढ़ना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 37,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-document-scanning-pdf",
+        "mobile-handwriting-ocr-copy"
+      ],
+      "resources": [
+        {
+          "id": "mobile-scan-qr-same-phone-res-1",
+          "title": "एक ही फोन से QR कैसे स्कैन करें — कहानी",
+          "description": "भाग 1: फोन में आई QR तस्वीर को स्कैन करने की आम उलझन व Day 93 कहानी।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-qr-photo-same-phone-story-day93.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-qr-photo-same-phone-story-day93.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • कहानी",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "117.png"
+        },
+        {
+          "id": "mobile-scan-qr-same-phone-res-2",
+          "title": "Gallery से QR फोटो स्कैन करने के कदम",
+          "description": "भाग 2: \"Scan from Gallery\" व Google Lens तरीका (₹2,000 गैलरी UPI सीमा सहित)।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-qr-photo-same-phone-steps-day93.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-qr-photo-same-phone-steps-day93.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • आसान कदम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "118.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-handwriting-ocr-copy",
+      "slug": "mobile-handwriting-ocr-copy",
+      "title": "हाथ से लिखे नोट्स को टेक्स्ट में बदलना (OCR)",
+      "shortDescription": "डायरी या रजिस्टर की साफ लिखावट को Google Lens से डिजिटल टेक्स्ट में कॉपी करना।",
+      "detailedDescription": "कागज़ पर हाथ से लिखे नोट्स, पता या सूची को बिना दोबारा टाइप किए Google Lens (Copy Text) से WhatsApp/Notes में बदलने की विधि।",
+      "difficulty": "Intermediate",
+      "displayOrder": 38,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-scan-qr-same-phone",
+        "mobile-smart-screenshots"
+      ],
+      "resources": [
+        {
+          "id": "mobile-handwriting-ocr-copy-res-1",
+          "title": "हाथ की लिखावट से टेक्स्ट कॉपी (OCR)",
+          "description": "रजिस्टर/डायरी की फोटो से टेक्स्ट चुनकर सीधे मोबाइल में पेस्ट करने के सरल चरण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-handwritten-notes-ocr-copy-day48.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-handwritten-notes-ocr-copy-day48.png",
+          "displayOrder": 1,
+          "durationOrPages": "OCR गाइड",
+          "difficulty": "Intermediate",
+          "status": "Published",
+          "originalFilename": "125.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-smart-screenshots",
+      "slug": "mobile-smart-screenshots",
+      "title": "स्क्रीनशॉट लेने के 4 सबसे आसान तरीके",
+      "shortDescription": "रसीद, टिकट या संदेश की तस्वीर सेव करने के 4 तरीके।",
+      "detailedDescription": "बटन, 3-उंगली स्वाइप, Quick Settings व वॉइस कमांड द्वारा बिना कठिनाई स्क्रीनशॉट खींचकर जरूरी सबूत व जानकारी संभालना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 39,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-handwriting-ocr-copy",
+        "mobile-youtube-audio-track"
+      ],
+      "resources": [
+        {
+          "id": "mobile-smart-screenshots-res-1",
+          "title": "स्क्रीनशॉट लेने में कठिनाई — कहानी",
+          "description": "भाग 1: छोटे बटन दबाने में दिक्कत होने पर आसान विकल्पों की जरूरत क्यों पड़ती है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-screenshot-struggle-story-day72.webp",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-screenshot-struggle-story-day72.webp",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • कहानी",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "54.webp"
+        },
+        {
+          "id": "mobile-smart-screenshots-res-2",
+          "title": "स्क्रीनशॉट लेने के 4 आसान तरीके",
+          "description": "भाग 2: Power+Volume, 3-Finger Swipe, शॉर्टकट टाइल व वॉइस कमांड का सचित्र चार्ट।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-screenshot-4-easy-methods-day72.webp",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-screenshot-4-easy-methods-day72.webp",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • 4 तरीके",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "54c.webp"
+        }
+      ]
+    },
+    {
+      "id": "mobile-youtube-audio-track",
+      "slug": "mobile-youtube-audio-track",
+      "title": "YouTube वीडियो की भाषा बदलना (Audio Track)",
+      "shortDescription": "समर्थित YouTube वीडियो में Settings से Audio Track बदलकर हिंदी आवाज़ सुनना।",
+      "detailedDescription": "जब कोई उपयोगी वीडियो अंग्रेजी या दूसरी भाषा में हो, तो YouTube की Settings (Gear) -> Audio Track (जहाँ उपलब्ध हो) या Captions विकल्प का उपयोग करें।",
+      "difficulty": "Beginner",
+      "displayOrder": 40,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-smart-screenshots",
+        "mobile-voice-assistant-match"
+      ],
+      "resources": [
+        {
+          "id": "mobile-youtube-audio-track-res-1",
+          "title": "YouTube वीडियो का Audio Track बदलना",
+          "description": "समर्थित मल्टी-ऑडियो वीडियो पर Gear (⚙️) आइकन से हिंदी भाषा चुनने का चरणबद्ध चार्ट।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-youtube-audio-track-hindi-tip68.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-youtube-audio-track-hindi-tip68.png",
+          "displayOrder": 1,
+          "durationOrPages": "YouTube गाइड",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "70.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-voice-assistant-match",
+      "slug": "mobile-voice-assistant-match",
+      "title": "Hey Google Voice Match: बोलकर फोन चलाना",
+      "shortDescription": "टाइपिंग के बिना अलार्म, कॉल व जानकारी पूछने के लिए अपनी आवाज़ पहचान सेट करना।",
+      "detailedDescription": "Google ऐप की Settings में Hey Google और Voice Match सेट करना ताकि जरूरत के समय आप सिर्फ बोलकर सहायक काम करवा सकें।",
+      "difficulty": "Beginner",
+      "displayOrder": 41,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-youtube-audio-track",
+        "mobile-ai-smart-search-faq"
+      ],
+      "resources": [
+        {
+          "id": "mobile-voice-assistant-match-res-1",
+          "title": "Hey Google & Voice Match सेटअप",
+          "description": "आवाज़ मॉडल ट्रेन करने व बोलकर अलार्म, कॉल और मौसम पूछने के सरल कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-voice-match-hey-google-setup-day70.jpg",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-voice-match-hey-google-setup-day70.jpg",
+          "displayOrder": 1,
+          "durationOrPages": "वॉइस सेटअप",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "54e.jpg"
+        }
+      ]
+    },
+    {
+      "id": "mobile-ai-smart-search-faq",
+      "slug": "mobile-ai-smart-search-faq",
+      "title": "AI और स्मार्ट सर्च से जुड़े 10 ज़रूरी सवाल",
+      "shortDescription": "AI क्या कर सकता है, जवाब की जांच कैसे करें और किन निजी बातों को कभी साझा न करें।",
+      "detailedDescription": "वरिष्ठ नागरिकों के लिए ChatGPT/Gemini जैसे AI सहायक की आसान समझ, सीमाएं, तथ्य जांचने की आदत और डिजिटल गोपनीयता नियम।",
+      "difficulty": "Beginner",
+      "displayOrder": 42,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-voice-assistant-match",
+        "mobile-ai-chatgpt-5-tasks"
+      ],
+      "resources": [
+        {
+          "id": "mobile-ai-smart-search-faq-res-1",
+          "title": "AI व स्मार्ट सर्च — 10 आसान सवाल FAQ",
+          "description": "आसान शब्दों में AI का परिचय, सही इस्तेमाल व गलत जानकारी से बचाव की सावधानियां।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-faq-ai-smart-search.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-faq-ai-smart-search.png",
+          "displayOrder": 1,
+          "durationOrPages": "FAQ चार्ट",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "10.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-ai-chatgpt-5-tasks",
+      "slug": "mobile-ai-chatgpt-5-tasks",
+      "title": "ChatGPT व AI से रोज़मर्रा के 5 स्मार्ट काम",
+      "shortDescription": "पत्र ड्राफ्ट, अंग्रेजी रिपोर्ट का हिंदी सार, यात्रा योजना और रोज़ के 5 मददगार प्रयोग।",
+      "detailedDescription": "उदाहरण के साथ जानें कि संदेश लिखवाने, कठिन शब्दों का अर्थ समझने व दिनचर्या योजना में AI टूल कैसे सुरक्षित सहायक बन सकता है।",
+      "difficulty": "Beginner",
+      "displayOrder": 43,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-ai-smart-search-faq",
+        "mobile-ai-readiness-checklist"
+      ],
+      "resources": [
+        {
+          "id": "mobile-ai-chatgpt-5-tasks-res-1",
+          "title": "ChatGPT व AI से रोज़मर्रा के 5 उपयोगी काम",
+          "description": "संदेश ड्राफ्ट, अनुवाद, सार और दैनिक सहायता के 5 व्यावहारिक उदाहरण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-ai-chatgpt-5-daily-tasks.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-ai-chatgpt-5-daily-tasks.png",
+          "displayOrder": 1,
+          "durationOrPages": "अमल चार्ट",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "164.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-ai-readiness-checklist",
+      "slug": "mobile-ai-readiness-checklist",
+      "title": "AI ज़रूरत और तैयारी चेकलिस्ट (प्रिंट शीट)",
+      "shortDescription": "अपनी AI सीखने की प्राथमिकताएं चिह्नित करने के लिए A4 प्रिंट योग्य स्व-आकलन शीट।",
+      "detailedDescription": "यह प्रिंटेबल चेकलिस्ट आपको परिवार या कक्षा में यह चुनने में मदद करती है कि बोलकर काम, पत्र लेखन या अनुवाद में से आप पहले क्या सीखना चाहते हैं।",
+      "difficulty": "Beginner",
+      "displayOrder": 44,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-ai-chatgpt-5-tasks",
+        "mobile-downloads-folder-hygiene"
+      ],
+      "resources": [
+        {
+          "id": "mobile-ai-readiness-checklist-res-1",
+          "title": "AI ज़रूरत व तैयारी स्व-आकलन शीट",
+          "description": "प्रिंट करने योग्य A4 वर्कशीट — अपने सीखने के लक्ष्य चुनें और टिक लगाएं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-ai-needs-self-assessment.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-ai-needs-self-assessment.png",
+          "displayOrder": 1,
+          "durationOrPages": "प्रिंटेबल शीट",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "165.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-downloads-folder-hygiene",
+      "slug": "mobile-downloads-folder-hygiene",
+      "title": "फोन का Downloads फोल्डर साफ रखना",
+      "shortDescription": "Files ऐप से पुराने बिल, डुप्लीकेट PDF व बेकार डाउनलोड हटाकर स्टोरेज खाली करना।",
+      "detailedDescription": "समय-समय पर फोन के Downloads फोल्डर की जांच करके फर्जी/दोहराई गई फाइलों को हटाने और Trash से रिकवरी समझने का गाइड।",
+      "difficulty": "Beginner",
+      "displayOrder": 45,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-ai-readiness-checklist",
+        "mobile-battery-charging-rules"
+      ],
+      "resources": [
+        {
+          "id": "mobile-downloads-folder-hygiene-res-1",
+          "title": "Downloads फोल्डर सफाई",
+          "description": "Google Files / My Files से पुराने PDF व अनावश्यक डाउनलोड सुरक्षित हटाने के कदम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-downloads-folder-hygiene-day53.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-downloads-folder-hygiene-day53.png",
+          "displayOrder": 1,
+          "durationOrPages": "स्टोरेज सफाई",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "61.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-battery-charging-rules",
+      "slug": "mobile-battery-charging-rules",
+      "title": "चार्जिंग का सही नियम: 20% से 80% और रात की सुरक्षा",
+      "shortDescription": "20–80% चार्ज नियम, 0% से बचाव और रातभर चार्जिंग पर Overcharge Protection।",
+      "detailedDescription": "बैटरी की लंबी उम्र के लिए तीन सचित्र पाठों में जानें आदर्श चार्जिंग रेंज (20%–80%), 100% कट-ऑफ सुरक्षा और प्रमाणित चार्जर की अहमियत।",
+      "difficulty": "Beginner",
+      "displayOrder": 46,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-downloads-folder-hygiene",
+        "mobile-battery-saver-rules"
+      ],
+      "resources": [
+        {
+          "id": "mobile-battery-charging-rules-res-1",
+          "title": "चार्जिंग की आम उलझन",
+          "description": "भाग 1: रातभर चार्ज छोड़ने व बैटरी खराब होने के डर की जमीनी कहानी।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-charging-confusion-day95-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-charging-confusion-day95-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • कहानी",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "29.png"
+        },
+        {
+          "id": "mobile-battery-charging-rules-res-2",
+          "title": "बैटरी सेहत का 20%–80% सुनहरा नियम",
+          "description": "भाग 2: रोज़ाना 20% से कम और 80%–100% के बीच चार्ज करने का व्यावहारिक संतुलन।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-20-80-optimal-charge-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-20-80-optimal-charge-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • 20–80% नियम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "30.png"
+        },
+        {
+          "id": "mobile-battery-charging-rules-res-3",
+          "title": "रात की चार्जिंग व Overcharge Protection",
+          "description": "भाग 3: आधुनिक फोन में स्मार्ट चार्ज सुरक्षा और प्रमाणित चार्जर के नियम।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-overnight-protection-part3.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-overnight-protection-part3.png",
+          "displayOrder": 3,
+          "durationOrPages": "भाग 3 • रात की सुरक्षा",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "31.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-battery-saver-rules",
+      "slug": "mobile-battery-saver-rules",
+      "title": "Battery Saver कब चलाएं और Auto-Mode सेट करना",
+      "shortDescription": "सफर में बैटरी बचाने व 15%–20% पर Auto Battery Saver चालू करने का तरीका।",
+      "detailedDescription": "Battery Saver का सही समय, Settings में Auto Schedule सेट करना और यह समझना कि पावर सेवर चालू होने पर बैकग्राउंड संदेश थोड़े देर से आ सकते हैं।",
+      "difficulty": "Beginner",
+      "displayOrder": 47,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-battery-charging-rules",
+        "mobile-battery-drain-tracking"
+      ],
+      "resources": [
+        {
+          "id": "mobile-battery-saver-rules-res-1",
+          "title": "Battery Saver कब और क्यों चलाएं",
+          "description": "भाग 1: कम बैटरी में बाहर निकलने पर पावर सेविंग मोड कैसे काम आता है।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-saver-dilemma-day96-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-saver-dilemma-day96-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • परिस्थिति",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "32.png"
+        },
+        {
+          "id": "mobile-battery-saver-rules-res-2",
+          "title": "20% पर ऑटो Battery Saver सेट करना",
+          "description": "भाग 2: Settings -> Battery में ऑटो-ऑन प्रतिशत सेट करने के कदम व सीमाएं।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-saver-auto-mode-day96-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-saver-auto-mode-day96-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • ऑटो सेटअप",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "33.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-battery-drain-tracking",
+      "slug": "mobile-battery-drain-tracking",
+      "title": "बैटरी कौन सा ऐप खा रहा है? जाँच और रोकथाम",
+      "shortDescription": "Settings में Battery Usage देखकर ज्यादा बैटरी लेने वाले अनचाहे ऐप सीमित करना।",
+      "detailedDescription": "अचानक बैटरी गिरने का कारण पता करने के लिए Battery Usage रिपोर्ट पढ़ना और गैर-जरूरी बैकग्राउंड ऐप्स को नियंत्रित करना सीखें।",
+      "difficulty": "Beginner",
+      "displayOrder": 48,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-battery-saver-rules",
+        "mobile-adaptive-battery-setup"
+      ],
+      "resources": [
+        {
+          "id": "mobile-battery-drain-tracking-res-1",
+          "title": "अचानक बैटरी गिरने का रहस्य",
+          "description": "भाग 1: फोन कम चलाने पर भी बैटरी जल्दी खत्म क्यों हो रही है — कारण समझें।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-drain-mystery-day97-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-drain-mystery-day97-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • समस्या",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "34.png"
+        },
+        {
+          "id": "mobile-battery-drain-tracking-res-2",
+          "title": "Battery Usage ग्राफ जांच व ऐप सीमा सेट करना",
+          "description": "भाग 2: सर्वाधिक बैटरी लेने वाले ऐप की पहचान व गैर-जरूरी ऐप को Restricted करना।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-usage-tracker-day97-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-usage-tracker-day97-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • जाँच व हल",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "35.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-adaptive-battery-setup",
+      "slug": "mobile-adaptive-battery-setup",
+      "title": "Adaptive Battery: फोन की स्मार्ट बैटरी सुरक्षा",
+      "shortDescription": "आपके उपयोग की आदतों से सीखकर बैटरी बचाने वाला स्मार्ट सिस्टम फीचर।",
+      "detailedDescription": "Android फोन के Adaptive Battery विकल्प (ब्रांड के अनुसार नाम अलग हो सकता है) को पहचानने व चालू रखने की आसान विधि।",
+      "difficulty": "Beginner",
+      "displayOrder": 49,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-battery-drain-tracking",
+        "mobile-battery-myths-golden-rules"
+      ],
+      "resources": [
+        {
+          "id": "mobile-adaptive-battery-setup-res-1",
+          "title": "Adaptive Battery कैसे काम करती है?",
+          "description": "भाग 1: कम खुलने वाले ऐप्स की बैकग्राउंड खपत अपने-आप कम होने का सिद्धांत।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-adaptive-battery-story-day98-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-adaptive-battery-story-day98-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • सिद्धांत",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "36.png"
+        },
+        {
+          "id": "mobile-adaptive-battery-setup-res-2",
+          "title": "Settings में Adaptive Battery चालू करना",
+          "description": "भाग 2: Battery सेटिंग के भीतर Adaptive विकल्प ढूंढकर ऑन रखने के चरण।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-adaptive-battery-setup-day98-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-adaptive-battery-setup-day98-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • सेटअप",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "37.png"
+        }
+      ]
+    },
+    {
+      "id": "mobile-battery-myths-golden-rules",
+      "slug": "mobile-battery-myths-golden-rules",
+      "title": "बैटरी के 5 भ्रम, सच और 6 गोल्डन नियम",
+      "shortDescription": "Close-All मिथक बनाम सच और पूरी बैटरी श्रृंखला के 6 स्वर्णिम नियम।",
+      "detailedDescription": "अंतिम समापन पाठ में जानें बैटरी से जुड़े 5 लोकप्रिय मिथकों का असली सच और फोन बैटरी को सालों स्वस्थ रखने के 6 व्यावहारिक नियम।",
+      "difficulty": "Beginner",
+      "displayOrder": 50,
+      "presentationStyle": "situation-based",
+      "categoryId": "smart-work",
+      "relatedTopicIds": [
+        "mobile-adaptive-battery-setup"
+      ],
+      "resources": [
+        {
+          "id": "mobile-battery-myths-golden-rules-res-1",
+          "title": "बैटरी से जुड़े आम भ्रम — जाँच क्विज़",
+          "description": "भाग 1: सोचिए — क्या बार-बार ऐप्स बंद करने से बैटरी बचती है या खर्च होती है?",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-myths-quiz-day99-part1.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-myths-quiz-day99-part1.png",
+          "displayOrder": 1,
+          "durationOrPages": "भाग 1 • भ्रम जाँच",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "38.png"
+        },
+        {
+          "id": "mobile-battery-myths-golden-rules-res-2",
+          "title": "5 बड़े बैटरी भ्रम बनाम असली विज्ञान",
+          "description": "भाग 2: Close-All, 100% चार्ज, वाई-फाई बनाम डेटा व फास्ट चार्जर से जुड़े सच।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-5-myths-5-facts-part2.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-5-myths-5-facts-part2.png",
+          "displayOrder": 2,
+          "durationOrPages": "भाग 2 • 5 सच",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "39.png"
+        },
+        {
+          "id": "mobile-battery-myths-golden-rules-res-3",
+          "title": "बैटरी संभालने के 6 गोल्डन नियम — सार पोस्टर",
+          "description": "भाग 3: गर्मी से बचाव, मूल चार्जर, 20–80% आदत व ऑटो-ब्राइटनेस का समापन पोस्टर।",
+          "type": "Infographic",
+          "url": "/assets/smartclass-part2/mobile-basics/mobile-battery-6-golden-rules-summary-part3.png",
+          "directContentUrl": "/assets/smartclass-part2/mobile-basics/mobile-battery-6-golden-rules-summary-part3.png",
+          "displayOrder": 3,
+          "durationOrPages": "भाग 3 • गोल्डन नियम",
+          "difficulty": "Beginner",
+          "status": "Published",
+          "originalFilename": "40.png"
+        }
+      ]
     }
   ]
 }

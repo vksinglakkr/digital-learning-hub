@@ -18,7 +18,7 @@ export const CALENDAR_REFERENCE_POSTERS: CalendarReferencePoster[] = [
     categoryBadge: 'इंटरफेस संदर्भ (Appendix A)',
     imagePath: 'tutorials/calendar/reference-posters/assets/appendix-a-desktop-interface.png',
     relatedTopicSlug: 'calendar-interface-desktop',
-    relatedTopicName: 'Day 01: Desktop Interface',
+    relatedTopicName: 'Desktop Interface',
   },
   {
     id: 'poster-appendix-b',
@@ -28,7 +28,7 @@ export const CALENDAR_REFERENCE_POSTERS: CalendarReferencePoster[] = [
     categoryBadge: 'मोबाइल संदर्भ (Appendix B)',
     imagePath: 'tutorials/calendar/reference-posters/assets/appendix-b-mobile-interface.png',
     relatedTopicSlug: 'calendar-interface-mobile',
-    relatedTopicName: 'Day 02: Mobile App Interface',
+    relatedTopicName: 'Mobile App Interface',
   },
   {
     id: 'poster-appendix-c',
@@ -38,7 +38,7 @@ export const CALENDAR_REFERENCE_POSTERS: CalendarReferencePoster[] = [
     categoryBadge: 'इवेंट क्रिएशन (Appendix C)',
     imagePath: 'tutorials/calendar/reference-posters/assets/appendix-c-create-event.png',
     relatedTopicSlug: 'create-event',
-    relatedTopicName: 'Day 03: Create First Event',
+    relatedTopicName: 'Create First Event',
   },
   {
     id: 'poster-appendix-d',
@@ -48,7 +48,7 @@ export const CALENDAR_REFERENCE_POSTERS: CalendarReferencePoster[] = [
     categoryBadge: 'इवेंट सेटिंग्स (Appendix D)',
     imagePath: 'tutorials/calendar/reference-posters/assets/appendix-d-event-details.png',
     relatedTopicSlug: 'create-event',
-    relatedTopicName: 'Day 03: Event Details',
+    relatedTopicName: 'Event Details',
   },
   {
     id: 'poster-appendix-e',
@@ -58,7 +58,7 @@ export const CALENDAR_REFERENCE_POSTERS: CalendarReferencePoster[] = [
     categoryBadge: 'पावर फीचर्स (Appendix E)',
     imagePath: 'tutorials/calendar/reference-posters/assets/appendix-e-hidden-features.png',
     relatedTopicSlug: 'keyboard-shortcuts',
-    relatedTopicName: 'Day 26: Keyboard Shortcuts',
+    relatedTopicName: 'Keyboard Shortcuts',
   },
   {
     id: 'poster-how-to-use',
@@ -68,7 +68,7 @@ export const CALENDAR_REFERENCE_POSTERS: CalendarReferencePoster[] = [
     categoryBadge: 'अध्ययन गाइड (Guide)',
     imagePath: 'tutorials/calendar/reference-posters/assets/how-to-use-tutorial.png',
     relatedTopicSlug: 'calendar-interface-desktop',
-    relatedTopicName: 'Day 01: Getting Started',
+    relatedTopicName: 'Getting Started',
   },
   {
     id: 'poster-why-use',
@@ -78,7 +78,7 @@ export const CALENDAR_REFERENCE_POSTERS: CalendarReferencePoster[] = [
     categoryBadge: 'प्रेरणा व लाभ (Why Follow)',
     imagePath: 'tutorials/calendar/reference-posters/assets/why-use-google-calendar.png',
     relatedTopicSlug: 'calendar-interface-desktop',
-    relatedTopicName: 'Day 01: Benefits of Calendar',
+    relatedTopicName: 'Benefits of Calendar',
   },
   {
     id: 'poster-topic-roadmap',
@@ -88,6 +88,6 @@ export const CALENDAR_REFERENCE_POSTERS: CalendarReferencePoster[] = [
     categoryBadge: 'लर्निंग रोडमैप (Roadmap)',
     imagePath: 'tutorials/calendar/reference-posters/assets/topic-wise-roadmap.png',
     relatedTopicSlug: 'google-ecosystem',
-    relatedTopicName: 'Day 30: Google Ecosystem',
+    relatedTopicName: 'Google Ecosystem',
   },
 ]
