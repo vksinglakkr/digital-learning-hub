@@ -34,6 +34,13 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
           cardHover: 'hover:border-amber-300',
           desc: 'Data से Insight और Dashboard बनाना सीखें।'
         }
+      case 'n8n':
+        return {
+          icon: <Workflow className="w-8 h-8 text-orange-600" />,
+          iconBg: 'bg-orange-50 border-orange-200/80',
+          cardHover: 'hover:border-orange-300',
+          desc: category.description || 'Setup Guides, Practical Workflows, Projects और structured learning journey।'
+        }
       case 'math-magic':
         return {
           icon: <Binary className="w-8 h-8 text-blue-500" />,
@@ -144,6 +151,11 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
           {(category.id === 'digital-safety' || category.slug === 'digital-safety') && (
             <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1">
               साइबर सुरक्षा • 1930 हेल्पलाइन • CEIR • फ्रॉड से बचाव
+            </p>
+          )}
+          {(category.id === 'n8n' || category.slug === 'n8n') && (
+            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1">
+              Setup Guides • Practical Workflows • Real Projects
             </p>
           )}
           {(category.id === 'smart-work' || category.slug === 'smart-work') && (

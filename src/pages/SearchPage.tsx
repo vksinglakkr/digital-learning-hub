@@ -126,7 +126,7 @@ export const SearchPage: React.FC = () => {
       case 'BarChart3':
         return <BarChart3 className="w-6 h-6 text-amber-600" />
       case 'Workflow':
-        return <Workflow className="w-6 h-6 text-teal-700" />
+        return <Workflow className="w-6 h-6 text-orange-600" />
       case 'TableProperties':
         return <TableProperties className="w-6 h-6 text-teal-700" />
       case 'GitBranch':
@@ -542,21 +542,44 @@ export const SearchPage: React.FC = () => {
                             </span>
 
                             <div className="flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => setPreviewResource(resource)}
-                                className="px-3 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 rounded-lg text-xs font-bold transition-colors inline-flex items-center gap-1 shadow-2xs cursor-pointer"
-                              >
-                                <span>बड़ा देखें</span>
-                                <ExternalLink className="w-3 h-3" />
-                              </button>
+                              {resource.type === 'External Link' ? (
+                                <>
+                                  <a
+                                    href={resource.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-3.5 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-lg text-xs font-bold transition-colors inline-flex items-center gap-1.5 shadow-2xs"
+                                  >
+                                    <span>{resource.actionLabel || 'वेबसाइट खोलें'}</span>
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                  </a>
 
-                              <Link
-                                to={`/category/${catSlug}/topic/${topic.slug}`}
-                                className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold transition-colors"
-                              >
-                                पाठ खोलें
-                              </Link>
+                                  <Link
+                                    to={`/category/${catSlug}`}
+                                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition-colors"
+                                  >
+                                    {category?.title || 'श्रेणी देखें'}
+                                  </Link>
+                                </>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => setPreviewResource(resource)}
+                                    className="px-3 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 rounded-lg text-xs font-bold transition-colors inline-flex items-center gap-1 shadow-2xs cursor-pointer"
+                                  >
+                                    <span>बड़ा देखें</span>
+                                    <ExternalLink className="w-3 h-3" />
+                                  </button>
+
+                                  <Link
+                                    to={`/category/${catSlug}/topic/${topic.slug}`}
+                                    className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold transition-colors"
+                                  >
+                                    पाठ खोलें
+                                  </Link>
+                                </>
+                              )}
                             </div>
                           </div>
                         </div>

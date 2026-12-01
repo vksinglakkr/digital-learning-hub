@@ -1,4 +1,4 @@
-import type { TopicItem } from '../types'
+import type { TopicItem, TopicResource } from '../types'
 
 // Central registry mapping topic IDs to dedicated interactive tutorials
 export interface TopicTutorialConfig {
@@ -637,6 +637,16 @@ export function getTopicTutorial(topicId: string): TopicTutorialConfig | null {
     }
   }
   return null
+}
+
+/**
+ * Returns the sole published External Link resource when a topic represents an external website card.
+ */
+export function getSingleExternalResource(topic: TopicItem): TopicResource | null {
+  const published = Array.isArray(topic.resources)
+    ? topic.resources.filter((r) => r.status === 'Published')
+    : []
+  return published.length === 1 && published[0].type === 'External Link' ? published[0] : null
 }
 
 /**

@@ -1,5 +1,5 @@
 import type { CategoryItem, TopicItem, TopicResource } from '../types'
-import { isTopicPublished } from '../config/topicTutorials'
+import { isTopicPublished, getSingleExternalResource } from '../config/topicTutorials'
 
 export interface MatchingTopic {
   topic: TopicItem
@@ -19,6 +19,8 @@ export interface TopicSuggestion {
   categoryTitle: string
   categorySlug: string
   topicUrl: string
+  externalUrl?: string
+  actionLabel?: string
   score: number
 }
 
@@ -94,7 +96,10 @@ const SYNONYM_GROUPS: string[][] = [
   ['gmail', 'email', 'ईमेल', 'जीमेल', 'spam', 'स्पैम', 'unsubscribe', 'recover', 'रिकवर', 'रिकवरी', 'undo', 'schedule', 'drive'],
   ['calendar', 'कैलेंडर', 'birthday', 'जन्मदिन', 'anniversary', 'सालगिरह', 'reminder', 'रिमाइंडर', 'alarm', 'अलार्म', 'event', 'meeting', 'मीटिंग'],
   ['sms', 'मैसेज', 'एसएमएस', 'हेडर', 'header', 'messages'],
-  ['power bi', 'dax', 'excel', 'n8n', 'webhook', 'math', 'vedic', 'गुणा', 'गणित']
+  ['n8n', 'automation', 'ऑटोमेशन', 'workflow', 'workflows', 'वर्कफ़्लो', 'no-code', 'low-code', 'learning log', 'webhook', 'webhooks'],
+  ['power bi', 'dax'],
+  ['excel'],
+  ['math', 'vedic', 'गुणा', 'गणित']
 ]
 
 function normalizeText(raw: string): string {
@@ -130,6 +135,7 @@ function getQueryTerms(query: string): { rawTerms: string[]; meaningfulTerms: st
 }
 
 const CATEGORY_EXTRA_KEYWORDS: Record<string, string> = {
+  n8n: 'automation n8n workflow workflows project projects setup guides learning log ऑटोमेशन वर्कफ़्लो',
   'camera-photos': 'कैमरा फोटो यादें camera photos backup google photos selfie gallery',
   'maps-travel': 'सफर का साथी google maps यात्रा रास्ता cab ola uber rapido train uts fastag',
   'digital-safety': 'सतर्क भी सुरक्षित भी cyber fraud scam 1930 lost phone imei ceir otp safety',
@@ -242,11 +248,14 @@ export function getTopicSuggestions(
     const cat = categoryMap.get(topic.categoryId)
     const score = scoreTopicForQuery(topic, query, cat)
     if (score > 0) {
+      const externalRes = getSingleExternalResource(topic)
       scored.push({
         topic,
         categoryTitle: getCategoryDisplayTitle(cat) || topic.categoryId,
         categorySlug: cat?.slug || topic.categoryId,
         topicUrl: `/category/${cat?.slug || topic.categoryId}/topic/${topic.slug}`,
+        externalUrl: externalRes?.url,
+        actionLabel: externalRes?.actionLabel,
         score,
       })
     }

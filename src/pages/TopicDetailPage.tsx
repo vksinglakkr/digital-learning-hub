@@ -1171,13 +1171,25 @@ export const TopicDetailPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => setSelectedDemoResource(resource)}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
-          >
-            <span>Open Resource</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </button>
+          {resource.type === 'External Link' ? (
+            <a
+              href={resource.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition-colors"
+            >
+              <span>{resource.actionLabel || 'Open Resource'}</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
+            </a>
+          ) : (
+            <button
+              onClick={() => setSelectedDemoResource(resource)}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+            >
+              <span>Open Resource</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </button>
+          )}
 
           {(resource.type === 'YouTube Video' || resource.type === 'Facebook Video' || (resource.type as string) === 'Video') && (
             <a

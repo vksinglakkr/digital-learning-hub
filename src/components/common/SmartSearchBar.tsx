@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect, useId } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Search, X, ArrowRight, BookOpen } from 'lucide-react'
+import { Search, X, ArrowRight, BookOpen, ExternalLink } from 'lucide-react'
 import { usePublicCurriculum } from '../../context/PublicCurriculumContext'
 import { getTopicSuggestions } from '../../utils/searchEngine'
 
@@ -70,7 +70,11 @@ export const SmartSearchBar: React.FC<SmartSearchBarProps> = ({
       const target = suggestions[activeIndex]
       setIsOpen(false)
       setActiveIndex(-1)
-      navigate(target.topicUrl)
+      if (target.externalUrl) {
+        window.open(target.externalUrl, '_blank', 'noopener,noreferrer')
+      } else {
+        navigate(target.topicUrl)
+      }
       return
     }
 
@@ -107,7 +111,11 @@ export const SmartSearchBar: React.FC<SmartSearchBarProps> = ({
         const target = suggestions[activeIndex]
         setIsOpen(false)
         setActiveIndex(-1)
-        navigate(target.topicUrl)
+        if (target.externalUrl) {
+          window.open(target.externalUrl, '_blank', 'noopener,noreferrer')
+        } else {
+          navigate(target.topicUrl)
+        }
       } else {
         setIsOpen(false)
         setActiveIndex(-1)
@@ -210,35 +218,72 @@ export const SmartSearchBar: React.FC<SmartSearchBarProps> = ({
               <ul className="divide-y divide-slate-100">
                 {suggestions.map((item, idx) => {
                   const isActive = activeIndex === idx
-                  return (
-                    <li key={item.topic.id}>
-                      <Link
-                        id={`${listboxId}-opt-${idx}`}
-                        role="option"
-                        aria-selected={isActive}
-                        to={item.topicUrl}
-                        onMouseEnter={() => setActiveIndex(idx)}
-                        onClick={() => {
-                          setIsOpen(false)
-                          setActiveIndex(-1)
-                        }}
-                        className={`flex items-center justify-between gap-3 px-4 py-3 transition-colors ${
-                          isActive ? 'bg-teal-50' : 'hover:bg-slate-50 active:bg-teal-50/70'
-                        }`}
-                      >
-                        <div className="flex items-start gap-2.5 min-w-0">
-                          <BookOpen className={`w-4 h-4 mt-0.5 shrink-0 ${isActive ? 'text-teal-700' : 'text-slate-400'}`} />
-                          <div className="min-w-0">
-                            <p className={`text-sm font-bold leading-snug line-clamp-2 sm:line-clamp-1 ${isActive ? 'text-teal-900' : 'text-slate-900'}`}>
-                              {item.topic.title}
-                            </p>
-                            <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200/80">
+                  const rowClassName = `flex items-center justify-between gap-3 px-4 py-3 transition-colors ${
+                    isActive ? 'bg-teal-50' : 'hover:bg-slate-50 active:bg-teal-50/70'
+                  }`
+                  const rowContent = (
+                    <>
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <BookOpen className={`w-4 h-4 mt-0.5 shrink-0 ${isActive ? 'text-teal-700' : 'text-slate-400'}`} />
+                        <div className="min-w-0">
+                          <p className={`text-sm font-bold leading-snug line-clamp-2 sm:line-clamp-1 ${isActive ? 'text-teal-900' : 'text-slate-900'}`}>
+                            {item.topic.title}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span className="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200/80">
                               {item.categoryTitle}
                             </span>
+                            {item.externalUrl && (
+                              <span className="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 border border-orange-200/80">
+                                {item.actionLabel || 'External Link'}
+                              </span>
+                            )}
                           </div>
                         </div>
+                      </div>
+                      {item.externalUrl ? (
+                        <ExternalLink className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700' : 'text-slate-400'}`} />
+                      ) : (
                         <ArrowRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700 translate-x-0.5' : 'text-slate-300'} transition-transform`} />
-                      </Link>
+                      )}
+                    </>
+                  )
+
+                  return (
+                    <li key={item.topic.id}>
+                      {item.externalUrl ? (
+                        <a
+                          id={`${listboxId}-opt-${idx}`}
+                          role="option"
+                          aria-selected={isActive}
+                          href={item.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onMouseEnter={() => setActiveIndex(idx)}
+                          onClick={() => {
+                            setIsOpen(false)
+                            setActiveIndex(-1)
+                          }}
+                          className={rowClassName}
+                        >
+                          {rowContent}
+                        </a>
+                      ) : (
+                        <Link
+                          id={`${listboxId}-opt-${idx}`}
+                          role="option"
+                          aria-selected={isActive}
+                          to={item.topicUrl}
+                          onMouseEnter={() => setActiveIndex(idx)}
+                          onClick={() => {
+                            setIsOpen(false)
+                            setActiveIndex(-1)
+                          }}
+                          className={rowClassName}
+                        >
+                          {rowContent}
+                        </Link>
+                      )}
                     </li>
                   )
                 })}

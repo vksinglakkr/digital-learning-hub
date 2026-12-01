@@ -28,6 +28,7 @@ export interface TopicResource {
   description?: string
   type: AdminResourceType
   url: string
+  actionLabel?: string
   displayOrder: number
   durationOrPages?: string
   difficulty?: 'Beginner' | 'Intermediate' | 'Advanced'

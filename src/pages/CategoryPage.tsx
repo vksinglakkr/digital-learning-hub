@@ -7,7 +7,7 @@ import { NoticeModal } from '../components/NoticeModal'
 import { usePublicCurriculum } from '../context/PublicCurriculumContext'
 import { CurriculumLoadingState } from '../components/common/CurriculumLoadingState'
 import { CurriculumErrorState } from '../components/common/CurriculumErrorState'
-import { isTopicPublished, getTopicTutorial, buildTutorialUrl } from '../config/topicTutorials'
+import { isTopicPublished, getTopicTutorial, buildTutorialUrl, getSingleExternalResource } from '../config/topicTutorials'
 import { resolveAssetUrl } from '../utils/assetUrl'
 import { topicMatchesSmartQuery } from '../utils/searchEngine'
 import { GMAIL_NEEDS } from '../data/gmailNeedsData'
@@ -72,7 +72,8 @@ import {
   Smartphone,
   MessageSquare,
   BatteryCharging,
-  Wand2
+  Wand2,
+  Globe
 } from 'lucide-react'
 
 // Level sort priority: 1. Beginner, 2. Intermediate, 3. Advanced
@@ -377,7 +378,7 @@ export const CategoryPage: React.FC = () => {
       case 'BarChart3':
         return <BarChart3 className="w-8 h-8 text-amber-600" />
       case 'Workflow':
-        return <Workflow className="w-8 h-8 text-teal-700" />
+        return <Workflow className="w-8 h-8 text-orange-600" />
       case 'TableProperties':
         return <TableProperties className="w-8 h-8 text-teal-700" />
       case 'GitBranch':
@@ -586,6 +587,52 @@ export const CategoryPage: React.FC = () => {
   const isSearching = searchQuery.trim().length > 0
 
   const renderTopicCard = (topic: TopicItem) => {
+    const singleExternalResource = getSingleExternalResource(topic)
+    if (singleExternalResource) {
+      return (
+        <a
+          key={topic.id}
+          href={singleExternalResource.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative overflow-hidden bg-white border-2 border-teal-500/35 hover:border-teal-500 rounded-2xl p-5 sm:p-6 hover:shadow-lg hover:shadow-slate-200/60 transition-all flex flex-col justify-between"
+        >
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 via-teal-500 to-emerald-500" />
+
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pt-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-50 text-orange-800 border border-orange-200">
+                <Workflow className="w-3.5 h-3.5 text-orange-600" />
+                <span>Automation Journey</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                <Globe className="w-3 h-3 text-teal-600" />
+                <span>External Website</span>
+              </span>
+            </div>
+
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-teal-700 transition-colors mb-2 leading-snug">
+              {topic.title}
+            </h3>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+              {topic.shortDescription}
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs text-slate-500 font-medium">
+              नए टैब में खुलेगा
+            </span>
+            <span className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 group-hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors">
+              <span>{singleExternalResource.actionLabel || 'वेबसाइट खोलें'}</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
+            </span>
+          </div>
+        </a>
+      )
+    }
+
     const resourceCount = getTopicPublishedResourceCount(topic)
 
     return (
@@ -666,7 +713,9 @@ export const CategoryPage: React.FC = () => {
         <section className="bg-white border-b border-slate-200 py-6 sm:py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5">
-              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
+              <div className={`w-12 h-12 sm:w-16 sm:h-16 rounded-2xl border flex items-center justify-center shrink-0 ${
+                category.id === 'n8n' ? 'bg-orange-50 border-orange-200/80' : 'bg-teal-50 border-teal-100'
+              }`}>
                 {getCategoryIcon(category.iconName)}
               </div>
               <div className="min-w-0 w-full">
@@ -1314,50 +1363,54 @@ export const CategoryPage: React.FC = () => {
             </div>
           )}
 
-          {/* Search Box always visible and friendly */}
-          <div className="mb-8">
-            <div className="relative max-w-2xl">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                <Search className="w-4 h-4" />
+          {/* In-category search filter when category has enough published topics */}
+          {showSearch && (
+            <div className="mb-8">
+              <div className="relative max-w-2xl">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <Search className="w-4 h-4" />
+                </div>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={
+                    isCalendarCategory
+                      ? "क्या ढूँढना चाहते हैं? जैसे: Event, Reminder, Time, Meeting..."
+                      : isMobileBasicsCategory
+                      ? "क्या ढूँढना चाहते हैं? जैसे: WhatsApp, बैटरी, Hotspot, Chrome, Lens..."
+                      : isCitizenServicesCategory
+                      ? "क्या ढूँढना चाहते हैं? जैसे: बिजली बिल, Blinkit, गैस, दवाई, टैक्स..."
+                      : isMapsCategory
+                      ? "क्या ढूँढना चाहते हैं? जैसे: Maps, Ola, Uber, ट्रेन, FASTag..."
+                      : isSafetyCategory
+                      ? "क्या ढूँढना चाहते हैं? जैसे: OTP, 1930, खोया फोन, डिजिटल अरेस्ट..."
+                      : isCameraCategory
+                      ? "क्या ढूँढना चाहते हैं? जैसे: फोटो बैकअप, कैमरा, पैनोरमा, ID स्कैन..."
+                      : isGmailCategory
+                      ? "क्या ढूँढना चाहते हैं? जैसे: पुरानी Email, Storage, बड़ी File, Spam..."
+                      : "इस श्रेणी में विषय खोजें..."
+                  }
+                  className="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:border-teal-600 focus:ring-1 focus:ring-teal-600 shadow-xs transition-all text-slate-900 placeholder-slate-400"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={
-                  isCalendarCategory
-                    ? "क्या ढूँढना चाहते हैं? जैसे: Event, Reminder, Time, Meeting..."
-                    : isMobileBasicsCategory
-                    ? "क्या ढूँढना चाहते हैं? जैसे: WhatsApp, बैटरी, Hotspot, Chrome, Lens..."
-                    : isCitizenServicesCategory
-                    ? "क्या ढूँढना चाहते हैं? जैसे: बिजली बिल, Blinkit, गैस, दवाई, टैक्स..."
-                    : isMapsCategory
-                    ? "क्या ढूँढना चाहते हैं? जैसे: Maps, Ola, Uber, ट्रेन, FASTag..."
-                    : isSafetyCategory
-                    ? "क्या ढूँढना चाहते हैं? जैसे: OTP, 1930, खोया फोन, डिजिटल अरेस्ट..."
-                    : isCameraCategory
-                    ? "क्या ढूँढना चाहते हैं? जैसे: फोटो बैकअप, कैमरा, पैनोरमा, ID स्कैन..."
-                    : "क्या ढूँढना चाहते हैं? जैसे: पुरानी Email, Storage, बड़ी File, Spam..."
-                }
-                className="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:border-teal-600 focus:ring-1 focus:ring-teal-600 shadow-xs transition-all text-slate-900 placeholder-slate-400"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+              {isSearching && (
+                <p className="text-xs text-slate-500 mt-2">
+                  खोज परिणाम: <strong>{visibleTopics.length}</strong> विषय मिले
+                </p>
               )}
             </div>
-            {isSearching && (
-              <p className="text-xs text-slate-500 mt-2">
-                खोज परिणाम: <strong>{visibleTopics.length}</strong> विषय मिले
-              </p>
-            )}
-          </div>
+          )}
 
           {/* NEED-BASED FINDER (Gmail & Calendar) */}
           {isNeedBasedCategory && !isSearching && !showAllTopics && (
@@ -2140,12 +2193,16 @@ export const CategoryPage: React.FC = () => {
                   <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
                     {isCameraCategory || isMapsCategory || isSafetyCategory || isCitizenServicesCategory || isDigitalBankingCategory || isMobileBasicsCategory || isGmailCategory || isCalendarCategory
                       ? `${isCameraCategory ? 'कैमरा, फोटो और यादें' : isMapsCategory ? 'सफर का साथी' : isSafetyCategory ? 'सतर्क भी, सुरक्षित भी' : isCitizenServicesCategory ? 'घर बैठे हर काम' : isDigitalBankingCategory ? 'डिजिटल बैंकिंग' : isMobileBasicsCategory ? 'मोबाइल की स्मार्ट दुनिया' : category.title} — विषय सूची`
-                      : `${category.title} Topics`}
+                      : category.id === 'n8n'
+                        ? `${category.title} — सीखने का संसाधन`
+                        : `${category.title} Topics`}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                     {isSearching
                       ? 'खोज परिणाम'
-                      : 'अपना विषय चुनें और सीखना शुरू करें।'}
+                      : category.id === 'n8n'
+                        ? 'स्वतंत्र Automation Learning Log को नीचे दिए गए कार्ड से नए टैब में खोलें।'
+                        : 'अपना विषय चुनें और सीखना शुरू करें।'}
                   </p>
                 </div>
 
